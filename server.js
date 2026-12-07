@@ -31,8 +31,11 @@ if (process.env.DATABASE_URL) {
       await pool.query(`ALTER TABLE revivals ADD COLUMN IF NOT EXISTS days TEXT NOT NULL DEFAULT '[]'`);
       await pool.query(`CREATE TABLE IF NOT EXISTS visitors (id TEXT PRIMARY KEY, candles INT NOT NULL DEFAULT 1,
         created_at TIMESTAMPTZ NOT NULL DEFAULT now())`);
-      const { rows } = await pool.query('SELECT count(*)::int AS n FROM graves');
-      if (rows[0].n === 0) for (const g of SEED) await this.add(g);
+      // Örnek mezarlar artık eklenmiyor; daha önce eklenmiş olanlar (başlık + yazı birebir aynı, sahibi yok) kaldırılır.
+      for (const g of SEED) {
+        const old = await pool.query('SELECT id FROM graves WHERE title = $1 AND epitaph = $2 AND owner IS NULL', [g.title, g.epitaph]);
+        for (const r of old.rows) { await pool.query('DELETE FROM revivals WHERE grave_id = $1', [r.id]); await pool.query('DELETE FROM graves WHERE id = $1', [r.id]); }
+      }
     },
     async list(sort, cat) {
       const order = sort === 'mourned' ? '(candles + flowers + metoo) DESC, created_at DESC' : 'created_at DESC';
@@ -115,7 +118,7 @@ if (process.env.DATABASE_URL) {
 } else {
   const mem = []; const vis = new Map(); const revs = [];
   store = {
-    async init() { for (const g of SEED) await this.add(g); },
+    async init() {},
     async list(sort, cat) {
       let r = mem.filter(g => !cat || g.cat === cat);
       r.sort(sort === 'mourned' ? (a, b) => (b.candles + b.flowers + b.metoo) - (a.candles + a.flowers + a.metoo) || b.createdAt.localeCompare(a.createdAt)

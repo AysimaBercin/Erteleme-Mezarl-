@@ -171,7 +171,7 @@ textarea{resize:vertical;min-height:54px}.row2{display:grid;grid-template-column
 .board{padding:0}.board .head{padding:clamp(20px,3vw,40px) max(5vw,16px) 0;background:var(--sky1);display:flex;flex-wrap:wrap;gap:10px 28px;align-items:end;justify-content:space-between}
 .board h2{font-size:clamp(28px,4vw,40px)}.board .head p{margin:4px 0 0;color:var(--mut)}
 .rules{display:flex;gap:8px;flex-wrap:wrap;font-size:12px}.rules span{background:var(--card);border-radius:12px;padding:6px 10px;box-shadow:0 2px 0 var(--line)}
-.board .empty{grid-column:1/-1}
+.board .empty,#grid .empty{grid-column:1/-1}.yard:has(.empty){min-height:0}.field:has(.yard .empty){min-height:340px}.ae{color:var(--mut);font-size:13px;margin:8px 0 0}
 .field{position:relative;overflow-x:clip;background:linear-gradient(var(--sky1),var(--sky2) 90px,var(--g1) 90px,var(--g2));padding:110px max(4vw,12px) 50px;min-height:70vh}
 .field::before{content:"";position:absolute;inset:90px 0 0;background:radial-gradient(circle at 20% 30%,rgba(255,255,255,.12) 0 2px,transparent 3px) 0 0/38px 30px;pointer-events:none}
 .hill{position:absolute;left:0;right:0;top:40px;height:80px;pointer-events:none;width:100%}
@@ -334,7 +334,7 @@ footer{padding:26px max(5vw,16px);font-size:12px;color:var(--mut);text-align:cen
       <div class="apan"><h3>Kategoriye göre ortalama ömür</h3><div id="aLife"></div></div>
       <div class="apan"><h3>Yarım bırakılan ve denenen</h3><div id="aKind"></div></div>
     </div>
-    <p class="note">Veriler tüm ziyaretçilerin gömdüğü işlerden canlı hesaplanır. Örnek mezarlar da hesaba dahildir.</p>
+    <p class="note">Veriler tüm ziyaretçilerin gömdüğü işlerden canlı hesaplanır.</p>
   </div>
 </section>
 
@@ -552,7 +552,7 @@ function decoField() {
 }
 let all = [], sel = null, justLit = null, myLast = null; const yardSeen = new Set(); let yardFirst = true;
 function renderYard() {
-  if (!all.length) { $('yard').innerHTML = '<div class="empty">Mezarlık sessiz ve huzurlu. Yukarıdan ilk işi sen uğurla, burada ilk taş seninki olsun.</div>'; return; }
+  if (!all.length) { $('yard').innerHTML = '<div class="empty">Mezarlık sessiz ve huzurlu. Yukarıdan ilk işi sen uğurla, burada ilk taş seninki olsun.</div>'; decoField(); return; }
   $('yard').innerHTML = all.map((g, i) => {
     const n = Number(g.candles) || 0, shown = Math.min(n, 5), isNew = !yardFirst && !yardSeen.has(g.id);
     const c = Array.from({ length: shown }, (_, i) => CANDLE(g.id === justLit && i === shown - 1 ? 'drop' : '')).join('');
@@ -673,9 +673,11 @@ async function loadAnalytics() {
     const a = await api('/api/analytics');
     const bars = (rows, total, unit) => rows.map(x => `<div class="br"><span>${esc(x.name)}</span><i><u style="width:${Math.max(4, Math.round(x.n / Math.max(1, total) * 100))}%"></u></i><b>${unit ? esc(x.label) : Number(x.n)}</b></div>`).join('');
     const maxC = Math.max(1, ...a.causes.map(x => x.n)), maxK = Math.max(1, ...a.cats.map(x => x.n)), maxL = Math.max(1, ...a.avgLife.map(x => x.days));
+    const none = '<p class="ae">İlk mezar gömülünce burada görünecek.</p>';
+    if (!a.total) { ['aCause', 'aCat', 'aLife', 'aKind'].forEach(k => $(k).innerHTML = none); $('aInsight').textContent = 'Henüz gömülen iş yok. İlk mezarı sen kaz, ertelemenin nedenleri burada canlı olarak birikmeye başlasın.'; return; }
     $('aCause').innerHTML = bars(a.causes.slice(0, 6), maxC);
     $('aCat').innerHTML = bars(a.cats.slice(0, 6), maxK);
-    $('aLife').innerHTML = bars(a.avgLife.map(x => ({ name: x.name, n: x.days, label: x.days ? x.days + ' gün' : 'aynı gün' })), maxL, true);
+    $('aLife').innerHTML = !a.avgLife.length ? '<p class="ae">Başlangıç ve bırakış tarihi girilen mezarlar burada görünür.</p>' : bars(a.avgLife.map(x => ({ name: x.name, n: x.days, label: x.days ? x.days + ' gün' : 'aynı gün' })), maxL, true);
     const t = Math.max(1, a.total), pf = Math.round(a.kinds.failed / t * 100);
     $('aKind').innerHTML = `<div class="split"><u style="width:${100 - pf}%"></u><s style="width:${pf}%"></s></div><p><b>%${100 - pf}</b> yarım bırakıldı · <b>%${pf}</b> denendi ama sonuç alınamadı</p><p><b>${a.withLesson}</b> mezarda ders çıkarıldı (%${Math.round(a.withLesson / t * 100)})</p><p>Diriltme: <b>${a.revive.total}</b> plan, <b>${a.revive.done}</b> planda en az bir gün çalışıldı (%${a.revive.rate})</p>`;
     $('aInsight').textContent = a.causes[0] ? 'En sık ölüm sebebi "' + a.causes[0].name + '". ' + (a.avgLife[0] ? 'En kısa ömür ortalaması "' + a.avgLife[0].name + '" kategorisinde: ' + (a.avgLife[0].days ? a.avgLife[0].days + ' gün.' : 'aynı gün bırakılmış.') : '') : '';
