@@ -44,7 +44,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .scene{width:100%;height:100%;max-height:620px;display:block;align-self:stretch}
 .glowl{animation:gl 2.4s ease-in-out infinite alternate}@keyframes gl{to{opacity:.5}}
 .bob{animation:bob 3s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-10px)}}
-@media (prefers-reduced-motion:reduce){.glowl{animation:none}.bob{animation:none}.stone.new{animation:none}}
+@media (prefers-reduced-motion:reduce){.ff,.crawl,.wig{animation:none}.crawl{display:none}.glowl{animation:none}.bob{animation:none}.stone.new{animation:none}}
 /* ana bölüm */
 main .wrap{display:grid;grid-template-columns:340px minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
 .panel{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:22px}
@@ -171,12 +171,24 @@ textarea{resize:vertical;min-height:54px}.row2{display:grid;grid-template-column
 .field{position:relative;background:linear-gradient(var(--sky1),var(--sky2) 90px,var(--g1) 90px,var(--g2));padding:110px max(4vw,12px) 50px;min-height:70vh}
 .field::before{content:"";position:absolute;inset:90px 0 0;background:radial-gradient(circle at 20% 30%,rgba(255,255,255,.12) 0 2px,transparent 3px) 0 0/38px 30px;pointer-events:none}
 .hill{position:absolute;left:0;right:0;top:40px;height:80px;pointer-events:none;width:100%}
-.yard{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:34px 18px;max-width:1300px;margin:0 auto}
+.yard{position:relative;z-index:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:54px 30px;max-width:1300px;margin:0 auto;align-items:end}
+.g{--dx:0px;--dy:0px;--r:0deg;--sc:1;--lift:0px;transform:translate(calc(var(--dx) * var(--k,1)),calc(var(--dy) * var(--k,1) + var(--lift))) rotate(var(--r)) scale(var(--sc))}
+@media (max-width:600px){.yard{--k:.35;gap:44px 16px}}
+.deco0{position:absolute;inset:120px 0 0;pointer-events:none;z-index:0}.deco0 svg{position:absolute}
+.sw{position:relative;display:block;width:100%;max-width:120px}.sw::before{content:"";position:absolute;left:4%;right:4%;bottom:-6px;height:18px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#8a6248 0 45%,#6d4b37 46% 70%,transparent 72%);z-index:-1}
+.dec{position:relative;display:flex;align-items:end;justify-content:center;pointer-events:none;transform:translate(var(--dx,0),var(--dy,0))}.dec svg{width:var(--w,90px);height:auto;display:block}
+.deco{position:absolute;inset:90px 0 0;pointer-events:none;overflow:hidden;z-index:2}
+.ff{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff6a8;box-shadow:0 0 10px 4px rgba(255,240,140,.55);animation:ff 7s ease-in-out infinite alternate,blink 2.2s ease-in-out infinite}
+@keyframes ff{25%{transform:translate(30px,-24px)}50%{transform:translate(-14px,-46px)}75%{transform:translate(22px,-12px)}100%{transform:translate(-26px,10px)}}
+@keyframes blink{50%{opacity:.15}}
+.crawl{position:absolute;animation:crawl linear infinite}.crawl svg{display:block}
+@keyframes crawl{from{transform:translateX(-80px)}to{transform:translateX(calc(100vw + 80px))}}
+.wig{animation:wig .5s ease-in-out infinite alternate;transform-origin:50% 100%;transform-box:fill-box}@keyframes wig{to{transform:rotate(6deg)}}
 .g{position:relative;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;transition:transform .15s}
 .lightbtn{position:absolute;top:6px;right:-4px;z-index:2;width:34px;height:34px;border-radius:50%;border:2px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 2px 0 var(--line)}.lightbtn svg{width:12px;height:22px}.lightbtn:hover{background:color-mix(in srgb,var(--flame) 25%,var(--card))}
 .g.on .plate{background:var(--lav);color:#3b2f4a}
 .g.fresh{animation:pop .6s cubic-bezier(.3,1.6,.5,1)}.mine{position:absolute;top:-8px;left:4px;background:var(--flame);color:#3b2f4a;font-size:11px;font-weight:800;border-radius:999px;padding:1px 7px}
-.g:hover{transform:translateY(-4px)}.g[aria-pressed=true] .plate{background:var(--lav);color:#3b2f4a}
+.g:hover{--lift:-6px}.g[aria-pressed=true] .plate{background:var(--lav);color:#3b2f4a}
 .g svg.s{width:100%;max-width:120px;height:auto;display:block}
 .plate{margin-top:-4px;background:var(--card);border-radius:10px;padding:4px 8px;font-size:12px;font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-shadow:0 2px 0 var(--line)}
 .cands{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);display:flex;gap:2px;align-items:end;pointer-events:none}
@@ -400,6 +412,7 @@ footer{padding:26px max(5vw,16px);font-size:12px;color:var(--mut);text-align:cen
     <div class="rules"><span>Başta 1 mum hakkın var</span><span>Her gömdüğün iş: +2 mum</span><span>Her mum: 1 hak</span></div></div>
   <div class="field">
     <svg class="hill" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60Q300 0 600 40T1200 30V80H0Z" fill="var(--g1)"/></svg>
+    <div class="deco0" id="deco0" aria-hidden="true"></div><div class="deco" id="deco" aria-hidden="true"></div>
     <div class="yard" id="yard"><div class="empty">Mezarlık kapısı açılıyor…</div></div>
   </div>
   <div class="detail" id="detail">
@@ -504,17 +517,46 @@ async function loadGraves() {
 
 const STONE_S = id => { const h = hue(id); return `<svg class="s" viewBox="0 0 120 120" aria-hidden="true"><path d="M12 118c0-10-4-16-10-20c8 3 13 10 13 20Z" fill="#7cc35a"/><rect x="14" y="98" width="92" height="20" fill="#e3e3e3"/><rect x="14" y="94" width="92" height="6" fill="#a9a9a9"/><path d="M26 96V44a34 34 0 0 1 68 0v52Z" fill="${SIDE[h]}"/><path d="M26 96V44a30 33 0 0 1 60 0v52Z" fill="${PASTEL[h]}"/><path d="M41 50q5 6 10 0M61 50q5 6 10 0" stroke="#3b2f4a" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="38" cy="61" rx="6" ry="3.5" fill="#ff9fb2"/><ellipse cx="74" cy="61" rx="6" ry="3.5" fill="#ff9fb2"/><path d="M51 62q5 5 10 0" stroke="#3b2f4a" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M100 118c1-11 6-18 14-22c-5 7-8 14-9 22Z" fill="#5aa045"/><path d="M108 118c2-7 6-10 11-12c-4 4-6 8-7 12Z" fill="#7cc35a"/></svg>`; };
 const CANDLE = cls => `<svg class="${cls}" viewBox="0 0 14 26"><path class="flame" d="M7 0c4 5 4 8 0 10c-4-2-4-5 0-10Z" fill="#ffad42"/><rect x="3" y="11" width="8" height="15" rx="2" fill="#fff4e0" stroke="#e8d6b8"/></svg>`;
+const seed = (id, k) => { let h = 2166136261 ^ k; for (const c of String(id)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return ((h >>> 0) % 1000) / 1000; };
+const SCAT = id => `--dx:${Math.round((seed(id, 1) - .5) * 36)}px;--dy:${Math.round((seed(id, 2) - .5) * 44)}px;--r:${((seed(id, 3) - .5) * 8).toFixed(1)}deg;--sc:${(.86 + seed(id, 4) * .2).toFixed(2)};z-index:${Math.round(seed(id, 2) * 10)}`;
+const DECO_SVG = [
+  // toprak çukuru, içinden solucan bakıyor
+  `<svg viewBox="0 0 100 50"><ellipse cx="50" cy="34" rx="44" ry="13" fill="#8a6248"/><ellipse cx="50" cy="33" rx="34" ry="8" fill="#3e2a20"/><circle cx="12" cy="38" r="4" fill="#a07a5c"/><circle cx="86" cy="36" r="3" fill="#a07a5c"/><g class="wig"><path d="M58 33q2-14 9-15q6 0 5 7" stroke="#ff9fb2" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="70" cy="21" r="1.2" fill="#3b2f4a"/></g></svg>`,
+  // mantarlar
+  `<svg viewBox="0 0 90 60"><path d="M18 58h54" stroke="#4f8f3e" stroke-width="4" stroke-linecap="round"/><rect x="26" y="34" width="10" height="22" rx="4" fill="#fff4e0"/><path d="M12 36a19 15 0 0 1 38 0Z" fill="#e88aa7"/><circle cx="24" cy="28" r="3" fill="#fff"/><circle cx="36" cy="24" r="2.5" fill="#fff"/><circle cx="42" cy="32" r="2" fill="#fff"/><rect x="58" y="44" width="7" height="13" rx="3" fill="#fff4e0"/><path d="M50 46a12 10 0 0 1 24 0Z" fill="#c9a7e8"/><circle cx="60" cy="40" r="2" fill="#fff"/></svg>`,
+  // taşlar ve ot öbeği
+  `<svg viewBox="0 0 100 50"><ellipse cx="30" cy="40" rx="20" ry="10" fill="#9a94a8"/><ellipse cx="26" cy="36" rx="12" ry="5" fill="#b9b3c6"/><ellipse cx="58" cy="44" rx="11" ry="6" fill="#8a8498"/><path d="M70 48c0-14 3-22 6-28c0 10 1 18 3 28M78 48c2-10 6-16 12-20c-5 7-7 13-8 20M66 48c-2-8-6-12-11-14c4 4 6 9 7 14" fill="#5aa045"/></svg>`,
+  // papatyalar ve uğur böceği
+  `<svg viewBox="0 0 100 60"><path d="M24 58V30M50 58V22M76 58V34" stroke="#4f8f3e" stroke-width="3"/><g fill="#d9c8f5"><circle cx="24" cy="24" r="6"/><circle cx="50" cy="16" r="7"/><circle cx="76" cy="28" r="6"/></g><g fill="#ffd36e"><circle cx="24" cy="24" r="2.5"/><circle cx="50" cy="16" r="3"/><circle cx="76" cy="28" r="2.5"/></g><path d="M40 46q10-8 20 0" fill="none" stroke="#5aa045" stroke-width="3"/><g transform="translate(56 40)"><circle r="6" fill="#e2464f"/><path d="M0-6V6" stroke="#2b2230" stroke-width="1.2"/><circle cx="-2.5" cy="-1" r="1.3" fill="#2b2230"/><circle cx="2.5" cy="2" r="1.3" fill="#2b2230"/><circle cx="0" cy="-7" r="2.6" fill="#2b2230"/></g></svg>`,
+  // kazılmış toprak tümseği ve kürek
+  `<svg viewBox="0 0 100 60"><path d="M8 56q22-26 48-4q14-10 30 4Z" fill="#8a6248"/><circle cx="30" cy="44" r="3" fill="#a07a5c"/><circle cx="62" cy="52" r="2.5" fill="#6d4b37"/><path d="M72 10l-8 34" stroke="#b07f55" stroke-width="4" stroke-linecap="round"/><path d="M58 42l12 3l-3 11q-8 1-11-4Z" fill="#9aa3b5"/><path d="M68 8h10" stroke="#b07f55" stroke-width="4" stroke-linecap="round"/></svg>`
+];
+const DECOR = (id, i) => `<div class="dec" aria-hidden="true" style="--w:${70 + Math.round(seed(id, 7) * 40)}px;--dx:${Math.round((seed(id, 8) - .5) * 30)}px;--dy:${Math.round(seed(id, 9) * 20)}px">${DECO_SVG[(i >> 2) % DECO_SVG.length]}</div>`;
+let decoDone = false;
+function decoField() {
+  if (decoDone || !$('deco')) return; decoDone = true;
+  let h = '';
+  for (let k = 0; k < 14; k++) h += `<span class="ff" style="left:${(k * 37 + 5) % 96}%;top:${(k * 53 + 11) % 88}%;animation-delay:${-k * 1.3}s,${-k * .7}s;animation-duration:${6 + k % 5}s,${1.8 + k % 3 * .6}s"></span>`;
+  h += `<span class="crawl" style="bottom:14px;animation-duration:90s"><svg width="46" height="28" viewBox="0 0 46 28"><path d="M4 26h34q6 0 6-4" stroke="#c9b8a6" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="20" cy="15" r="11" fill="#e8a87c"/><path d="M20 15m-6 0a6 6 0 1 0 6-6a3 3 0 1 1-3 3" stroke="#a8673d" stroke-width="2" fill="none"/><path d="M38 22l2-9M42 22l3-8" stroke="#c9b8a6" stroke-width="2"/><circle cx="40" cy="12" r="1.6" fill="#3b2f4a"/><circle cx="45" cy="13" r="1.6" fill="#3b2f4a"/></svg></span>`;
+  h += `<span class="crawl" style="top:38%;animation-duration:38s;animation-delay:-12s"><svg width="20" height="16" viewBox="0 0 20 16"><circle cx="9" cy="9" r="7" fill="#e2464f"/><path d="M9 2v14" stroke="#2b2230" stroke-width="1.2"/><circle cx="6" cy="7" r="1.5" fill="#2b2230"/><circle cx="12" cy="11" r="1.5" fill="#2b2230"/><circle cx="16" cy="8" r="3" fill="#2b2230"/></svg></span>`;
+  $('deco').innerHTML = h;
+  const TUFT = '<path d="M4 20c0-9 2-14 4-18c0 7 1 12 2 18M10 20c2-7 5-11 9-13c-4 5-5 9-6 13M2 20c-1-5-3-8-6-9" fill="#5aa045" opacity=".7"/>';
+  const FLW = '<path d="M8 22V10" stroke="#4f8f3e" stroke-width="2"/><circle cx="8" cy="8" r="5" fill="#d9c8f5"/><circle cx="8" cy="8" r="2" fill="#ffd36e"/>';
+  let z = '';
+  for (let k = 0; k < 22; k++) z += `<svg width="22" height="24" viewBox="-6 0 28 24" style="left:${(k * 41 + 3) % 97}%;top:${(k * 29 + 7) % 95}%">${k % 3 ? TUFT : FLW}</svg>`;
+  $('deco0').innerHTML = z;
+}
 let all = [], sel = null, justLit = null, myLast = null; const yardSeen = new Set(); let yardFirst = true;
 function renderYard() {
   if (!all.length) { $('yard').innerHTML = '<div class="empty">Mezarlık sessiz ve huzurlu. Yukarıdan ilk işi sen uğurla, burada ilk taş seninki olsun.</div>'; return; }
-  $('yard').innerHTML = all.map(g => {
+  $('yard').innerHTML = all.map((g, i) => {
     const n = Number(g.candles) || 0, shown = Math.min(n, 5), isNew = !yardFirst && !yardSeen.has(g.id);
     const c = Array.from({ length: shown }, (_, i) => CANDLE(g.id === justLit && i === shown - 1 ? 'drop' : '')).join('');
-    return `<div class="g${n ? ' lit' : ''}${isNew ? ' fresh' : ''}${g.id === sel ? ' on' : ''}" data-id="${esc(g.id)}" role="button" tabindex="0" aria-label="${esc(g.title)}: ${n} mum. Ayrıntıyı göster.">
+    return (i % 4 === 2 ? DECOR(g.id, i) : '') + `<div class="g${n ? ' lit' : ''}${isNew ? ' fresh' : ''}${g.id === sel ? ' on' : ''}" style="${SCAT(g.id)}" data-id="${esc(g.id)}" role="button" tabindex="0" aria-label="${esc(g.title)}: ${n} mum. Ayrıntıyı göster.">
       <button type="button" class="lightbtn" data-light="${esc(g.id)}" aria-label="${esc(g.title)} için mum yak" title="Mum yak">${CANDLE('')}</button>
-      <span class="glow"></span>${STONE_S(g.id)}<span class="cands">${c}</span>${n > 5 ? `<span class="more">×${n}</span>` : ''}${g.id === myLast ? '<span class="mine">Senin</span>' : ''}<span class="plate">${esc(g.title)}</span></div>`;
+      <span class="glow"></span><span class="sw">${STONE_S(g.id)}</span><span class="cands">${c}</span>${n > 5 ? `<span class="more">×${n}</span>` : ''}${g.id === myLast ? '<span class="mine">Senin</span>' : ''}<span class="plate">${esc(g.title)}</span></div>`;
   }).join('');
-  all.forEach(g => yardSeen.add(g.id)); yardFirst = false; justLit = null;
+  all.forEach(g => yardSeen.add(g.id)); yardFirst = false; justLit = null; decoField();
 }
 function showDetail() {
   const g = all.find(x => x.id === sel); if (!g) return;
