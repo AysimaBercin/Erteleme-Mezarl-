@@ -299,7 +299,7 @@ footer{padding:26px max(5vw,16px);font-size:12px;color:var(--mut);text-align:cen
   </div>
 </section>
 
-<section class="board" id="buyuk" aria-labelledby="hBoard">
+<section class="board tabp" data-panel="gom" id="buyuk" aria-labelledby="hBoard">
   <div class="head"><div><h2 id="hBoard">Büyük mezarlık</h2><p>Yukarıda uğurlanan her iş burada canlı olarak yerini alır. Bir mezar taşına dokun, önüne mum yak.</p></div>
     <div class="rules"><span>Başta 1 mum hakkın var</span><span>Her gömdüğün iş: +2 mum</span><span>Her mum: 1 hak</span></div></div>
   <div class="field">
@@ -607,7 +607,7 @@ api('/api/meta').then(m => {
 }).catch(() => {});
 const TAB_OF = { gom: 'gom', taslar: 'gom', planlar: 'planlar', analiz: 'analiz', ekip: 'ekip' };
 function showTab(name, focusMenu) {
-  if (name === 'buyuk') { $('buyuk').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+  if (name === 'buyuk') { showTab('gom'); $('buyuk').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
   const t = TAB_OF[name] || 'gom';
   document.querySelectorAll('.tabp').forEach(p => { p.hidden = p.dataset.panel !== t; });
   document.querySelectorAll('.sections [data-tab]').forEach(a => a.setAttribute('aria-selected', a.dataset.tab === t ? 'true' : 'false'));
