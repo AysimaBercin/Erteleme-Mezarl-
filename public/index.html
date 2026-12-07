@@ -102,7 +102,7 @@ textarea{resize:vertical;min-height:54px}.row2{display:grid;grid-template-column
 #grid .stone{padding:12px 12px 8px 8px;box-shadow:inset -8px 0 0 color-mix(in srgb,var(--c) 80%,#3b2f4a 12%),inset 4px 4px 0 color-mix(in srgb,var(--c) 40%,#fff);margin:0 3px}
 #grid .face{transform:scale(.6);margin:-6px auto -4px}
 #grid .rip,#grid .age,#grid .lesson,#grid .meta,#grid .tag:not(:first-child){display:none}
-#grid .stone h3{font-size:13px;margin:2px 0}#grid .dates{font-size:10px;white-space:normal}
+#grid .stone h3{font-size:13px;margin:2px 0;padding:0 14px;line-height:1.2;overflow-wrap:break-word;hyphens:auto}#grid .stone{padding-top:20px}#grid .stone blockquote{padding:0 6px}#grid .dates{font-size:10px;white-space:normal}
 #grid blockquote{font-size:12px;margin:6px 0 2px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 #grid .tag{font-size:10px;padding:2px 6px}
 #grid .base{height:12px;border-top-width:4px;margin-bottom:6px}#grid .base svg{height:24px}
@@ -766,27 +766,76 @@ const SITE = location.origin + '/';
 $('liShare').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(SITE);
 $('cpLink').addEventListener('click', () => navigator.clipboard.writeText(SITE).then(() => toast('Link kopyalandı.'), () => toast('Kopyalanamadı: ' + SITE)));
 if (navigator.share) { $('nativeShare').hidden = false; $('nativeShare').addEventListener('click', () => navigator.share({ title: 'Erteleme Mezarlığı', text: 'Yarım kalan işlerini uğurla, dersini çıkar.', url: SITE }).catch(() => {})); }
+function storyStone(x, g, i, sx, sy, w, h) {
+  const k = hue(g.id), r = w / 2;
+  const arch = (x0, ww) => { x.beginPath(); x.moveTo(x0, sy + h); x.lineTo(x0, sy + ww / 2); x.arc(x0 + ww / 2, sy + ww / 2, ww / 2, Math.PI, 0); x.lineTo(x0 + ww, sy + h); x.closePath(); };
+  x.fillStyle = SIDE[k]; arch(sx, w); x.fill();
+  x.fillStyle = PASTEL[k]; arch(sx, w - 22); x.fill();
+  x.fillStyle = '#a9a9a9'; x.fillRect(sx - 14, sy + h - 6, w + 28, 10); x.fillStyle = '#e3e3e3'; x.fillRect(sx - 14, sy + h + 4, w + 28, 26);
+  x.fillStyle = '#7cc35a'; [[sx - 18, 1], [sx + w + 4, -1]].forEach(([gx, d]) => { x.beginPath(); x.moveTo(gx, sy + h + 30); x.quadraticCurveTo(gx + 4 * d, sy + h - 6, gx + 16 * d, sy + h - 18); x.quadraticCurveTo(gx + 8 * d, sy + h + 4, gx + 14 * d, sy + h + 30); x.fill(); });
+  const cx = sx + (w - 22) / 2, fy = sy + r * .62;
+  x.strokeStyle = '#3b2f4a'; x.lineWidth = 4; x.lineCap = 'round';
+  [-1, 1].forEach(d => { x.beginPath(); x.arc(cx + d * 22, fy, 9, .15 * Math.PI, .85 * Math.PI); x.stroke(); });
+  x.beginPath(); x.arc(cx, fy + 12, 8, .15 * Math.PI, .85 * Math.PI); x.stroke();
+  x.fillStyle = 'rgba(255,159,178,.85)'; [-1, 1].forEach(d => { x.beginPath(); x.ellipse(cx + d * 42, fy + 14, 11, 6, 0, 0, 7); x.fill(); });
+  // başlık: taşın içinde kalacak şekilde satırlara böl
+  x.fillStyle = '#3b2f4a'; x.textAlign = 'center';
+  let fs = 34, lines;
+  const wrap = () => { x.font = '800 ' + fs + 'px "Baloo 2", sans-serif'; const out = []; let cur = ''; for (const word of g.title.split(/\s+/)) { const t = cur ? cur + ' ' + word : word; if (x.measureText(t).width > w - 66 && cur) { out.push(cur); cur = word; } else cur = t; } if (cur) out.push(cur); return out; };
+  do { lines = wrap(); fs -= 2; } while ((lines.length > 3 || lines.some(l => x.measureText(l).width > w - 50)) && fs > 20);
+  lines.slice(0, 3).forEach((l, j) => x.fillText(l, cx, fy + 62 + j * (fs + 6)));
+  x.font = '700 22px Nunito, sans-serif'; x.fillStyle = '#5d5068'; x.fillText(g.kind === 'failed' ? 'Denendi, olmadı' : 'Yarım kaldı', cx, sy + h - 22);
+}
 $('igStory').addEventListener('click', async () => {
   let st = {}; try { st = await api('/api/stats'); } catch (e) {}
+  let my = { graves: [], revivals: [] }; try { my = await api('/api/mine'); } catch (e) {}
+  const mineG = (my.graves || []).slice(0, 3), mineR = (my.revivals || []).slice(0, 2), personal = mineG.length > 0 || mineR.length > 0;
+  const today = new Date(); const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const streakOf = ds => { let n = 0; const d = new Date(today); if (!ds.includes(iso(d))) d.setDate(d.getDate() - 1); while (ds.includes(iso(d))) { n++; d.setDate(d.getDate() - 1); } return n; };
   const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; const x = c.getContext('2d');
   const bg = x.createLinearGradient(0, 0, 0, 1920); bg.addColorStop(0, '#120d22'); bg.addColorStop(.5, '#2b2150'); bg.addColorStop(1, '#3a2c5e'); x.fillStyle = bg; x.fillRect(0, 0, 1080, 1920);
   x.fillStyle = '#fff'; for (let i = 0; i < 90; i++) { x.globalAlpha = .25 + (i % 5) / 10; x.beginPath(); x.arc((i * 197) % 1080, (i * 131) % 700, 1.5 + (i % 3), 0, 7); x.fill(); } x.globalAlpha = 1;
   // üst başlık
-  x.textAlign = 'center'; x.fillStyle = '#f3ecff'; x.font = '800 120px "Baloo 2", sans-serif'; x.fillText('Erteleme', 540, 260); x.fillText('Mezarlığı', 540, 385);
-  x.font = '600 42px Nunito, sans-serif'; x.fillStyle = '#d3c8e6'; x.fillText('Yarım kalan işini uğurla,', 540, 475); x.fillText('sebebini adlandır, dersini çıkar.', 540, 530);
+  x.textAlign = 'center'; x.fillStyle = '#f3ecff';
+  if (personal) { x.font = '800 96px "Baloo 2", sans-serif'; x.fillText('Erteleme Mezarlığım', 540, 170); x.font = '600 40px Nunito, sans-serif'; x.fillStyle = '#d3c8e6'; x.fillText('Uğurladım, adlandırdım, dersimi çıkardım.', 540, 240); }
+  else { x.font = '800 120px "Baloo 2", sans-serif'; x.fillText('Erteleme', 540, 260); x.fillText('Mezarlığı', 540, 385);
+  x.font = '600 42px Nunito, sans-serif'; x.fillStyle = '#d3c8e6'; x.fillText('Yarım kalan işini uğurla,', 540, 475); x.fillText('sebebini adlandır, dersini çıkar.', 540, 530); }
   // karşılama sahnesini (ay, ağaçlar, yarasalar, çit, fenerler, mezar taşları) görsele çiz
   const svgEl = document.querySelector('.scene');
   if (svgEl) {
     const clone = svgEl.cloneNode(true); clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg'); clone.setAttribute('width', '1080'); clone.setAttribute('height', '1012'); clone.removeAttribute('class');
     const img = new Image();
     await new Promise(res => { img.onload = res; img.onerror = res; img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(clone)); });
-    try { x.drawImage(img, 0, 590, 1080, 1012); } catch (e) {}
+    try { x.drawImage(img, 0, personal ? 250 : 590, 1080, 1012); } catch (e) {}
   }
   // alt bilgi bandı
+  if (personal) {
+    const top = 1150; x.fillStyle = '#241c3a'; x.fillRect(0, top, 1080, 1920 - top); x.fillStyle = '#ffb59a'; x.fillRect(0, top, 1080, 6);
+    x.fillStyle = '#f3ecff'; x.font = '800 54px "Baloo 2", sans-serif';
+    const parts = []; if (mineG.length) parts.push((my.graves.length) + ' iş gömdüm'); if (mineR.length) parts.push((my.revivals.length) + ' iş dirilttim');
+    x.fillText(parts.join(' · '), 540, top + 80);
+    let y = top + 120;
+    if (mineG.length) {
+      const w = 290, h = 330, gap = 50, n = mineG.length, sx0 = 540 - (n * w + (n - 1) * gap) / 2;
+      mineG.forEach((g, i) => storyStone(x, g, i, sx0 + i * (w + gap), y, w, h)); y += h + 70;
+    }
+    if (mineR.length) {
+      x.textAlign = 'center'; x.font = '800 38px "Baloo 2", sans-serif'; x.fillStyle = '#c5ecd8'; x.fillText('Dirilttiklerim', 540, y + 10); y += 30;
+      mineR.forEach(r => {
+        const s = streakOf(r.days || []), d = (r.days || []).length; let t = (r.title || 'Bir iş');
+        x.font = '700 34px Nunito, sans-serif'; while (x.measureText(t).width > 560 && t.length > 4) t = t.slice(0, -2) + '…';
+        const info = d ? (s > 1 ? s + ' günlük seri' : d + ' gün çalıştım') : 'yeniden başladım';
+        x.fillStyle = '#3a2c5e'; x.beginPath(); x.roundRect(110, y, 860, 66, 33); x.fill();
+        x.textAlign = 'left'; x.fillStyle = '#f3ecff'; x.fillText(t, 150, y + 45); x.textAlign = 'right'; x.fillStyle = '#ffd36e'; x.fillText(info, 930, y + 45); y += 80;
+      });
+      x.textAlign = 'center';
+    }
+  } else {
   x.fillStyle = '#241c3a'; x.fillRect(0, 1600, 1080, 320);
   x.fillStyle = '#ffb59a'; x.fillRect(0, 1600, 1080, 6);
   x.fillStyle = '#f3ecff'; x.font = '800 66px "Baloo 2", sans-serif'; x.fillText((st.graves || 0) + ' iş huzurla uyuyor', 540, 1700);
   x.font = '600 40px Nunito, sans-serif'; x.fillStyle = '#d3c8e6'; x.fillText('En sık ölüm sebebi: ' + ((st.topCause && st.topCause.cause) || '?'), 540, 1765);
+  }
   const host = (location.host && !/claudeusercontent|localhost/.test(location.host)) ? location.host : 'Erteleme Mezarlığı';
   let fs = 48; x.font = '800 ' + fs + 'px "Baloo 2", sans-serif'; while (x.measureText(host).width > 960 && fs > 24) { fs -= 2; x.font = '800 ' + fs + 'px "Baloo 2", sans-serif'; }
   x.fillStyle = '#ffb59a'; x.fillText(host, 540, 1845);

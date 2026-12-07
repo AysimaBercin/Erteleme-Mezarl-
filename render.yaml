@@ -3,6 +3,7 @@ services:
     name: erteleme-mezarligi
     runtime: node
     plan: free
+    autoDeploy: true
     buildCommand: npm install
     startCommand: node server.js
     healthCheckPath: /api/stats

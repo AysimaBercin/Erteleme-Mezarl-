@@ -25,6 +25,7 @@ if (process.env.DATABASE_URL) {
         created_at TIMESTAMPTZ NOT NULL DEFAULT now())`);
       await pool.query(`ALTER TABLE graves ADD COLUMN IF NOT EXISTS kind TEXT NOT NULL DEFAULT 'abandoned'`);
       await pool.query(`ALTER TABLE graves ADD COLUMN IF NOT EXISTS lesson TEXT NOT NULL DEFAULT ''`);
+      await pool.query(`ALTER TABLE graves ADD COLUMN IF NOT EXISTS owner TEXT`);
       await pool.query(`CREATE TABLE IF NOT EXISTS revivals (id TEXT PRIMARY KEY, grave_id TEXT NOT NULL, visitor TEXT NOT NULL,
         step TEXT NOT NULL, done BOOLEAN NOT NULL DEFAULT false, created_at TIMESTAMPTZ NOT NULL DEFAULT now(), done_at TIMESTAMPTZ)`);
       await pool.query(`ALTER TABLE revivals ADD COLUMN IF NOT EXISTS days TEXT NOT NULL DEFAULT '[]'`);
@@ -45,11 +46,15 @@ if (process.env.DATABASE_URL) {
     },
     async add(g) {
       const { rows } = await pool.query(
-        `INSERT INTO graves (id,title,cat,cause,epitaph,born,died,buried_by,candles,flowers,metoo,kind,lesson)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) RETURNING *`,
+        `INSERT INTO graves (id,title,cat,cause,epitaph,born,died,buried_by,candles,flowers,metoo,kind,lesson,owner)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14) RETURNING *`,
         [g.id || crypto.randomUUID(), g.title, g.cat, g.cause, g.epitaph, g.born || null, g.died || null, g.by,
-         g.candles || 0, g.flowers || 0, g.metoo || 0, g.kind || 'abandoned', g.lesson || '']);
+         g.candles || 0, g.flowers || 0, g.metoo || 0, g.kind || 'abandoned', g.lesson || '', g.owner || null]);
       return fromRow(rows[0]);
+    },
+    async mine(vid) {
+      const { rows } = await pool.query(`SELECT * FROM graves WHERE owner = $1 ORDER BY created_at DESC LIMIT 20`, [vid]);
+      return rows.map(fromRow);
     },
     async react(id, col) {
       const { rows } = await pool.query(`UPDATE graves SET ${col} = ${col} + 1 WHERE id = $1 RETURNING *`, [id]);
@@ -115,13 +120,14 @@ if (process.env.DATABASE_URL) {
       let r = mem.filter(g => !cat || g.cat === cat);
       r.sort(sort === 'mourned' ? (a, b) => (b.candles + b.flowers + b.metoo) - (a.candles + a.flowers + a.metoo) || b.createdAt.localeCompare(a.createdAt)
                                 : (a, b) => b.createdAt.localeCompare(a.createdAt));
-      return r.slice(0, 500).map(g => ({ ...g, revived: revs.filter(x => x.graveId === g.id).length, revived_done: revs.filter(x => x.graveId === g.id && x.done).length }));
+      return r.slice(0, 500).map(({ owner, ...g }) => ({ ...g, revived: revs.filter(x => x.graveId === g.id).length, revived_done: revs.filter(x => x.graveId === g.id && x.done).length }));
     },
     async add(g) {
       const x = { id: crypto.randomUUID(), title: g.title, cat: g.cat, cause: g.cause, epitaph: g.epitaph, born: g.born || null,
-        died: g.died || null, by: g.by, kind: g.kind || 'abandoned', lesson: g.lesson || '', candles: g.candles || 0, flowers: g.flowers || 0, metoo: g.metoo || 0, createdAt: new Date().toISOString() };
-      mem.push(x); return x;
+        died: g.died || null, by: g.by, kind: g.kind || 'abandoned', lesson: g.lesson || '', candles: g.candles || 0, flowers: g.flowers || 0, metoo: g.metoo || 0, owner: g.owner || null, createdAt: new Date().toISOString() };
+      mem.push(x); const { owner, ...out } = x; return out;
     },
+    async mine(vid) { return mem.filter(g => g.owner === vid).reverse().slice(0, 20).map(({ owner, ...g }) => g); },
     async me(id) { if (!vis.has(id)) vis.set(id, 1); return { candles: vis.get(id) }; },
     async earn(id, n) { await this.me(id); vis.set(id, vis.get(id) + n); return { candles: vis.get(id) }; },
     async spend(id) { await this.me(id); if (vis.get(id) < 1) return null; vis.set(id, vis.get(id) - 1); return { candles: vis.get(id) }; },
@@ -130,7 +136,7 @@ if (process.env.DATABASE_URL) {
     async doneRevival(id, vid) { const x = revs.find(y => y.id === id && y.visitor === vid); if (!x) return null; x.done = true; return revOut(x); },
     async toggleDay(id, vid, day) { const x = revs.find(y => y.id === id && y.visitor === vid); if (!x) return null; x.days = x.days || []; x.days = x.days.includes(day) ? x.days.filter(d => d !== day) : [...x.days, day].sort(); x.done = x.days.length > 0; return revOut(x); },
     async allForAnalytics() { return { graves: mem, revs: revs.map(x => ({ graveId: x.graveId, done: x.done })) }; },
-    async react(id, col) { const g = mem.find(x => x.id === id); if (!g) return null; g[col]++; return g; },
+    async react(id, col) { const g = mem.find(x => x.id === id); if (!g) return null; g[col]++; const { owner, ...out } = g; return out; },
     async stats() {
       const sum = k => mem.reduce((s, g) => s + g[k], 0);
       const top = k => { const m = {}; mem.forEach(g => m[g[k]] = (m[g[k]] || 0) + 1); const e = Object.entries(m).sort((a, b) => b[1] - a[1])[0]; return e ? { [k]: e[0], n: e[1] } : null; };
@@ -236,7 +242,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'POST' && url.pathname === '/api/graves') {
       if (limited(ip)) return send(res, 429, { error: 'Biraz yavaş. Mezarlık kazıcısı yoruldu.' });
       const b = await readBody(req);
-      const g = { title: clean(b.title, 60), cat: b.cat, cause: b.cause, epitaph: clean(b.epitaph, 120), born: b.born || null, died: b.died || null, by: clean(b.by, 30) || 'Anonim yaslı', kind: KINDS.includes(b.kind) ? b.kind : 'abandoned', lesson: clean(b.lesson, 120) };
+      const g = { title: clean(b.title, 60), cat: b.cat, cause: b.cause, epitaph: clean(b.epitaph, 120), born: b.born || null, died: b.died || null, by: clean(b.by, 30) || 'Anonim yaslı', kind: KINDS.includes(b.kind) ? b.kind : 'abandoned', lesson: clean(b.lesson, 120), owner: vid };
       if (g.title.length < 2) return send(res, 400, { error: 'Neyi gömdüğünü yaz.' });
       if (g.epitaph.length < 2) return send(res, 400, { error: 'Mezar taşı yazısı boş kalamaz.' });
       if (!CATS.includes(g.cat) || !CAUSES.includes(g.cause)) return send(res, 400, { error: 'Kategori ya da ölüm sebebi geçersiz.' });
@@ -247,6 +253,10 @@ const server = http.createServer(async (req, res) => {
       const grave = await store.add(g);
       const me = vid ? await store.earn(vid, 2) : null;
       return send(res, 201, { ...grave, me });
+    }
+    if (req.method === 'GET' && url.pathname === '/api/mine') {
+      if (!vid) return send(res, 400, { error: 'Ziyaretçi kimliği eksik.' });
+      return send(res, 200, { graves: await store.mine(vid), revivals: await store.myRevivals(vid) });
     }
     if (req.method === 'GET' && url.pathname === '/api/analytics') return send(res, 200, analytics(await store.allForAnalytics()));
     if (req.method === 'GET' && url.pathname === '/api/revivals') {
