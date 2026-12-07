@@ -223,7 +223,7 @@ footer{padding:26px max(5vw,16px);font-size:12px;color:var(--mut);text-align:cen
 </header>
 
 <nav class="sections" role="tablist" aria-label="Bölümler">
-  <a href="#gom" role="tab" data-tab="gom">Göm ve mezar taşları</a><a href="#buyuk" role="tab" data-tab="buyuk">Büyük mezarlık</a><a href="#planlar" role="tab" data-tab="planlar">Diriltme planlarım</a><a href="#analiz" role="tab" data-tab="analiz">Erteleme analizi</a><a href="#ekip" role="tab" data-tab="ekip">Proje ekibi</a><a href="/disiplin" class="hl">Disiplin rehberi</a>
+  <a href="#gom" role="tab" data-tab="gom">Göm ve mezar taşları</a><a href="#buyuk" class="jump">Büyük mezarlık ↓</a><a href="#planlar" role="tab" data-tab="planlar">Diriltme planlarım</a><a href="#analiz" role="tab" data-tab="analiz">Erteleme analizi</a><a href="#ekip" role="tab" data-tab="ekip">Proje ekibi</a><a href="/disiplin" class="hl">Disiplin rehberi</a>
 </nav>
 <main class="band tabp" data-panel="gom">
   <div class="wrap">
@@ -270,18 +270,7 @@ footer{padding:26px max(5vw,16px);font-size:12px;color:var(--mut);text-align:cen
   </div>
 </main>
 
-<section class="board tabp" data-panel="buyuk" id="buyuk" aria-labelledby="hBoard">
-  <div class="head"><div><h2 id="hBoard">Büyük mezarlık</h2><p>Yukarıda uğurlanan her iş burada canlı olarak yerini alır. Bir mezar taşına dokun, önüne mum yak.</p></div>
-    <div class="rules"><span>Başta 1 mum hakkın var</span><span>Her gömdüğün iş: +2 mum</span><span>Her mum: 1 hak</span></div></div>
-  <div class="field">
-    <svg class="hill" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60Q300 0 600 40T1200 30V80H0Z" fill="var(--g1)"/></svg>
-    <div class="yard" id="yard"><div class="empty">Mezarlık kapısı açılıyor…</div></div>
-  </div>
-  <div class="detail" id="detail">
-    <div class="grow"><h2 id="dTitle">Bir mezar taşı seç</h2><p id="dText">Dokunduğun mezara mum yakılır. Mum hakkın bitince bir iş gömerek yenisini kazan.</p></div>
-    <button class="btn" id="dBtn" type="button" disabled>Mum yak</button>
-  </div>
-</section>
+
 
 <section class="band tabp" data-panel="planlar" id="planlar" aria-labelledby="hPlan">
   <div class="wrap"><h2 id="hPlan" class="sec">Diriltme planlarım</h2><p class="note" id="planSum"></p><ul class="plans" id="plans"></ul></div>
@@ -306,6 +295,19 @@ footer{padding:26px max(5vw,16px);font-size:12px;color:var(--mut);text-align:cen
     <h2 id="hTeam">Proje ekibi</h2>
     <p style="margin:-6px 0 14px;color:var(--mut)">Bu siteyi geliştiren ekip üyeleri: ad, soyad ve bölüm.</p>
     <div class="people" id="people"></div>
+  </div>
+</section>
+
+<section class="board" id="buyuk" aria-labelledby="hBoard">
+  <div class="head"><div><h2 id="hBoard">Büyük mezarlık</h2><p>Yukarıda uğurlanan her iş burada canlı olarak yerini alır. Bir mezar taşına dokun, önüne mum yak.</p></div>
+    <div class="rules"><span>Başta 1 mum hakkın var</span><span>Her gömdüğün iş: +2 mum</span><span>Her mum: 1 hak</span></div></div>
+  <div class="field">
+    <svg class="hill" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60Q300 0 600 40T1200 30V80H0Z" fill="var(--g1)"/></svg>
+    <div class="yard" id="yard"><div class="empty">Mezarlık kapısı açılıyor…</div></div>
+  </div>
+  <div class="detail" id="detail">
+    <div class="grow"><h2 id="dTitle">Bir mezar taşı seç</h2><p id="dText">Dokunduğun mezara mum yakılır. Mum hakkın bitince bir iş gömerek yenisini kazan.</p></div>
+    <button class="btn" id="dBtn" type="button" disabled>Mum yak</button>
   </div>
 </section>
 
@@ -602,8 +604,9 @@ api('/api/meta').then(m => {
   const opts = a => a.map(x => `<option>${esc(x)}</option>`).join('');
   $('fCat').innerHTML = opts(m.cats); $('fCause').innerHTML = opts(m.causes); $('tCat').innerHTML += opts(m.cats);
 }).catch(() => {});
-const TAB_OF = { gom: 'gom', taslar: 'gom', buyuk: 'buyuk', planlar: 'planlar', analiz: 'analiz', ekip: 'ekip' };
+const TAB_OF = { gom: 'gom', taslar: 'gom', planlar: 'planlar', analiz: 'analiz', ekip: 'ekip' };
 function showTab(name, focusMenu) {
+  if (name === 'buyuk') { $('buyuk').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
   const t = TAB_OF[name] || 'gom';
   document.querySelectorAll('.tabp').forEach(p => { p.hidden = p.dataset.panel !== t; });
   document.querySelectorAll('.sections [data-tab]').forEach(a => a.setAttribute('aria-selected', a.dataset.tab === t ? 'true' : 'false'));
@@ -613,11 +616,11 @@ function showTab(name, focusMenu) {
 }
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]'); if (!a) return;
-  const id = a.getAttribute('href').slice(1); if (!(id in TAB_OF)) return;
+  const id = a.getAttribute('href').slice(1); if (!(id in TAB_OF) && id !== 'buyuk') return;
   e.preventDefault(); showTab(id);
-  try { history.replaceState(null, '', '#' + id); } catch (err) {}
+  if (id !== 'buyuk') try { history.replaceState(null, '', '#' + id); } catch (err) {}
 });
-showTab(location.hash.slice(1));
+showTab(location.hash.slice(1) === 'buyuk' ? 'gom' : location.hash.slice(1)); if (location.hash === '#buyuk') setTimeout(() => showTab('buyuk'), 300);
 window.addEventListener('hashchange', () => showTab(location.hash.slice(1)));
 api('/api/me').then(m => setBal(m.candles)).catch(() => {});
 loadPlans();
