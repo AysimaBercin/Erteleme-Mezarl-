@@ -6,7 +6,8 @@ const crypto = require('crypto');
 
 const PORT = process.env.PORT || 3000;
 const CATS = ['Spor', 'Dil öğrenme', 'Yan proje', 'Diyet', 'Kitap', 'Ders', 'Hobi', 'Diğer'];
-const CAUSES = ['Yarın başlarım', 'Dizi maratonu', 'Motivasyon kaybı', 'Sınav haftası', 'Mükemmeliyetçilik', 'Yeni bir fikir', 'Para bitti', 'Diğer'];
+const CAUSES = ['Yarın başlarım', 'Hedef çok büyüktü', 'Plansız başladım', 'Sonuç alamadım', 'Motivasyon kaybı', 'Dizi maratonu', 'Sınav haftası', 'Mükemmeliyetçilik', 'Yeni bir fikir', 'Diğer'];
+const KINDS = ['abandoned', 'failed'];
 const REACTIONS = { candle: 'candles', flower: 'flowers', metoo: 'metoo' };
 
 // ---------- Depolama: DATABASE_URL varsa PostgreSQL, yoksa bellek (yerel geliştirme) ----------
@@ -22,6 +23,8 @@ if (process.env.DATABASE_URL) {
         epitaph TEXT NOT NULL, born DATE, died DATE, buried_by TEXT NOT NULL,
         candles INT NOT NULL DEFAULT 0, flowers INT NOT NULL DEFAULT 0, metoo INT NOT NULL DEFAULT 0,
         created_at TIMESTAMPTZ NOT NULL DEFAULT now())`);
+      await pool.query(`ALTER TABLE graves ADD COLUMN IF NOT EXISTS kind TEXT NOT NULL DEFAULT 'abandoned'`);
+      await pool.query(`ALTER TABLE graves ADD COLUMN IF NOT EXISTS lesson TEXT NOT NULL DEFAULT ''`);
       const { rows } = await pool.query('SELECT count(*)::int AS n FROM graves');
       if (rows[0].n === 0) for (const g of SEED) await this.add(g);
     },
@@ -35,10 +38,10 @@ if (process.env.DATABASE_URL) {
     },
     async add(g) {
       const { rows } = await pool.query(
-        `INSERT INTO graves (id,title,cat,cause,epitaph,born,died,buried_by,candles,flowers,metoo)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING *`,
+        `INSERT INTO graves (id,title,cat,cause,epitaph,born,died,buried_by,candles,flowers,metoo,kind,lesson)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) RETURNING *`,
         [g.id || crypto.randomUUID(), g.title, g.cat, g.cause, g.epitaph, g.born || null, g.died || null, g.by,
-         g.candles || 0, g.flowers || 0, g.metoo || 0]);
+         g.candles || 0, g.flowers || 0, g.metoo || 0, g.kind || 'abandoned', g.lesson || '']);
       return fromRow(rows[0]);
     },
     async react(id, col) {
@@ -50,7 +53,8 @@ if (process.env.DATABASE_URL) {
         coalesce(sum(flowers),0)::int AS flowers, coalesce(sum(metoo),0)::int AS metoo FROM graves`);
       const c = await pool.query(`SELECT cause, count(*)::int AS n FROM graves GROUP BY cause ORDER BY n DESC LIMIT 1`);
       const k = await pool.query(`SELECT cat, count(*)::int AS n FROM graves GROUP BY cat ORDER BY n DESC LIMIT 1`);
-      return { ...rows[0], topCause: c.rows[0] || null, topCat: k.rows[0] || null };
+      const f = await pool.query(`SELECT count(*) FILTER (WHERE kind='failed')::int AS failed, count(*) FILTER (WHERE lesson <> '')::int AS lessons FROM graves`);
+      return { ...rows[0], ...f.rows[0], topCause: c.rows[0] || null, topCat: k.rows[0] || null };
     },
   };
 } else {
@@ -65,14 +69,14 @@ if (process.env.DATABASE_URL) {
     },
     async add(g) {
       const x = { id: crypto.randomUUID(), title: g.title, cat: g.cat, cause: g.cause, epitaph: g.epitaph, born: g.born || null,
-        died: g.died || null, by: g.by, candles: g.candles || 0, flowers: g.flowers || 0, metoo: g.metoo || 0, createdAt: new Date().toISOString() };
+        died: g.died || null, by: g.by, kind: g.kind || 'abandoned', lesson: g.lesson || '', candles: g.candles || 0, flowers: g.flowers || 0, metoo: g.metoo || 0, createdAt: new Date().toISOString() };
       mem.push(x); return x;
     },
     async react(id, col) { const g = mem.find(x => x.id === id); if (!g) return null; g[col]++; return g; },
     async stats() {
       const sum = k => mem.reduce((s, g) => s + g[k], 0);
       const top = k => { const m = {}; mem.forEach(g => m[g[k]] = (m[g[k]] || 0) + 1); const e = Object.entries(m).sort((a, b) => b[1] - a[1])[0]; return e ? { [k]: e[0], n: e[1] } : null; };
-      return { graves: mem.length, candles: sum('candles'), flowers: sum('flowers'), metoo: sum('metoo'), topCause: top('cause'), topCat: top('cat') };
+      return { graves: mem.length, failed: mem.filter(g => g.kind === 'failed').length, lessons: mem.filter(g => g.lesson).length, candles: sum('candles'), flowers: sum('flowers'), metoo: sum('metoo'), topCause: top('cause'), topCat: top('cat') };
     },
   };
 }
@@ -80,16 +84,17 @@ if (process.env.DATABASE_URL) {
 function fromRow(r) {
   const d = v => (v instanceof Date ? v.toISOString().slice(0, 10) : v);
   return { id: r.id, title: r.title, cat: r.cat, cause: r.cause, epitaph: r.epitaph, born: d(r.born), died: d(r.died),
-    by: r.buried_by, candles: r.candles, flowers: r.flowers, metoo: r.metoo,
+    by: r.buried_by, kind: r.kind || 'abandoned', lesson: r.lesson || '', candles: r.candles, flowers: r.flowers, metoo: r.metoo,
     createdAt: r.created_at instanceof Date ? r.created_at.toISOString() : r.created_at };
 }
 
 const SEED = [
-  { title: 'Her sabah 6\'da koşu', cat: 'Spor', cause: 'Yarın başlarım', epitaph: 'Alarm çaldı. Kimse kalkmadı.', born: '2026-01-01', died: '2026-01-03', by: 'Mezarlık bekçisi', candles: 14, flowers: 6, metoo: 21 },
+  { title: 'Her sabah 6\'da koşu', cat: 'Spor', cause: 'Yarın başlarım', epitaph: 'Alarm çaldı. Kimse kalkmadı.', born: '2026-01-01', died: '2026-01-03', by: 'Mezarlık bekçisi', kind: 'abandoned', lesson: 'Sabah 6 yerine akşam 15 dakikayla başlamalıydım.', candles: 14, flowers: 6, metoo: 21 },
   { title: 'Duolingo İspanyolca serisi', cat: 'Dil öğrenme', cause: 'Dizi maratonu', epitaph: 'Baykuş hâlâ arıyor. Açmayın.', born: '2025-09-12', died: '2026-02-28', by: 'Mezarlık bekçisi', candles: 9, flowers: 11, metoo: 17 },
-  { title: 'Kendi oyun motorumu yazacaktım', cat: 'Yan proje', cause: 'Mükemmeliyetçilik', epitaph: 'Mimarisi kusursuzdu. Kendisi hiç yoktu.', born: '2024-06-01', died: '2024-06-20', by: 'Mezarlık bekçisi', candles: 7, flowers: 3, metoo: 12 },
+  { title: 'Kendi oyun motorumu yazacaktım', cat: 'Yan proje', cause: 'Mükemmeliyetçilik', epitaph: 'Mimarisi kusursuzdu. Kendisi hiç yoktu.', kind: 'failed', lesson: 'Önce çalışan küçük bir sürüm, sonra mükemmellik.', born: '2024-06-01', died: '2024-06-20', by: 'Mezarlık bekçisi', candles: 7, flowers: 3, metoo: 12 },
   { title: 'Şekeri bırakma kararı', cat: 'Diyet', cause: 'Sınav haftası', epitaph: 'Bir paket bisküviye yenik düştü.', born: '2026-11-01', died: '2026-11-04', by: 'Mezarlık bekçisi', candles: 5, flowers: 8, metoo: 9 },
-  { title: 'Yılda 52 kitap hedefi', cat: 'Kitap', cause: 'Yeni bir fikir', epitaph: 'Üçüncü kitabın 40. sayfasında huzura erdi.', born: '2026-01-01', died: '2026-03-15', by: 'Mezarlık bekçisi', candles: 4, flowers: 5, metoo: 15 },
+  { title: 'Hackathon için mobil uygulama', cat: 'Yan proje', cause: 'Sonuç alamadım', epitaph: '48 saat uyanık kaldı. Demo günü açılmadı.', born: '2026-10-10', died: '2026-10-12', by: 'Mezarlık bekçisi', kind: 'failed', lesson: 'Son 6 saati teste ayır.', candles: 8, flowers: 9, metoo: 6 },
+  { title: 'Yılda 52 kitap hedefi', cat: 'Kitap', cause: 'Hedef çok büyüktü', epitaph: 'Üçüncü kitabın 40. sayfasında huzura erdi.', born: '2026-01-01', died: '2026-03-15', by: 'Mezarlık bekçisi', candles: 4, flowers: 5, metoo: 15 },
 ];
 
 // ---------- Yardımcılar ----------
@@ -128,7 +133,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'POST' && url.pathname === '/api/graves') {
       if (limited(ip)) return send(res, 429, { error: 'Biraz yavaş. Mezarlık kazıcısı yoruldu.' });
       const b = await readBody(req);
-      const g = { title: clean(b.title, 60), cat: b.cat, cause: b.cause, epitaph: clean(b.epitaph, 120), born: b.born || null, died: b.died || null, by: clean(b.by, 30) || 'Anonim yaslı' };
+      const g = { title: clean(b.title, 60), cat: b.cat, cause: b.cause, epitaph: clean(b.epitaph, 120), born: b.born || null, died: b.died || null, by: clean(b.by, 30) || 'Anonim yaslı', kind: KINDS.includes(b.kind) ? b.kind : 'abandoned', lesson: clean(b.lesson, 120) };
       if (g.title.length < 2) return send(res, 400, { error: 'Neyi gömdüğünü yaz.' });
       if (g.epitaph.length < 2) return send(res, 400, { error: 'Mezar taşı yazısı boş kalamaz.' });
       if (!CATS.includes(g.cat) || !CAUSES.includes(g.cause)) return send(res, 400, { error: 'Kategori ya da ölüm sebebi geçersiz.' });
