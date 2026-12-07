@@ -221,6 +221,8 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && (url.pathname === '/' || url.pathname === '/index.html'))
       return send(res, 200, fs.readFileSync(INDEX), 'text/html; charset=utf-8');
     const vid = /^[a-zA-Z0-9-]{8,64}$/.test(req.headers['x-visitor'] || '') ? req.headers['x-visitor'] : null;
+    if (req.method === 'GET' && (url.pathname === '/disiplin' || url.pathname === '/disiplin.html'))
+      return send(res, 200, fs.readFileSync(path.join(__dirname, 'public', 'disiplin.html')), 'text/html; charset=utf-8');
     if (req.method === 'GET' && (url.pathname === '/mezarlik' || url.pathname === '/bahce.html'))
       return send(res, 200, fs.readFileSync(path.join(__dirname, 'public', 'bahce.html')), 'text/html; charset=utf-8');
     if (req.method === 'GET' && url.pathname === '/api/me') {

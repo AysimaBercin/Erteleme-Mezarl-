@@ -125,6 +125,10 @@ textarea{resize:vertical;min-height:54px}.row2{display:grid;grid-template-column
 .split{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:6px 0 10px}.split u{background:var(--lav)}.split s{background:var(--flame)}
 .apan p{margin:4px 0;font-size:13px}
 .device{padding-top:0}.device details{background:var(--card);border-radius:16px;padding:12px 16px;box-shadow:0 2px 0 var(--line)}.device summary{cursor:pointer;font-weight:800;min-height:32px;display:flex;align-items:center}.device p{font-size:13px;color:var(--mut)}.code code{font-size:13px;background:var(--bg2);padding:4px 8px;border-radius:8px;overflow-wrap:anywhere}.rc{display:flex;gap:6px;flex-wrap:wrap}.rc input{flex:1 1 220px;width:auto}
+.sections{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:14px max(5vw,16px);background:var(--bg2);border-bottom:2px solid var(--line)}
+.sections a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:700;font-size:13px;box-shadow:0 2px 0 var(--line)}
+.sections a:hover{background:color-mix(in srgb,var(--lav) 30%,var(--card))}.sections a.hl{background:var(--peach);color:#3b2f4a}
+html{scroll-behavior:smooth;scroll-padding-top:12px}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .empty{padding:40px;text-align:center;color:var(--mut);border:2px dashed var(--line);border-radius:24px}
 .note{font-size:12px;color:var(--mut)}
 /* sıralama ve ekip */
@@ -171,7 +175,7 @@ footer{padding:26px max(5vw,16px);font-size:12px;color:var(--mut);text-align:cen
 </style>
 </head>
 <body>
-<nav class="top"><a href="/" class="brand">Erteleme Mezarlığı</a><a href="#buyuk" class="play">Büyük mezarlık</a><span class="balance" title="Her iş gömdüğünde 2 mum kazanırsın">Mum hakkın: <b id="bal">–</b></span></nav>
+<nav class="top"><a href="/" class="brand">Erteleme Mezarlığı</a><a href="#buyuk" class="play">Büyük mezarlık</a><a href="/disiplin" class="play">Disiplin rehberi</a><span class="balance" title="Her iş gömdüğünde 2 mum kazanırsın">Mum hakkın: <b id="bal">–</b></span></nav>
 <header class="band hero">
   <div class="wrap">
     <div>
@@ -217,6 +221,9 @@ footer{padding:26px max(5vw,16px);font-size:12px;color:var(--mut);text-align:cen
   </div>
 </header>
 
+<nav class="sections" aria-label="Bölümler">
+  <a href="#gom">Bir işi göm</a><a href="#taslar">Mezar taşları</a><a href="#buyuk">Büyük mezarlık</a><a href="#planlar">Diriltme planlarım</a><a href="#analiz">Erteleme analizi</a><a href="/disiplin" class="hl">Disiplin rehberi</a><a href="#ekip">Proje ekibi</a>
+</nav>
 <main class="band">
   <div class="wrap">
     <form class="panel" id="gom" novalidate>
@@ -245,7 +252,7 @@ footer{padding:26px max(5vw,16px);font-size:12px;color:var(--mut);text-align:cen
       <button class="cta" type="submit" id="fBtn">Toprağa ver</button>
     </form>
 
-    <section aria-labelledby="hGraves">
+    <section id="taslar" aria-labelledby="hGraves">
       <h2 id="hGraves" style="font-size:clamp(28px,4vw,40px);margin-bottom:16px">Mezar taşları</h2>
       <div class="tools">
         <div class="seg" role="group" aria-label="Sıralama">
@@ -275,11 +282,11 @@ footer{padding:26px max(5vw,16px);font-size:12px;color:var(--mut);text-align:cen
   </div>
 </section>
 
-<section class="band" id="planlar" hidden aria-labelledby="hPlan">
+<section class="band" id="planlar" aria-labelledby="hPlan">
   <div class="wrap"><h2 id="hPlan" class="sec">Diriltme planlarım</h2><p class="note" id="planSum"></p><ul class="plans" id="plans"></ul></div>
 </section>
 
-<section class="band analiz" aria-labelledby="hAn">
+<section class="band analiz" id="analiz" aria-labelledby="hAn">
   <div class="wrap">
     <h2 id="hAn" class="sec">Erteleme analizi</h2>
     <p class="note" id="aInsight"></p>
@@ -293,7 +300,7 @@ footer{padding:26px max(5vw,16px);font-size:12px;color:var(--mut);text-align:cen
   </div>
 </section>
 
-<section class="band team" aria-labelledby="hTeam">
+<section class="band team" id="ekip" aria-labelledby="hTeam">
   <div class="wrap">
     <h2 id="hTeam">Proje ekibi</h2>
     <p style="margin:-6px 0 14px;color:var(--mut)">Bu siteyi geliştiren ekip üyeleri: ad, soyad ve bölüm.</p>
@@ -500,7 +507,7 @@ const SUGGEST = { 'Yarın başlarım': 'Şimdi 5 dakikalık bir zamanlayıcı ku
 async function loadPlans() {
   try {
     const list = await api('/api/revivals');
-    $('planlar').hidden = !list.length;
+    if (!list.length) { $('plans').innerHTML = ''; $('planSum').textContent = 'Henüz bir iş diriltmedin. Bir mezar taşını aç ve "Diriltiyorum" de; ilk adımın burada gün gün takip edilir.'; return; }
     const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
     const today = new Date(); today.setHours(12);
     const days14 = Array.from({ length: 14 }, (_, i) => { const d = new Date(today); d.setDate(d.getDate() - 13 + i); return d; });
