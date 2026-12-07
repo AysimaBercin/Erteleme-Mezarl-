@@ -94,6 +94,19 @@ textarea{resize:vertical;min-height:54px}.row2{display:grid;grid-template-column
 .acts button[aria-pressed=true]{background:color-mix(in srgb,var(--flame) 22%,var(--card))}
 .acts .fl[aria-pressed=true]{background:color-mix(in srgb,var(--moss) 25%,var(--card))}
 .seemore{display:inline-flex;align-items:center;min-height:36px;padding:0 16px;border:2px solid var(--line);background:var(--card);border-radius:999px;cursor:pointer;font-weight:700;color:var(--ink);text-decoration:none;margin:4px}
+/* kompakt üçlü ızgara: ayrıntı büyük pencerede */
+#grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px}
+#grid .grave{cursor:pointer}
+#grid .stone{padding:12px 12px 8px 8px;box-shadow:inset -8px 0 0 color-mix(in srgb,var(--c) 80%,#3b2f4a 12%),inset 4px 4px 0 color-mix(in srgb,var(--c) 40%,#fff);margin:0 3px}
+#grid .face{transform:scale(.6);margin:-6px auto -4px}
+#grid .rip,#grid .age,#grid .lesson,#grid .meta,#grid .tag:not(:first-child){display:none}
+#grid .stone h3{font-size:13px;margin:2px 0}#grid .dates{font-size:10px;white-space:normal}
+#grid blockquote{font-size:12px;margin:6px 0 2px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#grid .tag{font-size:10px;padding:2px 6px}
+#grid .base{height:12px;border-top-width:4px;margin-bottom:6px}#grid .base svg{height:24px}
+#grid .acts{gap:3px}#grid .acts button{min-height:32px;padding:3px 0;flex-direction:row;justify-content:center;gap:3px;font-size:11px;border-radius:9px}
+#grid .acts button svg{width:13px;height:13px}#grid .acts b{font-size:11px}#grid .acts .al{display:none}
+@media(max-width:380px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .empty{padding:40px;text-align:center;color:var(--mut);border:2px dashed var(--line);border-radius:24px}
 .note{font-size:12px;color:var(--mut)}
 /* sıralama ve ekip */
@@ -290,9 +303,9 @@ function stone(g) {
   const isNew = !first && !seen.has(g.id);
   const acts = Object.keys(FIELD).map(k => {
     const on = mine[g.id + k];
-    return `<button type="button" class="${k === 'flower' ? 'fl' : ''}" data-id="${esc(g.id)}" data-k="${k}" aria-pressed="${on ? 'true' : 'false'}" aria-label="${LABEL[k]}: ${g[FIELD[k]]}">${ICON[k]}<b>${Number(g[FIELD[k]]) || 0}</b>${LABEL[k]}</button>`;
+    return `<button type="button" class="${k === 'flower' ? 'fl' : ''}" data-id="${esc(g.id)}" data-k="${k}" aria-pressed="${on ? 'true' : 'false'}" aria-label="${LABEL[k]}: ${g[FIELD[k]]}">${ICON[k]}<b>${Number(g[FIELD[k]]) || 0}</b><span class="al">${LABEL[k]}</span></button>`;
   }).join('');
-  return `<article class="grave"><div class="stone c${hue(g.id)}${isNew ? ' new' : ''}">
+  return `<article class="grave" data-id="${esc(g.id)}"><div class="stone c${hue(g.id)}${isNew ? ' new' : ''}">
     <div class="face" aria-hidden="true"><i></i><i></i><b></b><b></b><s></s></div>
     <div class="rip">Burada huzurla uyuyor</div>
     <h3>${esc(g.title)}</h3>
@@ -389,7 +402,7 @@ async function onAct(e) {
   } catch (err) { toast(err.message); }
   b.disabled = false;
 }
-$('grid').addEventListener('click', onAct);
+$('grid').addEventListener('click', e => { if (e.target.closest('button[data-k]')) return onAct(e); const c = e.target.closest('.grave'); if (c) openModal(c.dataset.id); });
 $('mBody').addEventListener('click', onAct);
 let openId = null, lastFocus = null;
 function openModal(id) {
