@@ -127,8 +127,9 @@ textarea{resize:vertical;min-height:54px}.row2{display:grid;grid-template-column
 .device{padding-top:0}.device details{background:var(--card);border-radius:16px;padding:12px 16px;box-shadow:0 2px 0 var(--line)}.device summary{cursor:pointer;font-weight:800;min-height:32px;display:flex;align-items:center}.device p{font-size:13px;color:var(--mut)}.code code{font-size:13px;background:var(--bg2);padding:4px 8px;border-radius:8px;overflow-wrap:anywhere}.rc{display:flex;gap:6px;flex-wrap:wrap}.rc input{flex:1 1 220px;width:auto}
 .sections{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:14px max(5vw,16px);background:var(--bg2);border-bottom:2px solid var(--line)}
 .sections a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:700;font-size:13px;box-shadow:0 2px 0 var(--line)}
-.sections a:hover{background:color-mix(in srgb,var(--lav) 30%,var(--card))}.sections a.hl{background:var(--peach);color:#3b2f4a}
-html{scroll-behavior:smooth;scroll-padding-top:12px}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.sections a:hover{background:color-mix(in srgb,var(--lav) 30%,var(--card))}.sections a[aria-selected=true]{background:var(--ink);color:var(--bg)}.tabp[hidden]{display:none!important}
+.sections a.hl{background:var(--peach);color:#3b2f4a}
+
 .empty{padding:40px;text-align:center;color:var(--mut);border:2px dashed var(--line);border-radius:24px}
 .note{font-size:12px;color:var(--mut)}
 /* sıralama ve ekip */
@@ -221,10 +222,10 @@ footer{padding:26px max(5vw,16px);font-size:12px;color:var(--mut);text-align:cen
   </div>
 </header>
 
-<nav class="sections" aria-label="Bölümler">
-  <a href="#gom">Bir işi göm</a><a href="#taslar">Mezar taşları</a><a href="#buyuk">Büyük mezarlık</a><a href="#planlar">Diriltme planlarım</a><a href="#analiz">Erteleme analizi</a><a href="/disiplin" class="hl">Disiplin rehberi</a><a href="#ekip">Proje ekibi</a>
+<nav class="sections" role="tablist" aria-label="Bölümler">
+  <a href="#gom" role="tab" data-tab="gom">Göm ve mezar taşları</a><a href="#buyuk" role="tab" data-tab="buyuk">Büyük mezarlık</a><a href="#planlar" role="tab" data-tab="planlar">Diriltme planlarım</a><a href="#analiz" role="tab" data-tab="analiz">Erteleme analizi</a><a href="#ekip" role="tab" data-tab="ekip">Proje ekibi</a><a href="/disiplin" class="hl">Disiplin rehberi</a>
 </nav>
-<main class="band">
+<main class="band tabp" data-panel="gom">
   <div class="wrap">
     <form class="panel" id="gom" novalidate>
       <h2>Bir işi göm</h2>
@@ -269,7 +270,7 @@ footer{padding:26px max(5vw,16px);font-size:12px;color:var(--mut);text-align:cen
   </div>
 </main>
 
-<section class="board" id="buyuk" aria-labelledby="hBoard">
+<section class="board tabp" data-panel="buyuk" id="buyuk" aria-labelledby="hBoard">
   <div class="head"><div><h2 id="hBoard">Büyük mezarlık</h2><p>Yukarıda uğurlanan her iş burada canlı olarak yerini alır. Bir mezar taşına dokun, önüne mum yak.</p></div>
     <div class="rules"><span>Başta 1 mum hakkın var</span><span>Her gömdüğün iş: +2 mum</span><span>Her mum: 1 hak</span></div></div>
   <div class="field">
@@ -282,11 +283,11 @@ footer{padding:26px max(5vw,16px);font-size:12px;color:var(--mut);text-align:cen
   </div>
 </section>
 
-<section class="band" id="planlar" aria-labelledby="hPlan">
+<section class="band tabp" data-panel="planlar" id="planlar" aria-labelledby="hPlan">
   <div class="wrap"><h2 id="hPlan" class="sec">Diriltme planlarım</h2><p class="note" id="planSum"></p><ul class="plans" id="plans"></ul></div>
 </section>
 
-<section class="band analiz" id="analiz" aria-labelledby="hAn">
+<section class="band analiz tabp" data-panel="analiz" id="analiz" aria-labelledby="hAn">
   <div class="wrap">
     <h2 id="hAn" class="sec">Erteleme analizi</h2>
     <p class="note" id="aInsight"></p>
@@ -300,7 +301,7 @@ footer{padding:26px max(5vw,16px);font-size:12px;color:var(--mut);text-align:cen
   </div>
 </section>
 
-<section class="band team" id="ekip" aria-labelledby="hTeam">
+<section class="band team tabp" data-panel="ekip" id="ekip" aria-labelledby="hTeam">
   <div class="wrap">
     <h2 id="hTeam">Proje ekibi</h2>
     <p style="margin:-6px 0 14px;color:var(--mut)">Bu siteyi geliştiren ekip üyeleri: ad, soyad ve bölüm.</p>
@@ -547,7 +548,7 @@ function openModal(id) {
   $('shBtn').addEventListener('click', () => makeShare(g));
   $('rvForm').addEventListener('submit', async ev => {
     ev.preventDefault();
-    try { await api('/api/graves/' + encodeURIComponent(id) + '/revive', { step: $('rvStep').value }); toast('Diriltildi! İlk adımın "Diriltme planlarım" bölümünde.'); closeModal(); loadPlans(); refresh(); $('planlar').scrollIntoView({ behavior: 'smooth' }); }
+    try { await api('/api/graves/' + encodeURIComponent(id) + '/revive', { step: $('rvStep').value }); toast('Diriltildi! İlk adımın "Diriltme planlarım" bölümünde.'); closeModal(); loadPlans(); refresh(); showTab('planlar'); }
     catch (e) { toast(e.message); }
   }); $('modal').hidden = false; document.body.style.overflow = 'hidden'; $('mClose').focus();
 }
@@ -587,7 +588,7 @@ $('gom').addEventListener('submit', async e => {
     $('fTitle').value = ''; $('fEpi').value = ''; $('fBorn').value = ''; $('fLes').value = ''; $('cLes').textContent = '0/120'; $('cTitle').textContent = '0/60'; $('cEpi').textContent = '0/120';
     sort = 'new'; document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x.dataset.sort === 'new' ? 'true' : 'false'));
     $('tCat').value = ''; await loadGraves(); loadStats();
-    $('buyuk').scrollIntoView({ behavior: 'smooth' });
+    showTab('buyuk');
     toast('Uğurlandı ve 2 mum kazandın! Büyük mezarlıkta yakabilirsin.');
   } catch (err) { $('fErr').textContent = err.message; }
   $('fBtn').disabled = false; $('fBtn').textContent = 'Toprağa ver';
@@ -601,6 +602,23 @@ api('/api/meta').then(m => {
   const opts = a => a.map(x => `<option>${esc(x)}</option>`).join('');
   $('fCat').innerHTML = opts(m.cats); $('fCause').innerHTML = opts(m.causes); $('tCat').innerHTML += opts(m.cats);
 }).catch(() => {});
+const TAB_OF = { gom: 'gom', taslar: 'gom', buyuk: 'buyuk', planlar: 'planlar', analiz: 'analiz', ekip: 'ekip' };
+function showTab(name, focusMenu) {
+  const t = TAB_OF[name] || 'gom';
+  document.querySelectorAll('.tabp').forEach(p => { p.hidden = p.dataset.panel !== t; });
+  document.querySelectorAll('.sections [data-tab]').forEach(a => a.setAttribute('aria-selected', a.dataset.tab === t ? 'true' : 'false'));
+  const menu = document.querySelector('.sections'), top = menu.getBoundingClientRect().top;
+  if (top < 0) menu.scrollIntoView({ block: 'start' });
+  if (name === 'taslar') $('taslar').scrollIntoView({ block: 'start' });
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  const id = a.getAttribute('href').slice(1); if (!(id in TAB_OF)) return;
+  e.preventDefault(); showTab(id);
+  try { history.replaceState(null, '', '#' + id); } catch (err) {}
+});
+showTab(location.hash.slice(1));
+window.addEventListener('hashchange', () => showTab(location.hash.slice(1)));
 api('/api/me').then(m => setBal(m.candles)).catch(() => {});
 loadPlans();
 $('myCode').textContent = VID;
