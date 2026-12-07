@@ -87,7 +87,9 @@ function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on
 let bal = null, graves = [], sel = null, justLit = null;
 function setBal(n) { bal = n; $('bal').textContent = n; const b = $('bal').parentElement; b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); $('dBtn').disabled = !sel; }
 
-const STONE = '<svg class="s" viewBox="0 0 120 120" aria-hidden="true"><path d="M12 118c0-10-4-16-10-20c8 3 13 10 13 20Z" fill="#7cc35a"/><rect x="14" y="98" width="92" height="20" fill="#e3e3e3"/><rect x="14" y="94" width="92" height="6" fill="#a9a9a9"/><path d="M26 96V44a34 34 0 0 1 68 0v52Z" fill="#a2a2a2"/><path d="M26 96V44a30 33 0 0 1 60 0v52Z" fill="#b4b4b4"/><text x="56" y="56" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="15" fill="#6d6d74">R.I.P</text><rect x="40" y="64" width="32" height="4" rx="2" fill="#9a9aa0"/><rect x="44" y="72" width="24" height="4" rx="2" fill="#9a9aa0"/><path d="M100 118c1-11 6-18 14-22c-5 7-8 14-9 22Z" fill="#5aa045"/><path d="M108 118c2-7 6-10 11-12c-4 4-6 8-7 12Z" fill="#7cc35a"/></svg>';
+const hue = id => [...String(id)].reduce((a, c) => a + c.charCodeAt(0), 0) % 4;
+const PASTEL = ['#d9ceff', '#c5ecd8', '#ffd3c2', '#cbe5f9'], SIDE = ['#bfaef0', '#a6dcc0', '#f5b8a0', '#a8cdee'];
+const STONE = id => { const h = hue(id); return `<svg class="s" viewBox="0 0 120 120" aria-hidden="true"><path d="M12 118c0-10-4-16-10-20c8 3 13 10 13 20Z" fill="#7cc35a"/><rect x="14" y="98" width="92" height="20" fill="#e3e3e3"/><rect x="14" y="94" width="92" height="6" fill="#a9a9a9"/><path d="M26 96V44a34 34 0 0 1 68 0v52Z" fill="${SIDE[h]}"/><path d="M26 96V44a30 33 0 0 1 60 0v52Z" fill="${PASTEL[h]}"/><path d="M41 50q5 6 10 0M61 50q5 6 10 0" stroke="#3b2f4a" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="38" cy="61" rx="6" ry="3.5" fill="#ff9fb2"/><ellipse cx="74" cy="61" rx="6" ry="3.5" fill="#ff9fb2"/><path d="M51 62q5 5 10 0" stroke="#3b2f4a" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M100 118c1-11 6-18 14-22c-5 7-8 14-9 22Z" fill="#5aa045"/><path d="M108 118c2-7 6-10 11-12c-4 4-6 8-7 12Z" fill="#7cc35a"/></svg>`; };
 const CANDLE = cls => `<svg class="${cls}" viewBox="0 0 14 26"><path class="flame" d="M7 0c4 5 4 8 0 10c-4-2-4-5 0-10Z" fill="#ffad42"/><rect x="3" y="11" width="8" height="15" rx="2" fill="#fff4e0" stroke="#e8d6b8"/></svg>`;
 
 function render() {
@@ -96,7 +98,7 @@ function render() {
     const n = Number(g.candles) || 0, shown = Math.min(n, 5);
     const c = Array.from({ length: shown }, (_, i) => CANDLE(g.id === justLit && i === shown - 1 ? 'drop' : '')).join('');
     return `<button type="button" class="g${n ? ' lit' : ''}" data-id="${esc(g.id)}" aria-pressed="${g.id === sel ? 'true' : 'false'}" aria-label="${esc(g.title)}: ${n} mum. Mum yak.">
-      <span class="glow"></span>${STONE}<span class="cands">${c}</span>${n > 5 ? `<span class="more">×${n}</span>` : ''}<span class="plate">${esc(g.title)}</span></button>`;
+      <span class="glow"></span>${STONE(g.id)}<span class="cands">${c}</span>${n > 5 ? `<span class="more">×${n}</span>` : ''}<span class="plate">${esc(g.title)}</span></button>`;
   }).join('');
   justLit = null;
 }
