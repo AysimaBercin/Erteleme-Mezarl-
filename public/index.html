@@ -6,7 +6,7 @@
 <title>Erteleme Mezarlığı</title>
 <meta name="description" content="Ertelemeyi yenmek için: yarım bıraktığın ya da sonuç alamadığın işleri göm, sebebini adlandır, dersini çıkar.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Grenze+Gotisch:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: sevecen ve tatlı; ertelemeyi suçlamadan, gülümseterek ele alır.
    IDEA: bahar sabahında küçük bir bahçe mezarlığı; her mezar taşı uyuyan, yanakları pembe bir karakter.
@@ -31,7 +31,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* karşılama */
 .hero{background:linear-gradient(#1a1430,#2b2150 55%,#3a2c5e);padding-bottom:0;color:#f3ecff}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:stretch}
-.hero h1{font-size:clamp(29px,6vw,46px);color:#f3ecff;text-shadow:0 2px 0 #120d22}
+.hero h1{font-family:'Grenze Gotisch',serif;font-weight:700;letter-spacing:.5px;font-size:clamp(36px,7vw,58px);line-height:1.05;color:#f3ecff;text-shadow:0 2px 0 #120d22,0 0 18px rgba(201,184,255,.35)}
 .hero p.lead{font-size:15px;max-width:34em;color:#d3c8e6;margin:12px 0 18px}
 .steps{list-style:none;padding:0;margin:0 0 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:12px;color:var(--mut)}
 .steps li{background:var(--card);border-radius:16px;padding:10px 12px;box-shadow:0 3px 0 var(--line)}
@@ -788,6 +788,7 @@ function storyStone(x, g, i, sx, sy, w, h) {
 }
 $('igStory').addEventListener('click', async () => {
   let st = {}; try { st = await api('/api/stats'); } catch (e) {}
+  try { await document.fonts.load('700 100px "Grenze Gotisch"', 'Erteleme Mezarlığı'); } catch (e) {}
   let my = { graves: [], revivals: [] }; try { my = await api('/api/mine'); } catch (e) {}
   const mineG = (my.graves || []).slice(0, 3), mineR = (my.revivals || []).slice(0, 2), personal = mineG.length > 0 || mineR.length > 0;
   const today = new Date(); const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -797,8 +798,8 @@ $('igStory').addEventListener('click', async () => {
   x.fillStyle = '#fff'; for (let i = 0; i < 90; i++) { x.globalAlpha = .25 + (i % 5) / 10; x.beginPath(); x.arc((i * 197) % 1080, (i * 131) % 700, 1.5 + (i % 3), 0, 7); x.fill(); } x.globalAlpha = 1;
   // üst başlık
   x.textAlign = 'center'; x.fillStyle = '#f3ecff';
-  if (personal) { x.font = '800 96px "Baloo 2", sans-serif'; x.fillText('Erteleme Mezarlığım', 540, 170); x.font = '600 40px Nunito, sans-serif'; x.fillStyle = '#d3c8e6'; x.fillText('Uğurladım, adlandırdım, dersimi çıkardım.', 540, 240); }
-  else { x.font = '800 120px "Baloo 2", sans-serif'; x.fillText('Erteleme', 540, 260); x.fillText('Mezarlığı', 540, 385);
+  if (personal) { x.font = '700 104px "Grenze Gotisch", serif'; x.fillText('Erteleme Mezarlığım', 540, 170); x.font = '600 40px Nunito, sans-serif'; x.fillStyle = '#d3c8e6'; x.fillText('Uğurladım, adlandırdım, dersimi çıkardım.', 540, 240); }
+  else { x.font = '700 140px "Grenze Gotisch", serif'; x.fillText('Erteleme', 540, 260); x.fillText('Mezarlığı', 540, 395);
   x.font = '600 42px Nunito, sans-serif'; x.fillStyle = '#d3c8e6'; x.fillText('Yarım kalan işini uğurla,', 540, 475); x.fillText('sebebini adlandır, dersini çıkar.', 540, 530); }
   // karşılama sahnesini (ay, ağaçlar, yarasalar, çit, fenerler, mezar taşları) görsele çiz
   const svgEl = document.querySelector('.scene');
