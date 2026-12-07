@@ -212,7 +212,7 @@ function send(res, code, body, type = 'application/json; charset=utf-8') {
 function readBody(req) {
   return new Promise((ok, fail) => {
     let s = ''; req.on('data', c => { s += c; if (s.length > 10000) { fail(new Error('too big')); req.destroy(); } });
-    req.on('end', () => { try { ok(JSON.parse(s || '{}')); } catch (e) { fail(e); } });
+    req.on('end', () => { try { const v = JSON.parse(s || '{}'); ok(v && typeof v === 'object' ? v : {}); } catch (e) { ok({}); } });
   });
 }
 const clean = (v, max) => String(v || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, max);

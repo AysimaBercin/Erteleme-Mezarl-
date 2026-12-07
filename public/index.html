@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Erteleme Mezarlığı</title>
 <meta name="description" content="Ertelemeyi yenmek için: yarım bıraktığın ya da sonuç alamadığın işleri göm, sebebini adlandır, dersini çıkar.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cpath d=%22M14 60V28a18 18 0 0 1 36 0v32Z%22 fill=%22%23c9b8ff%22/%3E%3Cpath d=%22M24 32q4 4 8 0M36 32q4 4 8 0%22 stroke=%22%233b2f4a%22 stroke-width=%223%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Grenze+Gotisch:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -39,7 +40,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .cta{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 16px;border-radius:999px;border:0;background:var(--peach);color:var(--accent-ink);font-weight:700;cursor:pointer;text-decoration:none;margin-bottom:22px;box-shadow:0 4px 0 #e9967a}
 .cta:active{transform:translateY(2px);box-shadow:0 2px 0 #e9967a}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:clamp(28px,4vw,56px)}
-.stats div{background:var(--card);border-radius:16px;padding:12px 14px;box-shadow:0 3px 0 var(--line)}
+.stats div{color:var(--ink);background:var(--card);border-radius:16px;padding:12px 14px;box-shadow:0 3px 0 var(--line)}
 .stats b{display:block;font:800 clamp(16px,3vw,22px)/1.1 'Baloo 2',sans-serif}.stats span{font-size:12px;color:var(--mut)}
 .scene{width:100%;height:100%;max-height:620px;display:block;align-self:stretch}
 .glowl{animation:gl 2.4s ease-in-out infinite alternate}@keyframes gl{to{opacity:.5}}
@@ -113,7 +114,7 @@ textarea{resize:vertical;min-height:54px}.row2{display:grid;grid-template-column
 .rv{font-size:12px;font-weight:700;color:#2e7d4f;margin-top:4px}#grid .rv{display:none}
 .revive{background:var(--card);border-radius:18px;padding:14px 16px;margin-top:4px}.revive h3{font-size:17px}.revive p{margin:4px 0 8px;font-size:13px;color:var(--mut)}
 .revive input{margin-bottom:8px}.revive .cta{width:100%;justify-content:center;margin:0}
-.share{margin-top:10px;text-align:center}.share img{width:100%;border-radius:14px;margin-top:8px;display:block}.shbtns{display:flex;gap:6px;justify-content:center;margin-top:6px}
+.share{margin-top:10px;text-align:center}.mbox .share{background:var(--card);border-radius:14px;padding:10px}.share img{width:100%;border-radius:14px;margin-top:8px;display:block}.shbtns{display:flex;gap:6px;justify-content:center;margin-top:6px}
 .plans{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
 .plans li{display:flex;flex-direction:column;gap:10px;background:var(--card);border-radius:14px;padding:10px 14px;box-shadow:0 2px 0 var(--line)}
 .ph{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}.ph>div:first-child{display:flex;flex-direction:column}.pst{text-align:right;font-size:12px;color:var(--mut);white-space:nowrap}.pst strong{font:800 22px "Baloo 2",sans-serif;color:var(--flame)}
@@ -126,10 +127,11 @@ textarea{resize:vertical;min-height:54px}.row2{display:grid;grid-template-column
 .split{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:6px 0 10px}.split u{background:var(--lav)}.split s{background:var(--flame)}
 .apan p{margin:4px 0;font-size:13px}
 .device{padding-top:0}.device details{background:var(--card);border-radius:16px;padding:12px 16px;box-shadow:0 2px 0 var(--line)}.device summary{cursor:pointer;font-weight:800;min-height:32px;display:flex;align-items:center}.device p{font-size:13px;color:var(--mut)}.code code{font-size:13px;background:var(--bg2);padding:4px 8px;border-radius:8px;overflow-wrap:anywhere}.rc{display:flex;gap:6px;flex-wrap:wrap}.rc input{flex:1 1 220px;width:auto}
-.sections{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:14px max(5vw,16px);background:var(--bg2);border-bottom:2px solid var(--line)}
-.sections a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:700;font-size:13px;box-shadow:0 2px 0 var(--line)}
-.sections a:hover{background:color-mix(in srgb,var(--lav) 30%,var(--card))}.sections a[aria-selected=true]{background:var(--ink);color:var(--bg)}.tabp[hidden]{display:none!important}
-.sections a.hl{background:var(--peach);color:#3b2f4a}
+.sections{display:flex;gap:4px;justify-content:center;padding:0 max(5vw,16px);background:var(--bg2);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}.sections::-webkit-scrollbar{display:none}
+.sections a{position:relative;flex:0 0 auto;display:inline-flex;align-items:center;white-space:nowrap;min-height:48px;padding:0 16px;color:var(--mut);text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.2px;border-bottom:3px solid transparent;transition:color .15s,border-color .15s}
+.sections a:hover{color:var(--ink);border-bottom-color:color-mix(in srgb,var(--lav) 45%,transparent)}.sections a[aria-selected=true]{color:var(--ink);border-bottom-color:var(--lav)}.sections a:focus-visible{outline:2px solid var(--lav);outline-offset:-4px}.tabp[hidden]{display:none!important}
+.sections a.jump,.sections a.hl{color:light-dark(#b4532f,var(--peach))}
+@media (max-width:700px){.sections{justify-content:flex-start}}
 
 /* disiplin rehberi */
 .dis .dhero{background:transparent;color:var(--ink)}
@@ -169,13 +171,13 @@ textarea{resize:vertical;min-height:54px}.row2{display:grid;grid-template-column
 .board h2{font-size:clamp(28px,4vw,40px)}.board .head p{margin:4px 0 0;color:var(--mut)}
 .rules{display:flex;gap:8px;flex-wrap:wrap;font-size:12px}.rules span{background:var(--card);border-radius:12px;padding:6px 10px;box-shadow:0 2px 0 var(--line)}
 .board .empty{grid-column:1/-1}
-.field{position:relative;background:linear-gradient(var(--sky1),var(--sky2) 90px,var(--g1) 90px,var(--g2));padding:110px max(4vw,12px) 50px;min-height:70vh}
+.field{position:relative;overflow-x:clip;background:linear-gradient(var(--sky1),var(--sky2) 90px,var(--g1) 90px,var(--g2));padding:110px max(4vw,12px) 50px;min-height:70vh}
 .field::before{content:"";position:absolute;inset:90px 0 0;background:radial-gradient(circle at 20% 30%,rgba(255,255,255,.12) 0 2px,transparent 3px) 0 0/38px 30px;pointer-events:none}
 .hill{position:absolute;left:0;right:0;top:40px;height:80px;pointer-events:none;width:100%}
 .yard{position:relative;z-index:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:54px 30px;max-width:1300px;margin:0 auto;align-items:end}
 .g{--dx:0px;--dy:0px;--r:0deg;--sc:1;--lift:0px;transform:translate(calc(var(--dx) * var(--k,1)),calc(var(--dy) * var(--k,1) + var(--lift))) rotate(var(--r)) scale(var(--sc))}
 @media (max-width:600px){.yard{--k:.35;gap:44px 16px}}
-.deco0{position:absolute;inset:120px 0 0;pointer-events:none;z-index:0}.deco0 svg{position:absolute}
+.deco0{position:absolute;inset:120px 0 0;pointer-events:none;z-index:0;overflow:hidden}.deco0 svg{position:absolute}
 .sw{position:relative;display:block;width:100%;max-width:120px}.sw::before{content:"";position:absolute;left:4%;right:4%;bottom:-6px;height:18px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#8a6248 0 45%,#6d4b37 46% 70%,transparent 72%);z-index:-1}
 .dec{position:relative;display:flex;align-items:end;justify-content:center;pointer-events:none;transform:translate(var(--dx,0),var(--dy,0))}.dec svg{width:var(--w,90px);height:auto;display:block}
 .deco{position:absolute;inset:90px 0 0;pointer-events:none;overflow:hidden;z-index:2}
@@ -208,7 +210,7 @@ textarea{resize:vertical;min-height:54px}.row2{display:grid;grid-template-column
 .person{background:var(--card);border-radius:20px;padding:18px 22px;min-width:240px;box-shadow:0 3px 0 var(--line)}
 .person b{font:800 16px 'Baloo 2',sans-serif;display:block}.person span{color:var(--mut)}
 footer{padding:26px max(5vw,16px);font-size:12px;color:var(--mut);text-align:center}
-.modal{position:fixed;inset:0;z-index:20;background:rgba(40,30,55,.55);display:grid;place-items:center;padding:16px;overflow-y:auto}.modal[hidden]{display:none}
+.modal{position:fixed;inset:0;z-index:20;background:rgba(12,9,24,.8);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px;overflow-y:auto}.modal[hidden]{display:none}
 .mbox{position:relative;width:min(440px,100%);animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
 .mbox .stone{padding:30px 34px 22px 26px}.mbox .stone h3{font-size:26px}.mbox .stone blockquote{font-size:18px}.mbox .face{transform:scale(1.4);margin-bottom:12px}
 .mbox .dates,.mbox .stone .meta,.mbox .lesson{font-size:15px}.mbox .base{margin-bottom:12px}.mbox .acts button{font-size:13px;min-height:50px}
@@ -672,10 +674,10 @@ async function loadAnalytics() {
     const maxC = Math.max(1, ...a.causes.map(x => x.n)), maxK = Math.max(1, ...a.cats.map(x => x.n)), maxL = Math.max(1, ...a.avgLife.map(x => x.days));
     $('aCause').innerHTML = bars(a.causes.slice(0, 6), maxC);
     $('aCat').innerHTML = bars(a.cats.slice(0, 6), maxK);
-    $('aLife').innerHTML = bars(a.avgLife.map(x => ({ name: x.name, n: x.days, label: x.days + ' gün' })), maxL, true);
+    $('aLife').innerHTML = bars(a.avgLife.map(x => ({ name: x.name, n: x.days, label: x.days ? x.days + ' gün' : 'aynı gün' })), maxL, true);
     const t = Math.max(1, a.total), pf = Math.round(a.kinds.failed / t * 100);
-    $('aKind').innerHTML = `<div class="split"><u style="width:${100 - pf}%"></u><s style="width:${pf}%"></s></div><p><b>%${100 - pf}</b> yarım bırakıldı · <b>%${pf}</b> denendi ama sonuç alınamadı</p><p><b>${a.withLesson}</b> mezarda ders çıkarıldı (%${Math.round(a.withLesson / t * 100)})</p><p>Diriltme: <b>${a.revive.total}</b> plan, <b>${a.revive.done}</b> tamamlandı (%${a.revive.rate})</p>`;
-    $('aInsight').textContent = a.causes[0] ? 'En sık ölüm sebebi "' + a.causes[0].name + '". ' + (a.avgLife[0] ? 'En kısa ömür ortalaması "' + a.avgLife[0].name + '" kategorisinde: ' + a.avgLife[0].days + ' gün.' : '') : '';
+    $('aKind').innerHTML = `<div class="split"><u style="width:${100 - pf}%"></u><s style="width:${pf}%"></s></div><p><b>%${100 - pf}</b> yarım bırakıldı · <b>%${pf}</b> denendi ama sonuç alınamadı</p><p><b>${a.withLesson}</b> mezarda ders çıkarıldı (%${Math.round(a.withLesson / t * 100)})</p><p>Diriltme: <b>${a.revive.total}</b> plan, <b>${a.revive.done}</b> planda en az bir gün çalışıldı (%${a.revive.rate})</p>`;
+    $('aInsight').textContent = a.causes[0] ? 'En sık ölüm sebebi "' + a.causes[0].name + '". ' + (a.avgLife[0] ? 'En kısa ömür ortalaması "' + a.avgLife[0].name + '" kategorisinde: ' + (a.avgLife[0].days ? a.avgLife[0].days + ' gün.' : 'aynı gün bırakılmış.') : '') : '';
   } catch (e) {}
 }
 $('plans').addEventListener('click', async e => {
