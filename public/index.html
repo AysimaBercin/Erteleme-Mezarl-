@@ -58,6 +58,7 @@ textarea{resize:vertical;min-height:54px}.row2{display:grid;grid-template-column
 .kind input{position:absolute;opacity:0;width:1px;height:1px}
 .kind label:has(input:checked){border-color:var(--lav);background:color-mix(in srgb,var(--lav) 25%,var(--card))}
 .kind label:has(input:focus-visible){outline:3px solid var(--flame)}
+.kvkk{font-size:12px;color:var(--mut);margin:6px 0 0;line-height:1.4}
 .err{color:#d9443a;font-size:12px;min-height:1.4em;margin:8px 0 0}
 .panel .cta{width:100%;justify-content:center;margin:10px 0 4px}
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
@@ -92,6 +93,7 @@ textarea{resize:vertical;min-height:54px}.row2{display:grid;grid-template-column
 .acts button b{font-size:12px}.acts button svg{width:20px;height:20px}
 .acts button[aria-pressed=true]{background:color-mix(in srgb,var(--flame) 22%,var(--card))}
 .acts .fl[aria-pressed=true]{background:color-mix(in srgb,var(--moss) 25%,var(--card))}
+.seemore{display:inline-flex;align-items:center;min-height:36px;padding:0 16px;border:2px solid var(--line);background:var(--card);border-radius:999px;cursor:pointer;font-weight:700;color:var(--ink);text-decoration:none;margin:4px}
 .empty{padding:40px;text-align:center;color:var(--mut);border:2px dashed var(--line);border-radius:24px}
 .note{font-size:12px;color:var(--mut)}
 /* sıralama ve ekip */
@@ -104,6 +106,8 @@ textarea{resize:vertical;min-height:54px}.row2{display:grid;grid-template-column
 .hill{position:absolute;left:0;right:0;top:40px;height:80px;pointer-events:none;width:100%}
 .yard{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:34px 18px;max-width:1300px;margin:0 auto}
 .g{position:relative;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;transition:transform .15s}
+.lightbtn{position:absolute;top:6px;right:-4px;z-index:2;width:34px;height:34px;border-radius:50%;border:2px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 2px 0 var(--line)}.lightbtn svg{width:12px;height:22px}.lightbtn:hover{background:color-mix(in srgb,var(--flame) 25%,var(--card))}
+.g.on .plate{background:var(--lav);color:#3b2f4a}
 .g.fresh{animation:pop .6s cubic-bezier(.3,1.6,.5,1)}.mine{position:absolute;top:-8px;left:4px;background:var(--flame);color:#3b2f4a;font-size:11px;font-weight:800;border-radius:999px;padding:1px 7px}
 .g:hover{transform:translateY(-4px)}.g[aria-pressed=true] .plate{background:var(--lav);color:#3b2f4a}
 .g svg.s{width:100%;max-width:120px;height:auto;display:block}
@@ -184,8 +188,9 @@ footer{padding:26px max(5vw,16px);font-size:12px;color:var(--mut);text-align:cen
       <textarea id="fEpi" maxlength="120" placeholder="Örn. Pazartesi başlayacaktı. Hangi pazartesi olduğunu söylemedi." required></textarea>
       <label for="fLes">Bu mezardan çıkardığım ders <span class="count" id="cLes">0/120</span></label>
       <textarea id="fLes" maxlength="120" placeholder="Örn. Hedefi küçültüp her gün 10 dakikayla başlamalıydım."></textarea>
-      <label for="fBy">Gömen kişi (takma ad)</label>
-      <input id="fBy" maxlength="30" placeholder="Anonim yaslı">
+      <label for="fBy">İsim veya rumuz (isteğe bağlı)</label>
+      <input id="fBy" maxlength="30" placeholder="Boş bırakırsan: Anonim yaslı" autocomplete="off">
+      <p class="kvkk">Gerçek adını yazmak zorunda değilsin, rumuz öneririz. Telefon, e-posta, okul numarası gibi kişisel bilgi yazma. Hesap yok; sadece yazdıkların ve tarayıcına atanan rastgele bir mum kimliği saklanır.</p>
       <p class="err" id="fErr" role="alert"></p>
       <button class="cta" type="submit" id="fBtn">Toprağa ver</button>
     </form>
@@ -201,6 +206,7 @@ footer{padding:26px max(5vw,16px);font-size:12px;color:var(--mut);text-align:cen
         <input id="tQ" type="search" placeholder="Mezar ara…" aria-label="Mezar ara">
       </div>
       <div class="grid" id="grid"><div class="empty">Bahçe kapısı açılıyor…</div></div>
+      <p style="text-align:center;margin:18px 0 0"><button type="button" class="seemore" id="more" hidden>Tümünü göster</button> <a class="seemore" href="#buyuk">Büyük mezarlığa in</a></p>
       <p class="note" id="sync"></p>
     </section>
   </div>
@@ -226,7 +232,7 @@ footer{padding:26px max(5vw,16px);font-size:12px;color:var(--mut);text-align:cen
   </div>
 </section>
 
-<footer>Erteleme Mezarlığı · YZ destekli kodlama dersi projesi · Node.js + PostgreSQL · Burada kimse yargılanmaz. Uğurlanan her işten bir ders kalır.</footer>
+<footer>Erteleme Mezarlığı · YZ destekli kodlama dersi projesi · Node.js + PostgreSQL · Burada kimse yargılanmaz. Uğurlanan her işten bir ders kalır.<br>Gizlilik: Üyelik ve kişisel veri istenmez. İsim alanı isteğe bağlıdır; mum hakkı için tarayıcına rastgele bir kimlik atanır, kötüye kullanımı önlemek için IP adresi yalnızca anlık olarak bellekte tutulur, kaydedilmez.</footer>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -244,7 +250,7 @@ const ICON = {
 const LABEL = { candle: 'Mum yak', flower: 'Çiçek bırak', metoo: 'Ben de' };
 const FIELD = { candle: 'candles', flower: 'flowers', metoo: 'metoo' };
 
-let graves = [], sort = 'new', seen = new Set(), first = true;
+let showAll = false, graves = [], sort = 'new', seen = new Set(), first = true;
 let mine = {};
 try { mine = JSON.parse(localStorage.getItem('mezarlik-tepki') || '{}'); } catch (e) {}
 const saveMine = () => { try { localStorage.setItem('mezarlik-tepki', JSON.stringify(mine)); } catch (e) {} };
@@ -297,7 +303,10 @@ function stone(g) {
 function render() {
   const q = $('tQ').value.trim().toLocaleLowerCase('tr');
   const list = graves.filter(g => !q || (g.title + ' ' + g.epitaph + ' ' + g.by + ' ' + (g.lesson || '')).toLocaleLowerCase('tr').includes(q));
-  $('grid').innerHTML = list.length ? list.map(stone).join('') : '<div class="empty">Bu köşede henüz kimse yatmıyor. İlk mezarı sen kaz.</div>';
+  const shown = showAll || q ? list : list.slice(0, 6);
+  $('grid').innerHTML = list.length ? shown.map(stone).join('') : '<div class="empty">Bu köşede henüz kimse yatmıyor. İlk mezarı sen kaz.</div>';
+  $('more').hidden = list.length <= 6 || !!q;
+  $('more').textContent = showAll ? 'Daha az göster' : 'Tümünü göster (' + list.length + ')';
   graves.forEach(g => seen.add(g.id)); first = false;
 }
 
@@ -318,8 +327,9 @@ function renderYard() {
   $('yard').innerHTML = all.map(g => {
     const n = Number(g.candles) || 0, shown = Math.min(n, 5), isNew = !yardFirst && !yardSeen.has(g.id);
     const c = Array.from({ length: shown }, (_, i) => CANDLE(g.id === justLit && i === shown - 1 ? 'drop' : '')).join('');
-    return `<button type="button" class="g${n ? ' lit' : ''}${isNew ? ' fresh' : ''}" data-id="${esc(g.id)}" aria-pressed="${g.id === sel ? 'true' : 'false'}" aria-label="${esc(g.title)}: ${n} mum. Mum yak.">
-      <span class="glow"></span>${STONE_S(g.id)}<span class="cands">${c}</span>${n > 5 ? `<span class="more">×${n}</span>` : ''}${g.id === myLast ? '<span class="mine">Senin</span>' : ''}<span class="plate">${esc(g.title)}</span></button>`;
+    return `<div class="g${n ? ' lit' : ''}${isNew ? ' fresh' : ''}${g.id === sel ? ' on' : ''}" data-id="${esc(g.id)}" role="button" tabindex="0" aria-label="${esc(g.title)}: ${n} mum. Ayrıntıyı göster.">
+      <button type="button" class="lightbtn" data-light="${esc(g.id)}" aria-label="${esc(g.title)} için mum yak" title="Mum yak">${CANDLE('')}</button>
+      <span class="glow"></span>${STONE_S(g.id)}<span class="cands">${c}</span>${n > 5 ? `<span class="more">×${n}</span>` : ''}${g.id === myLast ? '<span class="mine">Senin</span>' : ''}<span class="plate">${esc(g.title)}</span></div>`;
   }).join('');
   all.forEach(g => yardSeen.add(g.id)); yardFirst = false; justLit = null;
 }
@@ -329,8 +339,9 @@ function showDetail() {
   $('dText').textContent = '“' + g.epitaph + '”' + (g.lesson ? '  Ders: ' + g.lesson : '');
   $('dBtn').disabled = false;
 }
+function pick(id) { sel = id; showDetail(); renderYard(); }
 async function lightCandle(id) {
-  sel = id; showDetail(); renderYard();
+  sel = id; showDetail();
   if ($('bal').textContent === '0') { toast('Mum hakkın kalmadı. Bir iş gömerek 2 mum kazan.'); return; }
   try {
     const g = await api('/api/graves/' + encodeURIComponent(id) + '/candle', {});
@@ -340,7 +351,8 @@ async function lightCandle(id) {
     toast('Mum yakıldı! Kalan hakkın: ' + $('bal').textContent);
   } catch (e) { if (/kalmadı/.test(e.message)) setBal(0); toast(e.message); }
 }
-$('yard').addEventListener('click', e => { const b = e.target.closest('.g'); if (b) lightCandle(b.dataset.id); });
+$('yard').addEventListener('click', e => { const l = e.target.closest('[data-light]'); if (l) { e.stopPropagation(); lightCandle(l.dataset.light); return; } const b = e.target.closest('.g'); if (b) pick(b.dataset.id); });
+$('yard').addEventListener('keydown', e => { const b = e.target.closest('.g'); if (b && e.target === b && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(b.dataset.id); } });
 $('dBtn').addEventListener('click', () => sel && lightCandle(sel));
 async function loadStats() {
   try {
@@ -379,6 +391,7 @@ document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click'
 }));
 $('tCat').addEventListener('change', loadGraves);
 $('tQ').addEventListener('input', render);
+$('more').addEventListener('click', () => { showAll = !showAll; render(); });
 
 // form
 const counter = (inp, out, max) => inp.addEventListener('input', () => { $(out).textContent = inp.value.length + '/' + max; });
