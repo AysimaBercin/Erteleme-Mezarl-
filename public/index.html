@@ -47,7 +47,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* ana bölüm */
 main .wrap{display:grid;grid-template-columns:340px minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
 .panel{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:22px}
-@media(min-width:900px){.panel.sticky{position:sticky;top:16px}}
+
 .panel h2{font-size:20px;margin-bottom:4px}.panel p.hint{margin:0 0 12px;color:var(--mut);font-size:12px}
 label{display:block;font-size:12px;font-weight:700;margin:12px 0 4px}
 input,select,textarea{width:100%;font-size:14px;padding:6px 10px;min-height:34px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
@@ -169,7 +169,7 @@ footer{padding:26px max(5vw,16px);font-size:12px;color:var(--mut);text-align:cen
 
 <main class="band">
   <div class="wrap">
-    <form class="panel sticky" id="gom" novalidate>
+    <form class="panel" id="gom" novalidate>
       <h2>Bir işi göm</h2>
       <p class="hint">Utanma, herkes bir şeyleri yarım bıraktı ya da denedi ve olmadı. Mezar taşın herkese açık görünür.</p>
       <label>Ne oldu?</label>
@@ -227,7 +227,8 @@ footer{padding:26px max(5vw,16px);font-size:12px;color:var(--mut);text-align:cen
 
 <section class="band team" aria-labelledby="hTeam">
   <div class="wrap">
-    <h2 id="hTeam">Mezarlık kadrosu</h2>
+    <h2 id="hTeam">Proje ekibi</h2>
+    <p style="margin:-6px 0 14px;color:var(--mut)">Bu siteyi geliştiren ekip üyeleri: ad, soyad ve bölüm.</p>
     <div class="people" id="people"></div>
   </div>
 </section>
