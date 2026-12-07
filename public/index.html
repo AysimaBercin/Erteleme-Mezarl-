@@ -314,7 +314,7 @@ const STONE_S = id => { const h = hue(id); return `<svg class="s" viewBox="0 0 1
 const CANDLE = cls => `<svg class="${cls}" viewBox="0 0 14 26"><path class="flame" d="M7 0c4 5 4 8 0 10c-4-2-4-5 0-10Z" fill="#ffad42"/><rect x="3" y="11" width="8" height="15" rx="2" fill="#fff4e0" stroke="#e8d6b8"/></svg>`;
 let all = [], sel = null, justLit = null, myLast = null; const yardSeen = new Set(); let yardFirst = true;
 function renderYard() {
-  if (!all.length) { $('yard').innerHTML = '<div class="empty">Henüz kimse uğurlanmadı. İlk işi sen göm.</div>'; return; }
+  if (!all.length) { $('yard').innerHTML = '<div class="empty">Mezarlık sessiz ve huzurlu. Yukarıdan ilk işi sen uğurla, burada ilk taş seninki olsun.</div>'; return; }
   $('yard').innerHTML = all.map(g => {
     const n = Number(g.candles) || 0, shown = Math.min(n, 5), isNew = !yardFirst && !yardSeen.has(g.id);
     const c = Array.from({ length: shown }, (_, i) => CANDLE(g.id === justLit && i === shown - 1 ? 'drop' : '')).join('');
