@@ -108,6 +108,19 @@ textarea{resize:vertical;min-height:54px}.row2{display:grid;grid-template-column
 #grid .acts{gap:3px}#grid .acts button{min-height:32px;padding:3px 0;flex-direction:row;justify-content:center;gap:3px;font-size:11px;border-radius:9px}
 #grid .acts button svg{width:13px;height:13px}#grid .acts b{font-size:11px}#grid .acts .al{display:none}
 @media(max-width:380px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sec{font-size:clamp(26px,4vw,38px);margin-bottom:6px}
+.rv{font-size:12px;font-weight:700;color:#2e7d4f;margin-top:4px}#grid .rv{display:none}
+.revive{background:var(--card);border-radius:18px;padding:14px 16px;margin-top:4px}.revive h3{font-size:17px}.revive p{margin:4px 0 8px;font-size:13px;color:var(--mut)}
+.revive input{margin-bottom:8px}.revive .cta{width:100%;justify-content:center;margin:0}
+.plans{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.plans li{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--card);border-radius:14px;padding:10px 14px;box-shadow:0 2px 0 var(--line)}
+.plans li div{display:flex;flex-direction:column}.plans li span{color:var(--mut);font-size:13px}.plans li.done span{text-decoration:line-through}.plans em{font-style:normal;font-weight:800;color:#2e7d4f;white-space:nowrap}
+.analiz{background:var(--bg2)}.agrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:12px 0}
+.apan{background:var(--card);border-radius:16px;padding:14px 16px;box-shadow:0 2px 0 var(--line)}.apan h3{font-size:15px;margin-bottom:8px}
+.br{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) auto;gap:8px;align-items:center;font-size:12px;margin:5px 0}.br span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.br i{height:10px;background:var(--bg2);border-radius:5px;overflow:hidden}.br u{display:block;height:100%;background:linear-gradient(90deg,var(--lav),var(--flame));border-radius:5px}.br b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.split{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:6px 0 10px}.split u{background:var(--lav)}.split s{background:var(--flame)}
+.apan p{margin:4px 0;font-size:13px}
 .empty{padding:40px;text-align:center;color:var(--mut);border:2px dashed var(--line);border-radius:24px}
 .note{font-size:12px;color:var(--mut)}
 /* sıralama ve ekip */
@@ -258,6 +271,24 @@ footer{padding:26px max(5vw,16px);font-size:12px;color:var(--mut);text-align:cen
   </div>
 </section>
 
+<section class="band" id="planlar" hidden aria-labelledby="hPlan">
+  <div class="wrap"><h2 id="hPlan" class="sec">Diriltme planlarım</h2><p class="note" id="planSum"></p><ul class="plans" id="plans"></ul></div>
+</section>
+
+<section class="band analiz" aria-labelledby="hAn">
+  <div class="wrap">
+    <h2 id="hAn" class="sec">Erteleme analizi</h2>
+    <p class="note" id="aInsight"></p>
+    <div class="agrid">
+      <div class="apan"><h3>En sık ölüm sebepleri</h3><div id="aCause"></div></div>
+      <div class="apan"><h3>En çok gömülen kategoriler</h3><div id="aCat"></div></div>
+      <div class="apan"><h3>Kategoriye göre ortalama ömür</h3><div id="aLife"></div></div>
+      <div class="apan"><h3>Yarım bırakılan ve denenen</h3><div id="aKind"></div></div>
+    </div>
+    <p class="note">Veriler tüm ziyaretçilerin gömdüğü işlerden canlı hesaplanır. Örnek mezarlar da hesaba dahildir.</p>
+  </div>
+</section>
+
 <section class="band team" aria-labelledby="hTeam">
   <div class="wrap">
     <h2 id="hTeam">Proje ekibi</h2>
@@ -330,6 +361,7 @@ function stone(g) {
     <blockquote>“${esc(g.epitaph)}”</blockquote>
     ${g.lesson ? `<p class="lesson"><b>Çıkarılan ders</b>${esc(g.lesson)}</p>` : ''}
     <div class="meta">Gömen: ${esc(g.by)}</div>
+    ${g.revived ? `<div class="rv">${Number(g.revived)} kişi yeniden başladı · ${Number(g.revived_done) || 0} kişi ilk adımı attı</div>` : ''}
     </div><div class="base">${GRASS}</div>
     <div class="acts">${acts}</div>
   </article>`;
@@ -400,7 +432,7 @@ async function loadStats() {
   } catch (e) {}
 }
 
-function refresh() { loadGraves(); loadStats(); }
+function refresh() { loadGraves(); loadStats(); loadAnalytics(); }
 
 // tepkiler
 async function onAct(e) {
@@ -420,10 +452,42 @@ async function onAct(e) {
 $('grid').addEventListener('click', e => { if (e.target.closest('button[data-k]')) return onAct(e); const c = e.target.closest('.grave'); if (c) openModal(c.dataset.id); });
 $('mBody').addEventListener('click', onAct);
 let openId = null, lastFocus = null;
+const SUGGEST = { 'Yarın başlarım': 'Şimdi 5 dakikalık bir zamanlayıcı kur ve sadece başla.', 'Hedef çok büyüktü': 'Hedefi 10 parçaya böl, bugün sadece ilk parçayı yap.', 'Plansız başladım': '3 maddelik mini plan yaz: ne, ne zaman, nerede.', 'Sonuç alamadım': 'İşe yaramayan tek şeyi yaz, sadece onu değiştirip yeniden dene.', 'Motivasyon kaybı': 'Bunu neden istediğini tek cümleyle yaz ve görünür bir yere as.', 'Dizi maratonu': 'Telefonu başka odaya koy, 15 dakika sadece bu işe ayır.', 'Sınav haftası': 'Sınavdan sonraki ilk güne 10 dakikalık bir hatırlatıcı kur.', 'Mükemmeliyetçilik': '5 dakikada bilerek "yeterince iyi" bir ilk taslak yap.', 'Yeni bir fikir': 'Yeni fikri bir nota yazıp park et, bu işe 5 dakika ver.', 'Diğer': 'Bu işin en küçük ilk adımını yaz ve 5 dakika içinde yap.' };
+async function loadPlans() {
+  try {
+    const list = await api('/api/revivals');
+    $('planlar').hidden = !list.length;
+    $('plans').innerHTML = list.map(p => `<li class="${p.done ? 'done' : ''}"><div><b>${esc(p.title || '')}</b><span>${esc(p.step)}</span></div>${p.done ? '<em>Yapıldı</em>' : `<button type="button" class="seemore" data-done="${esc(p.id)}">Yaptım</button>`}</li>`).join('');
+    const d = list.filter(p => p.done).length;
+    $('planSum').textContent = list.length + ' iş dirilttin, ' + d + ' tanesinde ilk adımı attın.';
+  } catch (e) {}
+}
+async function loadAnalytics() {
+  try {
+    const a = await api('/api/analytics');
+    const bars = (rows, total, unit) => rows.map(x => `<div class="br"><span>${esc(x.name)}</span><i><u style="width:${Math.max(4, Math.round(x.n / Math.max(1, total) * 100))}%"></u></i><b>${unit ? esc(x.label) : Number(x.n)}</b></div>`).join('');
+    const maxC = Math.max(1, ...a.causes.map(x => x.n)), maxK = Math.max(1, ...a.cats.map(x => x.n)), maxL = Math.max(1, ...a.avgLife.map(x => x.days));
+    $('aCause').innerHTML = bars(a.causes.slice(0, 6), maxC);
+    $('aCat').innerHTML = bars(a.cats.slice(0, 6), maxK);
+    $('aLife').innerHTML = bars(a.avgLife.map(x => ({ name: x.name, n: x.days, label: x.days + ' gün' })), maxL, true);
+    const t = Math.max(1, a.total), pf = Math.round(a.kinds.failed / t * 100);
+    $('aKind').innerHTML = `<div class="split"><u style="width:${100 - pf}%"></u><s style="width:${pf}%"></s></div><p><b>%${100 - pf}</b> yarım bırakıldı · <b>%${pf}</b> denendi ama sonuç alınamadı</p><p><b>${a.withLesson}</b> mezarda ders çıkarıldı (%${Math.round(a.withLesson / t * 100)})</p><p>Diriltme: <b>${a.revive.total}</b> plan, <b>${a.revive.done}</b> tamamlandı (%${a.revive.rate})</p>`;
+    $('aInsight').textContent = a.causes[0] ? 'En sık ölüm sebebi "' + a.causes[0].name + '". ' + (a.avgLife[0] ? 'En kısa ömür ortalaması "' + a.avgLife[0].name + '" kategorisinde: ' + a.avgLife[0].days + ' gün.' : '') : '';
+  } catch (e) {}
+}
+$('plans').addEventListener('click', async e => {
+  const b = e.target.closest('[data-done]'); if (!b) return;
+  try { await api('/api/revivals/' + encodeURIComponent(b.dataset.done) + '/done', {}); toast('Harika! Ertelemeyi bir kez yendin.'); loadPlans(); refresh(); } catch (err) { toast(err.message); }
+});
 function openModal(id) {
   const g = all.find(x => x.id === id) || graves.find(x => x.id === id); if (!g) return;
   if (!openId) lastFocus = document.activeElement;
-  openId = id; $('mBody').innerHTML = stone(g); $('modal').hidden = false; document.body.style.overflow = 'hidden'; $('mClose').focus();
+  openId = id; $('mBody').innerHTML = stone(g) + `<form class="revive" id="rvForm"><h3>Dirilt: küçük bir adımla yeniden başla</h3><p>Ölüm sebebi "${esc(g.cause)}" ise şu 5 dakikalık ilk adım işe yarayabilir. İstersen değiştir.</p><input id="rvStep" maxlength="140" value="${esc(SUGGEST[g.cause] || SUGGEST['Diğer'])}" aria-label="İlk adım"><button class="cta" type="submit">Diriltiyorum</button></form>`;
+  $('rvForm').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    try { await api('/api/graves/' + encodeURIComponent(id) + '/revive', { step: $('rvStep').value }); toast('Diriltildi! İlk adımın "Diriltme planlarım" bölümünde.'); closeModal(); loadPlans(); refresh(); $('planlar').scrollIntoView({ behavior: 'smooth' }); }
+    catch (e) { toast(e.message); }
+  }); $('modal').hidden = false; document.body.style.overflow = 'hidden'; $('mClose').focus();
 }
 function closeModal() { openId = null; $('modal').hidden = true; document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
 $('mClose').addEventListener('click', closeModal);
@@ -476,6 +540,7 @@ api('/api/meta').then(m => {
   $('fCat').innerHTML = opts(m.cats); $('fCause').innerHTML = opts(m.causes); $('tCat').innerHTML += opts(m.cats);
 }).catch(() => {});
 api('/api/me').then(m => setBal(m.candles)).catch(() => {});
+loadPlans();
 refresh();
 setInterval(() => { if (!document.hidden) refresh(); }, 15000);
 }
