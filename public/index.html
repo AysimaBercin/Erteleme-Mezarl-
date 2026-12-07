@@ -156,6 +156,11 @@ textarea{resize:vertical;min-height:54px}.row2{display:grid;grid-template-column
 .dis .go{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:var(--peach);color:#3b2f4a;font-weight:800;text-decoration:none;white-space:nowrap}
 .dis .note{font-size:12px;color:var(--mut);margin-top:12px}
 @media(max-width:760px){.dis .dhero .wrap{grid-template-columns:minmax(0,1fr)}.dis .list li{grid-template-columns:minmax(0,1fr)}.dis .go{justify-self:start}}
+.sharebar{background:var(--bg2);padding-top:22px;padding-bottom:22px}.shwrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 24px;align-items:center}
+.shacts{display:flex;flex-wrap:wrap;gap:8px}.sbtn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--card);color:var(--ink);font-weight:800;cursor:pointer;text-decoration:none;box-shadow:0 2px 0 var(--line);font-size:13px}
+.sbtn svg{width:18px;height:18px}.sbtn.li{background:#0a66c2;color:#fff}.sbtn.ig{background:linear-gradient(45deg,#f9a03f,#d62976,#7b4bd6);color:#fff}
+.igout{grid-column:1/-1;text-align:center}.igout img{max-width:220px;border-radius:14px;display:block;margin:8px auto}
+@media(max-width:760px){.shwrap{grid-template-columns:minmax(0,1fr)}}
 .empty{padding:40px;text-align:center;color:var(--mut);border:2px dashed var(--line);border-radius:24px}
 .note{font-size:12px;color:var(--mut)}
 /* sıralama ve ekip */
@@ -374,6 +379,19 @@ footer{padding:26px max(5vw,16px);font-size:12px;color:var(--mut);text-align:cen
     <h2 id="hTeam">Proje ekibi</h2>
     <p style="margin:-6px 0 14px;color:var(--mut)">Bu siteyi geliştiren ekip üyeleri: ad, soyad ve bölüm.</p>
     <div class="people" id="people"></div>
+  </div>
+</section>
+
+<section class="band sharebar tabp" data-panel="gom" aria-labelledby="hShare">
+  <div class="wrap shwrap">
+    <div><h2 id="hShare" class="sec">Mezarlığı paylaş</h2><p class="note">Arkadaşların da yarım kalan işlerini uğurlasın. LinkedIn'de paylaş ya da Instagram hikâyen için hazır görseli indir.</p></div>
+    <div class="shacts">
+      <a class="sbtn li" id="liShare" href="https://www.linkedin.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5ZM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.84-2.06 3.78-2.06C21.2 9.04 22 11.5 22 14.7V21h-4v-5.6c0-1.34-.03-3.06-1.86-3.06c-1.87 0-2.16 1.46-2.16 2.96V21h-4z"/></svg>LinkedIn'de paylaş</a>
+      <button type="button" class="sbtn ig" id="igStory"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg>Instagram hikâye görseli</button>
+      <button type="button" class="sbtn" id="cpLink">Linki kopyala</button>
+      <button type="button" class="sbtn" id="nativeShare" hidden>Telefonda paylaş</button>
+    </div>
+    <div id="igOut" class="igout"></div>
   </div>
 </section>
 
@@ -701,6 +719,36 @@ document.addEventListener('click', e => {
 });
 showTab(location.hash.slice(1) === 'buyuk' ? 'gom' : location.hash.slice(1)); if (location.hash === '#buyuk') setTimeout(() => showTab('buyuk'), 300);
 window.addEventListener('hashchange', () => showTab(location.hash.slice(1)));
+const SITE = location.origin + '/';
+$('liShare').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(SITE);
+$('cpLink').addEventListener('click', () => navigator.clipboard.writeText(SITE).then(() => toast('Link kopyalandı.'), () => toast('Kopyalanamadı: ' + SITE)));
+if (navigator.share) { $('nativeShare').hidden = false; $('nativeShare').addEventListener('click', () => navigator.share({ title: 'Erteleme Mezarlığı', text: 'Yarım kalan işlerini uğurla, dersini çıkar.', url: SITE }).catch(() => {})); }
+$('igStory').addEventListener('click', async () => {
+  let st = {}; try { st = await api('/api/stats'); } catch (e) {}
+  const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; const x = c.getContext('2d');
+  const bg = x.createLinearGradient(0, 0, 0, 1920); bg.addColorStop(0, '#1a1430'); bg.addColorStop(1, '#3a2c5e'); x.fillStyle = bg; x.fillRect(0, 0, 1080, 1920);
+  x.fillStyle = '#fff'; for (let i = 0; i < 80; i++) { x.globalAlpha = .3 + (i % 5) / 10; x.beginPath(); x.arc((i * 197) % 1080, (i * 131) % 800, 2 + (i % 3), 0, 7); x.fill(); } x.globalAlpha = 1;
+  x.fillStyle = '#fff3c4'; x.beginPath(); x.arc(840, 260, 90, 0, 7); x.fill();
+  x.textAlign = 'center'; x.fillStyle = '#f3ecff'; x.font = '800 110px "Baloo 2", sans-serif'; x.fillText('Erteleme', 540, 560); x.fillText('Mezarlığı', 540, 680);
+  x.font = '600 44px Nunito, sans-serif'; x.fillStyle = '#d3c8e6'; x.fillText('Yarım kalan işini uğurla,', 540, 780); x.fillText('sebebini adlandır, dersini çıkar.', 540, 840);
+  const cols = ['#d9ceff', '#c5ecd8', '#ffd3c2'];
+  [[260, 1.0], [540, 1.2], [820, 1.0]].forEach(([cx, sc], i) => { const w = 180 * sc, h = 260 * sc, top = 1330 - h;
+    x.fillStyle = cols[i]; x.beginPath(); x.moveTo(cx - w / 2, 1330); x.lineTo(cx - w / 2, top + w / 2); x.arc(cx, top + w / 2, w / 2, Math.PI, 0); x.lineTo(cx + w / 2, 1330); x.closePath(); x.fill();
+    x.strokeStyle = '#3b2f4a'; x.lineWidth = 7; x.lineCap = 'round'; [[cx - 32 * sc, top + 95 * sc], [cx + 32 * sc, top + 95 * sc]].forEach(([ex, ey]) => { x.beginPath(); x.arc(ex, ey, 16 * sc, .15 * Math.PI, .85 * Math.PI); x.stroke(); });
+    x.fillStyle = '#ff9fb2'; [[cx - 58 * sc, top + 122 * sc], [cx + 58 * sc, top + 122 * sc]].forEach(([ex, ey]) => { x.beginPath(); x.ellipse(ex, ey, 17 * sc, 9 * sc, 0, 0, 7); x.fill(); }); });
+  x.fillStyle = '#33294f'; x.fillRect(0, 1330, 1080, 590);
+  x.fillStyle = '#f3ecff'; x.font = '800 64px "Baloo 2", sans-serif';
+  x.fillText((st.graves || 0) + ' iş uğurlandı', 540, 1480);
+  x.font = '600 40px Nunito, sans-serif'; x.fillStyle = '#d3c8e6'; x.fillText('En sık sebep: ' + ((st.topCause && st.topCause.cause) || '?'), 540, 1550);
+  x.fillStyle = '#ffb59a'; x.font = '800 46px "Baloo 2", sans-serif'; x.fillText(location.host || 'erteleme-mezarligi', 540, 1720);
+  x.fillStyle = '#d3c8e6'; x.font = '600 34px Nunito, sans-serif'; x.fillText('Sen neyi gömerdin?', 540, 1790);
+  c.toBlob(blob => {
+    if (!blob) { toast('Görsel oluşturulamadı.'); return; }
+    const url = URL.createObjectURL(blob), file = new File([blob], 'erteleme-mezarligi-hikaye.png', { type: 'image/png' });
+    $('igOut').innerHTML = `<img src="${url}" alt="Instagram hikâyesi için Erteleme Mezarlığı görseli"><a class="sbtn" href="${url}" download="erteleme-mezarligi-hikaye.png">Görseli indir</a> ${navigator.canShare && navigator.canShare({ files: [file] }) ? '<button type="button" class="sbtn ig" id="igSend">Instagram\'a gönder</button>' : ''}<p class="note">Instagram web'den doğrudan paylaşıma izin vermiyor: görseli indirip hikâyene ekle. Telefonda "Instagram'a gönder" ile paylaşım menüsü açılır.</p>`;
+    const b = $('igSend'); if (b) b.addEventListener('click', () => navigator.share({ files: [file], title: 'Erteleme Mezarlığı' }).catch(() => {}));
+  }, 'image/png');
+});
 api('/api/me').then(m => setBal(m.candles)).catch(() => {});
 loadPlans();
 $('myCode').textContent = VID;
