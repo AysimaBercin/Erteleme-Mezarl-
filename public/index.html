@@ -130,6 +130,32 @@ textarea{resize:vertical;min-height:54px}.row2{display:grid;grid-template-column
 .sections a:hover{background:color-mix(in srgb,var(--lav) 30%,var(--card))}.sections a[aria-selected=true]{background:var(--ink);color:var(--bg)}.tabp[hidden]{display:none!important}
 .sections a.hl{background:var(--peach);color:#3b2f4a}
 
+/* disiplin rehberi */
+.dis .dhero{background:linear-gradient(#1a1430,#2b2150 60%,#3a2c5e);color:#f3ecff}
+.dis .dhero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.dis .dhero .dh{font-size:clamp(28px,4.5vw,42px)}
+.dis .dhero p{color:#d3c8e6;font-size:15px;max-width:36em}
+.dis .fig{background:#241c3a;border-radius:18px;padding:14px}
+.dis .fig svg{width:100%;height:auto;display:block}
+.dis .leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#d3c8e6;margin-top:6px}
+.dis .leg i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.dis h2{font-size:clamp(22px,3vw,30px);margin-bottom:6px}
+.dis .lead{color:var(--mut);margin:0 0 16px;max-width:44em}
+.dis .tech{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.dis .tech article{background:var(--card);border-radius:16px;padding:14px 16px;box-shadow:0 2px 0 var(--line)}
+.dis .tech h3{font-size:16px;margin-bottom:4px}
+.dis .tech p{margin:0;font-size:13px}
+.dis .tech .try{display:block;margin-top:8px;font-size:12px;font-weight:700;color:var(--moss)}
+.dis .res{background:var(--bg2)}
+.dis .list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.dis .list li{background:var(--card);border-radius:16px;padding:12px 16px;box-shadow:0 2px 0 var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center}
+.dis .list b{font-size:15px}
+.dis .list p{margin:2px 0 0;font-size:13px;color:var(--mut)}
+.dis .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.dis .tags span{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--bg2)}
+.dis .go{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:var(--peach);color:#3b2f4a;font-weight:800;text-decoration:none;white-space:nowrap}
+.dis .note{font-size:12px;color:var(--mut);margin-top:12px}
+@media(max-width:760px){.dis .dhero .wrap{grid-template-columns:minmax(0,1fr)}.dis .list li{grid-template-columns:minmax(0,1fr)}.dis .go{justify-self:start}}
 .empty{padding:40px;text-align:center;color:var(--mut);border:2px dashed var(--line);border-radius:24px}
 .note{font-size:12px;color:var(--mut)}
 /* sıralama ve ekip */
@@ -176,7 +202,7 @@ footer{padding:26px max(5vw,16px);font-size:12px;color:var(--mut);text-align:cen
 </style>
 </head>
 <body>
-<nav class="top"><a href="/" class="brand">Erteleme Mezarlığı</a><a href="#buyuk" class="play">Büyük mezarlık</a><a href="/disiplin" class="play">Disiplin rehberi</a><span class="balance" title="Her iş gömdüğünde 2 mum kazanırsın">Mum hakkın: <b id="bal">–</b></span></nav>
+<nav class="top"><a href="/" class="brand">Erteleme Mezarlığı</a><a href="#buyuk" class="play">Büyük mezarlık</a><a href="#disiplin" class="play">Disiplin rehberi</a><span class="balance" title="Her iş gömdüğünde 2 mum kazanırsın">Mum hakkın: <b id="bal">–</b></span></nav>
 <header class="band hero">
   <div class="wrap">
     <div>
@@ -223,7 +249,7 @@ footer{padding:26px max(5vw,16px);font-size:12px;color:var(--mut);text-align:cen
 </header>
 
 <nav class="sections" role="tablist" aria-label="Bölümler">
-  <a href="#gom" role="tab" data-tab="gom">Göm ve mezar taşları</a><a href="#buyuk" class="jump">Büyük mezarlık ↓</a><a href="#planlar" role="tab" data-tab="planlar">Diriltme planlarım</a><a href="#analiz" role="tab" data-tab="analiz">Neden erteliyoruz?</a><a href="#ekip" role="tab" data-tab="ekip">Proje ekibi</a><a href="/disiplin" class="hl">Disiplin rehberi</a>
+  <a href="#gom" role="tab" data-tab="gom">Göm ve mezar taşları</a><a href="#buyuk" class="jump">Büyük mezarlık ↓</a><a href="#planlar" role="tab" data-tab="planlar">Diriltme planlarım</a><a href="#analiz" role="tab" data-tab="analiz">Neden erteliyoruz?</a><a href="#ekip" role="tab" data-tab="ekip">Proje ekibi</a><a href="#disiplin" role="tab" data-tab="disiplin" class="hl">Disiplin rehberi</a>
 </nav>
 <main class="band tabp" data-panel="gom">
   <div class="wrap">
@@ -289,6 +315,58 @@ footer{padding:26px max(5vw,16px);font-size:12px;color:var(--mut);text-align:cen
     </div>
     <p class="note">Veriler tüm ziyaretçilerin gömdüğü işlerden canlı hesaplanır. Örnek mezarlar da hesaba dahildir.</p>
   </div>
+</section>
+
+<section class="dis tabp" data-panel="disiplin" id="disiplin" hidden>
+<div class="band dhero">
+  <div class="wrap">
+    <div>
+      <h2 class="dh">Anlık motivasyon var, disiplin yok mu?</h2>
+      <p>Motivasyon bir dalga gibidir: gelir ve gider. Disiplin ise motivasyon yokken de küçük adımı atmayı sağlayan sistemdir. İyi haber: disiplin bir karakter özelliği değil, öğrenilebilen bir alışkanlık. Aşağıda bunu küçük adımlarla kurmanın yolları ve ücretsiz kaynaklar var.</p>
+    </div>
+    <div class="fig">
+      <svg viewBox="0 0 400 200" role="img" aria-label="Motivasyon zamanla inip çıkar, disiplin ise yavaş ama sürekli yükselir">
+        <g stroke="#5a4f78" stroke-width="1" fill="none"><path d="M30 20V170H390"/><path d="M30 95H390" stroke-dasharray="3 5"/></g>
+        <path d="M30 70C55 40 75 40 95 100S140 140 165 80S215 60 235 120S285 135 310 75S365 80 390 110" fill="none" stroke="#ffb59a" stroke-width="4" stroke-linecap="round"/>
+        <path d="M30 160L90 150L150 138L210 120L270 96L330 70L390 40" fill="none" stroke="#9fdcc0" stroke-width="4" stroke-linecap="round"/>
+        <text x="34" y="188" font-size="11" fill="#b9aecb" font-family="Nunito">Zaman</text>
+      </svg>
+      <div class="leg"><span><i style="background:#ffb59a"></i>Motivasyon: inişli çıkışlı</span><span><i style="background:#9fdcc0"></i>Disiplin: yavaş ama sürekli</span></div>
+    </div>
+  </div>
+</div>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Disiplini kurmanın 6 küçük yolu</h2>
+    <p class="lead">Hepsi tek başına 5 dakikada denenebilir. Bu sitedeki "Dirilt" ve gün gün takip bölümü bu tekniklerin ilk ikisine göre tasarlandı.</p>
+    <div class="tech">
+      <article><h3>1. İki dakika kuralı</h3><p>Yeni bir alışkanlığı ilk günlerde iki dakikaya indir: "kitap oku" değil, "bir sayfa oku". Amaç işi bitirmek değil, başlamayı otomatikleştirmek.</p><span class="try">Dene: Mezarlıkta bir işi diriltip ilk adımı 2 dakikaya indir.</span></article>
+      <article><h3>2. Zinciri kırma</h3><p>Her çalıştığın günü işaretle ve seriyi korumaya odaklan. Bir günü kaçırırsan sorun değil, iki gün üst üste kaçırmamaya çalış.</p><span class="try">Dene: "Diriltme planlarım" takviminde bugünü işaretle.</span></article>
+      <article><h3>3. Eğer-ise planı</h3><p>Niyeti bir duruma bağla: "Eğer akşam yemeğinden kalkarsam, ise 15 dakika İngilizce çalışırım." Ne zaman ve nerede belli olunca karar vermek gerekmez.</p><span class="try">Dene: Bir cümlelik eğer-ise planı yaz.</span></article>
+      <article><h3>4. Ortam tasarımı</h3><p>İrade yerine ortamı değiştir: telefonu başka odaya koy, kitabı yastığın üstüne bırak, spor çantasını kapının önüne koy.</p><span class="try">Dene: Seni en çok bölen şeyi bugün 15 dakikalığına uzaklaştır.</span></article>
+      <article><h3>5. Pomodoro</h3><p>25 dakika tek işe odaklan, 5 dakika mola ver. Dört turdan sonra uzun mola. Başlamanın eşiği düşer, çünkü "sadece 25 dakika".</p><span class="try">Dene: Bir zamanlayıcıyı 25 dakikaya kur.</span></article>
+      <article><h3>6. Kendine şefkat</h3><p>Araştırmalar, ertelediği için kendini affeden öğrencilerin bir sonraki sefer daha az ertelediğini gösteriyor. Suçluluk yükü değil, ders çıkar.</p><span class="try">Dene: Yarım kalan bir işi mezarlıkta dersiyle birlikte uğurla.</span></article>
+    </div>
+  </div>
+</section>
+
+<section class="band res" aria-labelledby="hRes">
+  <div class="wrap">
+    <h2 id="hRes">Ücretsiz kaynaklar</h2>
+    <p class="lead">Seçtiğimiz açık ve ücretsiz erişilebilir makale, ders ve videolar. Bağlantılar yeni sekmede açılır.</p>
+    <ul class="list">
+      <li><div><b>Bir usta ertelemecinin zihninde (Tim Urban, TED)</b><p>Ertelemenin içimizdeki "anlık zevk maymunu" ile nasıl işlediğini eğlenceli anlatan 14 dakikalık konuşma.</p><div class="tags"><span>Video</span><span>14 dk</span><span>Altyazı seçenekleri var</span></div></div><a class="go" href="https://www.ted.com/talks/tim_urban_inside_the_mind_of_a_master_procrastinator" target="_blank" rel="noopener">İzle</a></li>
+      <li><div><b>Learning How to Learn (Coursera)</b><p>Barbara Oakley ve Terrence Sejnowski'nin dünyanın en çok izlenen derslerinden biri. Ertelemeyle başa çıkma ve Pomodoro'ya ayrılmış bir bölümü var. Ücretsiz izlenebilir.</p><div class="tags"><span>Video ders serisi</span><span>Ücretsiz izleme</span><span>İngilizce, altyazılı</span></div></div><a class="go" href="https://www.coursera.org/learn/learning-how-to-learn" target="_blank" rel="noopener">Derse git</a></li>
+      <li><div><b>How to Build New Habits (James Clear)</b><p>Atomic Habits yazarının alışkanlık kurma üzerine kapsamlı ve ücretsiz rehberi: iki dakika kuralı, alışkanlık istifleme, ortam tasarımı.</p><div class="tags"><span>Makale</span><span>Ücretsiz</span><span>İngilizce</span></div></div><a class="go" href="https://jamesclear.com/habit-guide" target="_blank" rel="noopener">Oku</a></li>
+      <li><div><b>Öz disiplin: İçsel gücün yol arkadaşı (NTV)</b><p>Öz disiplinin ne olduğu ve günlük hayatta nasıl geliştirileceği üzerine Türkçe bir yazı.</p><div class="tags"><span>Makale</span><span>Türkçe</span></div></div><a class="go" href="https://www.ntv.com.tr/yasam/oz-disiplin-icsel-gucun-yol-arkadasi,UKb8aTV5OEGevg7EiXaMEA" target="_blank" rel="noopener">Oku</a></li>
+      <li><div><b>Pomodoro Tekniği (Vikipedi)</b><p>Tekniğin kökeni, adımları ve neden işe yaradığı üzerine Türkçe, açık kaynak ansiklopedi maddesi.</p><div class="tags"><span>Makale</span><span>Türkçe</span><span>Açık kaynak</span></div></div><a class="go" href="https://tr.wikipedia.org/wiki/Pomodoro_Tekni%C4%9Fi" target="_blank" rel="noopener">Oku</a></li>
+      <li><div><b>Free Mini Anti-Procrastination Course (Udemy)</b><p>Ertelemeyi kırmak için kısa ve ücretsiz bir mini video kurs.</p><div class="tags"><span>Video kurs</span><span>Ücretsiz</span><span>İngilizce</span></div></div><a class="go" href="https://www.udemy.com/course/free-mini-anti-procrastination-course/" target="_blank" rel="noopener">Kursa git</a></li>
+    </ul>
+    <p class="note">Bu sayfadaki kaynaklar yalnızca öneri amaçlıdır; sitelerin içeriği ve ücretsiz erişim koşulları zamanla değişebilir. Erteleme günlük hayatını ciddi biçimde zorluyorsa okulunun psikolojik danışmanlık birimiyle konuşmak iyi bir adımdır.</p>
+  </div>
+</section>
+
 </section>
 
 <section class="band team tabp" data-panel="ekip" id="ekip" aria-labelledby="hTeam">
@@ -605,7 +683,7 @@ api('/api/meta').then(m => {
   const opts = a => a.map(x => `<option>${esc(x)}</option>`).join('');
   $('fCat').innerHTML = opts(m.cats); $('fCause').innerHTML = opts(m.causes); $('tCat').innerHTML += opts(m.cats);
 }).catch(() => {});
-const TAB_OF = { gom: 'gom', taslar: 'gom', planlar: 'planlar', analiz: 'analiz', ekip: 'ekip' };
+const TAB_OF = { gom: 'gom', taslar: 'gom', planlar: 'planlar', analiz: 'analiz', disiplin: 'disiplin', ekip: 'ekip' };
 function showTab(name, focusMenu) {
   if (name === 'buyuk') { showTab('gom'); $('buyuk').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
   const t = TAB_OF[name] || 'gom';
