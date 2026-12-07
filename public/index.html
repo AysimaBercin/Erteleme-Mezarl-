@@ -20,24 +20,27 @@
 --flame:light-dark(#ff8a65,#ffa585);--moss:light-dark(#3f9c6e,#8fdcb4);--accent-ink:#3b2f4a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.05;text-wrap:balance;margin:0;font-weight:800}
 .band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--flame);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:10px max(5vw,16px);background:var(--card);border-bottom:2px solid var(--line);font-weight:700}
+.top a{color:var(--ink);text-decoration:none;min-height:32px;display:inline-flex;align-items:center}.top .brand{font-family:'Baloo 2',sans-serif;font-size:14px;margin-right:auto}
+.top .play{background:var(--lav);color:#3b2f4a;padding:0 16px;border-radius:999px}.balance{background:color-mix(in srgb,var(--flame) 20%,var(--card));padding:8px 14px;border-radius:999px}
 /* karşılama */
 .hero{background:linear-gradient(light-dark(#e9e1ff,#2b2450),light-dark(#fdf1f6,#352b55));padding-bottom:0}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:end}
-.hero h1{font-size:clamp(40px,6vw,64px);color:var(--ink)}
-.hero p.lead{font-size:18px;max-width:34em;color:var(--mut);margin:12px 0 18px}
-.steps{list-style:none;padding:0;margin:0 0 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:15px;color:var(--mut)}
+.hero h1{font-size:clamp(29px,6vw,46px);color:var(--ink)}
+.hero p.lead{font-size:15px;max-width:34em;color:var(--mut);margin:12px 0 18px}
+.steps{list-style:none;padding:0;margin:0 0 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:12px;color:var(--mut)}
 .steps li{background:var(--card);border-radius:16px;padding:10px 12px;box-shadow:0 3px 0 var(--line)}
-.steps b{display:block;font-family:'Baloo 2',sans-serif;color:var(--ink);font-size:18px}
-.cta{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--peach);color:var(--accent-ink);font-weight:700;cursor:pointer;text-decoration:none;margin-bottom:22px;box-shadow:0 4px 0 #e9967a}
+.steps b{display:block;font-family:'Baloo 2',sans-serif;color:var(--ink);font-size:13px}
+.cta{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 16px;border-radius:999px;border:0;background:var(--peach);color:var(--accent-ink);font-weight:700;cursor:pointer;text-decoration:none;margin-bottom:22px;box-shadow:0 4px 0 #e9967a}
 .cta:active{transform:translateY(2px);box-shadow:0 2px 0 #e9967a}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:clamp(28px,4vw,56px)}
 .stats div{background:var(--card);border-radius:16px;padding:12px 14px;box-shadow:0 3px 0 var(--line)}
-.stats b{display:block;font:800 clamp(22px,3vw,30px)/1.1 'Baloo 2',sans-serif}.stats span{font-size:13px;color:var(--mut)}
+.stats b{display:block;font:800 clamp(16px,3vw,22px)/1.1 'Baloo 2',sans-serif}.stats span{font-size:12px;color:var(--mut)}
 .scene{width:100%;height:auto;display:block;align-self:end}
 .bob{animation:bob 3s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-10px)}}
 @media (prefers-reduced-motion:reduce){.bob{animation:none}.stone.new{animation:none}}
@@ -45,67 +48,68 @@ button,input,select,textarea{font:inherit;color:inherit}
 main .wrap{display:grid;grid-template-columns:340px minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
 .panel{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:22px}
 @media(min-width:900px){.panel.sticky{position:sticky;top:16px}}
-.panel h2{font-size:28px;margin-bottom:4px}.panel p.hint{margin:0 0 12px;color:var(--mut);font-size:15px}
-label{display:block;font-size:14px;font-weight:700;margin:12px 0 4px}
-input,select,textarea{width:100%;font-size:16px;padding:10px 12px;min-height:44px;border:2px solid var(--line);border-radius:14px;background:var(--bg)}
-textarea{resize:vertical;min-height:72px}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.panel h2{font-size:20px;margin-bottom:4px}.panel p.hint{margin:0 0 12px;color:var(--mut);font-size:12px}
+label{display:block;font-size:12px;font-weight:700;margin:12px 0 4px}
+input,select,textarea{width:100%;font-size:14px;padding:6px 10px;min-height:34px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
+textarea{resize:vertical;min-height:54px}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .count{float:right;font-weight:400;color:var(--mut)}
 .kind{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.kind label{margin:0;display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;border:2px solid var(--line);border-radius:14px;cursor:pointer;font-weight:600;font-size:15px;padding:4px;position:relative}
+.kind label{margin:0;display:flex;align-items:center;justify-content:center;text-align:center;min-height:34px;border:2px solid var(--line);border-radius:14px;cursor:pointer;font-weight:600;font-size:12px;padding:4px;position:relative}
 .kind input{position:absolute;opacity:0;width:1px;height:1px}
 .kind label:has(input:checked){border-color:var(--lav);background:color-mix(in srgb,var(--lav) 25%,var(--card))}
 .kind label:has(input:focus-visible){outline:3px solid var(--flame)}
-.err{color:#d9443a;font-size:15px;min-height:1.4em;margin:8px 0 0}
+.err{color:#d9443a;font-size:12px;min-height:1.4em;margin:8px 0 0}
 .panel .cta{width:100%;justify-content:center;margin:10px 0 4px}
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
 .seg{display:inline-flex;background:var(--bg2);border-radius:999px;padding:4px}
-.seg button{border:0;background:none;min-height:40px;padding:0 16px;cursor:pointer;border-radius:999px;font-weight:600}
+.seg button{border:0;background:none;min-height:32px;padding:0 16px;cursor:pointer;border-radius:999px;font-weight:600}
 .seg button[aria-pressed=true]{background:var(--card);box-shadow:0 2px 0 var(--line)}
 .tools select,.tools input{width:auto;flex:1 1 160px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:24px 20px;padding-top:10px}
-/* tatlı mezar taşı */
-.stone{--c:var(--lav);position:relative;background:linear-gradient(170deg,color-mix(in srgb,var(--c) 55%,var(--card)),color-mix(in srgb,var(--c) 30%,var(--card)));border-radius:130px 130px 22px 22px;padding:26px 16px 14px;text-align:center;box-shadow:inset 0 -6px 0 color-mix(in srgb,var(--c) 45%,transparent),0 8px 0 -2px color-mix(in srgb,var(--moss) 45%,var(--bg));display:flex;flex-direction:column;color:var(--ink)}
-.stone.c1{--c:var(--mint)}.stone.c2{--c:var(--peach)}.stone.c3{--c:var(--sky)}
-.stone.new{animation:pop .6s cubic-bezier(.3,1.6,.5,1)}@keyframes pop{from{transform:scale(.6);opacity:0}}
-.face{position:relative;width:74px;height:30px;margin:0 auto 4px}
-.face i{position:absolute;top:6px;width:16px;height:9px;border:3px solid var(--accent-ink);border-top:0;border-radius:0 0 16px 16px}
-.face i:first-child{left:12px}.face i:nth-child(2){right:12px}
-.face b{position:absolute;top:18px;width:14px;height:8px;border-radius:50%;background:var(--blush);opacity:.8}
-.face b:nth-of-type(1){left:0}.face b:nth-of-type(2){right:0}
-.face s{position:absolute;left:31px;top:20px;width:12px;height:6px;border:2.5px solid var(--accent-ink);border-top:0;border-radius:0 0 10px 10px;text-decoration:none}
-.stone .rip{font-size:13px;font-weight:700;color:var(--mut)}
-.stone h3{font-size:21px;margin:4px 0 4px;overflow-wrap:anywhere}
-.stone .dates{font-size:14px;color:var(--mut);white-space:nowrap}.stone .age{font-size:13px;color:var(--mut)}
-.stone blockquote{margin:10px 0;font-style:italic;font-size:17px;overflow-wrap:anywhere;flex:1}
-.stone .meta{font-size:13px;color:var(--mut);margin-bottom:10px}
-.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--card) 70%,transparent);margin-top:6px}
-.lesson{font-size:15px;text-align:left;background:color-mix(in srgb,var(--card) 75%,transparent);border-radius:14px;padding:8px 12px;margin:0 0 10px}
-.lesson b{font-family:'Baloo 2',sans-serif;font-size:14px;display:block;color:var(--moss)}
+/* mezar taşı: düz gri taş, açık kaide, çimen */
+.grave{display:flex;flex-direction:column}
+.stone{position:relative;background:#b4b4b4;border-radius:130px 130px 0 0;padding:30px 22px 16px 16px;text-align:center;box-shadow:inset -16px 0 0 #a2a2a2,inset 7px 7px 0 #c6c6c6;display:flex;flex-direction:column;color:#2f2f33;flex:1;margin:0 6px}
+.stone.new{animation:pop .6s cubic-bezier(.3,1.6,.5,1)}@keyframes pop{from{transform:translateY(24px);opacity:0}}
+.base{position:relative;height:26px;background:#e3e3e3;border-top:7px solid #a9a9a9;border-radius:2px;margin-bottom:12px}
+.base svg{position:absolute;bottom:-4px;height:46px;width:auto}.base .gl{left:-10px}.base .gr{right:-14px}
+.stone .rip{font-size:12px;font-weight:700;color:#55555c}
+.stone h3{font-size:15px;margin:4px 0 4px;overflow-wrap:anywhere}
+.stone .dates{font-size:12px;color:#46464c;white-space:nowrap}.stone .age{font-size:12px;color:#46464c}
+.stone blockquote{margin:8px 0;font-style:italic;font-size:14px;overflow-wrap:anywhere;flex:1}
+.stone .meta{font-size:12px;color:#46464c}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:#d2d2d2;color:#2f2f33;margin-top:6px}
+.lesson{font-size:12px;text-align:left;background:#c9c9c9;border-radius:12px;padding:8px 12px;margin:0 0 10px}
+.lesson b{font-family:'Baloo 2',sans-serif;font-size:12px;display:block;color:#2e7d4f}
 .acts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.acts button{display:flex;flex-direction:column;align-items:center;gap:1px;min-height:54px;border:0;background:var(--card);border-radius:14px;cursor:pointer;font-size:12px;font-weight:600;padding:6px 2px;box-shadow:0 3px 0 var(--line)}
-.acts button b{font-size:15px}.acts button svg{width:20px;height:20px}
+.acts button{display:flex;flex-direction:column;align-items:center;gap:1px;min-height:40px;border:0;background:var(--card);border-radius:14px;cursor:pointer;font-size:12px;font-weight:600;padding:6px 2px;box-shadow:0 3px 0 var(--line)}
+.acts button b{font-size:12px}.acts button svg{width:20px;height:20px}
 .acts button[aria-pressed=true]{background:color-mix(in srgb,var(--flame) 22%,var(--card))}
 .acts .fl[aria-pressed=true]{background:color-mix(in srgb,var(--moss) 25%,var(--card))}
 .empty{padding:40px;text-align:center;color:var(--mut);border:2px dashed var(--line);border-radius:24px}
-.note{font-size:14px;color:var(--mut)}
+.note{font-size:12px;color:var(--mut)}
 /* sıralama ve ekip */
-.board{background:var(--bg2)}.board h2,.team h2{font-size:clamp(30px,4vw,42px);margin-bottom:18px}
-.lb{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.lb li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border-radius:18px;padding:12px 16px;box-shadow:0 3px 0 var(--line)}
-.lb .n{font:800 22px 'Baloo 2',sans-serif;background:var(--lav);color:var(--accent-ink);width:40px;height:40px;border-radius:50%;display:grid;place-items:center}
-.lb .t{font-weight:700}.lb .s{font-size:14px;color:var(--mut)}
-.lb .bar{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--peach),var(--blush));margin-top:6px}.lb .sc{font:800 22px 'Baloo 2',sans-serif;white-space:nowrap;text-align:right}
+.board{background:var(--bg2)}.board h2,.team h2{font-size:clamp(22px,4vw,30px);margin-bottom:6px}
+.board .sub{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:12px;color:var(--mut)}
+.nav2{display:flex;gap:6px}.nav2 button{min-height:32px;min-width:40px;border:2px solid var(--line);background:var(--card);border-radius:999px;cursor:pointer;font-weight:800}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 4px 22px;background:linear-gradient(transparent 62%,#8fcf72 62%);border-radius:18px;scroll-behavior:smooth}
+.strip>.m{flex:0 0 120px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative}
+.strip>.m.new{animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
+.strip svg.s{width:110px;height:auto;display:block}
+.strip .pl{margin-top:-2px;background:var(--card);border-radius:8px;padding:3px 8px;font-size:12px;font-weight:700;max-width:118px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-shadow:0 2px 0 var(--line)}
+.strip .cn{font-size:12px;color:#1f3d26;font-weight:700;margin-top:2px}
+.strip .me{position:absolute;top:0;right:4px;background:var(--flame);color:#3b2f4a;font-size:12px;font-weight:800;border-radius:999px;padding:1px 7px}
 .team .people{display:flex;flex-wrap:wrap;gap:16px}
 .person{background:var(--card);border-radius:20px;padding:18px 22px;min-width:240px;box-shadow:0 3px 0 var(--line)}
-.person b{font:800 22px 'Baloo 2',sans-serif;display:block}.person span{color:var(--mut)}
-footer{padding:26px max(5vw,16px);font-size:14px;color:var(--mut);text-align:center}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:9}
+.person b{font:800 16px 'Baloo 2',sans-serif;display:block}.person span{color:var(--mut)}
+footer{padding:26px max(5vw,16px);font-size:12px;color:var(--mut);text-align:center}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:9}
 .toast.on{opacity:1}
 @media(max-width:900px){main .wrap,.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.steps{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.row2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
+<nav class="top"><a href="/" class="brand">Erteleme Mezarlığı</a><a href="/mezarlik" class="play">Büyük mezarlık (oyun)</a><span class="balance" title="Her iş gömdüğünde 2 mum kazanırsın">Mum hakkın: <b id="bal">–</b></span></nav>
 <header class="band hero">
   <div class="wrap">
     <div>
@@ -117,12 +121,12 @@ footer{padding:26px max(5vw,16px);font-size:14px;color:var(--mut);text-align:cen
         <div><b id="sGraves">–</b><span>uğurlanan iş</span></div>
         <div><b id="sFailed">–</b><span>denendi, sonuç alınamadı</span></div>
         <div><b id="sLessons">–</b><span>çıkarılan ders</span></div>
-        <div><b id="sCause" style="font-size:clamp(15px,1.8vw,19px)">–</b><span>en sık sebep</span></div>
+        <div><b id="sCause" style="font-size:clamp(12px,1.4vw,14px)">–</b><span>en sık sebep</span></div>
       </div>
     </div>
     <svg class="scene" viewBox="0 0 640 340" role="img" aria-label="Çiçekli bir tepede uyuyan, gülümseyen mezar taşları ve sevimli bir hayalet">
       <defs>
-        <g id="tomb"><path d="M-36 0V-64a36 36 0 0 1 72 0V0Z"/><path d="M-20 -62q5 6 10 0M10 -62q5 6 10 0" stroke="#3b2f4a" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="-24" cy="-50" rx="6" ry="3.5" fill="#ff9fb2" opacity=".8"/><ellipse cx="24" cy="-50" rx="6" ry="3.5" fill="#ff9fb2" opacity=".8"/><path d="M-5 -50q5 5 10 0" stroke="#3b2f4a" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+        <g id="tomb"><rect x="-44" y="-12" width="88" height="12" fill="#e3e3e3"/><rect x="-44" y="-15" width="88" height="4" fill="#a9a9a9"/><path d="M-34 -14V-64a34 34 0 0 1 68 0V-14Z" fill="#a2a2a2"/><path d="M-34 -14V-64a30 32 0 0 1 60 0V-14Z" fill="#b4b4b4"/><path d="M-50 0c0-8-3-13-7-16c6 2 10 8 10 16ZM-44 0c1-9 5-15 10-18c-3 6-5 11-5 18Z" fill="#7cc35a"/><path d="M38 0c1-10 6-16 13-19c-5 7-7 12-8 19ZM46 0c2-6 6-9 11-11c-4 4-6 7-7 11Z" fill="#5aa045"/></g>
         <g id="daisy"><g fill="#fff"><circle cy="-6" r="4.5"/><circle cx="6" r="4.5"/><circle cy="6" r="4.5"/><circle cx="-6" r="4.5"/></g><circle r="3.8" fill="#ffd166"/></g>
       </defs>
       <g fill="#fff" opacity=".9"><path d="M70 70a18 18 0 0 1 34-8a14 14 0 0 1 22 12H60a12 12 0 0 1 10-4Z"/><path d="M420 50a16 16 0 0 1 30-7a12 12 0 0 1 20 10h-58a10 10 0 0 1 8-3Z"/></g>
@@ -182,8 +186,10 @@ footer{padding:26px max(5vw,16px);font-size:14px;color:var(--mut);text-align:cen
 
 <section class="band board" aria-labelledby="hBoard">
   <div class="wrap">
-    <h2 id="hBoard">Yasın zirvesi</h2>
-    <ol class="lb" id="lb"></ol>
+    <h2 id="hBoard">Canlı mezarlık</h2>
+    <div class="sub"><span>Herkesin uğurladığı işler sırayla buraya eklenir; seninki de gönderdiğin anda en sona gelir. <a href="/mezarlik">Büyük mezarlıkta mum yak</a></span>
+      <span class="nav2"><button type="button" id="pPrev" aria-label="Önceki mezarlar">‹</button><button type="button" id="pNext" aria-label="Sonraki mezarlar">›</button></span></div>
+    <div class="strip" id="strip" tabindex="0" aria-label="Canlı mezarlık şeridi, sağa doğru kaydır"></div>
   </div>
 </section>
 
@@ -228,22 +234,24 @@ function lifespan(b, d) {
 }
 function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 2600); }
 
+let VID; try { VID = localStorage.getItem('mezarlik-ziyaretci'); if (!VID) { VID = crypto.randomUUID(); localStorage.setItem('mezarlik-ziyaretci', VID); } } catch (e) { VID = VID || crypto.randomUUID(); }
+function setBal(n) { if (typeof n === 'number') $('bal').textContent = n; }
 async function api(path, opts) {
-  const r = await fetch(path, opts ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(opts) } : undefined);
+  const h = { 'X-Visitor': VID };
+  const r = await fetch(path, opts ? { method: 'POST', headers: { ...h, 'Content-Type': 'application/json' }, body: JSON.stringify(opts) } : { headers: h });
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(j.error || 'Bağlantı sorunu');
   return j;
 }
 
-const hue = id => [...String(id)].reduce((a, c) => a + c.charCodeAt(0), 0) % 4;
+const GRASS = '<svg class="gl" viewBox="0 0 40 50" aria-hidden="true"><path d="M18 50C16 30 8 18 0 12c12 4 20 16 22 38Z" fill="#7cc35a"/><path d="M26 50c0-18 4-30 12-38c-4 14-6 26-6 38Z" fill="#6ab64a"/></svg><svg class="gr" viewBox="0 0 60 50" aria-hidden="true"><path d="M12 50C12 34 6 24 0 18c10 4 18 14 18 32Z" fill="#7cc35a"/><path d="M22 50c2-22 14-36 30-44c-12 12-20 26-22 44Z" fill="#5aa045"/><path d="M34 50c4-14 12-22 24-26c-10 8-16 16-18 26Z" fill="#7cc35a"/></svg>';
 function stone(g) {
   const isNew = !first && !seen.has(g.id);
   const acts = Object.keys(FIELD).map(k => {
     const on = mine[g.id + k];
     return `<button type="button" class="${k === 'flower' ? 'fl' : ''}" data-id="${esc(g.id)}" data-k="${k}" aria-pressed="${on ? 'true' : 'false'}" aria-label="${LABEL[k]}: ${g[FIELD[k]]}">${ICON[k]}<b>${Number(g[FIELD[k]]) || 0}</b>${LABEL[k]}</button>`;
   }).join('');
-  return `<article class="stone c${hue(g.id)}${isNew ? ' new' : ''}">
-    <div class="face" aria-hidden="true"><i></i><i></i><b></b><b></b><s></s></div>
+  return `<article class="grave"><div class="stone${isNew ? ' new' : ''}">
     <div class="rip">Burada huzurla uyuyor</div>
     <h3>${esc(g.title)}</h3>
     <div class="dates">${fmt(g.born)} – ${fmt(g.died)}</div>
@@ -252,6 +260,7 @@ function stone(g) {
     <blockquote>“${esc(g.epitaph)}”</blockquote>
     ${g.lesson ? `<p class="lesson"><b>Çıkarılan ders</b>${esc(g.lesson)}</p>` : ''}
     <div class="meta">Gömen: ${esc(g.by)}</div>
+    </div><div class="base">${GRASS}</div>
     <div class="acts">${acts}</div>
   </article>`;
 }
@@ -272,18 +281,31 @@ async function loadGraves() {
   } catch (e) { $('sync').textContent = 'Mezarlığa ulaşılamadı, tekrar deneniyor… (' + e.message + ')'; }
 }
 
+const STONE_S = '<svg class="s" viewBox="0 0 120 120" aria-hidden="true"><path d="M12 118c0-10-4-16-10-20c8 3 13 10 13 20Z" fill="#7cc35a"/><rect x="14" y="98" width="92" height="20" fill="#e3e3e3"/><rect x="14" y="94" width="92" height="6" fill="#a9a9a9"/><path d="M26 96V44a34 34 0 0 1 68 0v52Z" fill="#a2a2a2"/><path d="M26 96V44a30 33 0 0 1 60 0v52Z" fill="#b4b4b4"/><text x="56" y="58" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="15" fill="#6d6d74">R.I.P</text><rect x="40" y="66" width="32" height="4" rx="2" fill="#9a9aa0"/><rect x="44" y="74" width="24" height="4" rx="2" fill="#9a9aa0"/><path d="M100 118c1-11 6-18 14-22c-5 7-8 14-9 22Z" fill="#5aa045"/></svg>';
+const stripSeen = new Set(); let stripFirst = true, myLast = null;
+function renderStrip(list) {
+  const el = $('strip'), atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 40;
+  const items = [...list].reverse();
+  let added = false;
+  el.innerHTML = items.length ? items.map(g => {
+    const isNew = !stripFirst && !stripSeen.has(g.id); if (isNew) added = true;
+    return `<div class="m${isNew ? ' new' : ''}" title="${esc(g.title)}: ${esc(g.epitaph)}">${g.id === myLast ? '<span class="me">Senin</span>' : ''}${STONE_S}<span class="pl">${esc(g.title)}</span><span class="cn">${Number(g.candles) || 0} mum · ${Number(g.flowers) || 0} çiçek</span></div>`;
+  }).join('') : '<p>Henüz kimse uğurlanmadı.</p>';
+  items.forEach(g => stripSeen.add(g.id));
+  if (stripFirst || added || atEnd) el.scrollTo({ left: el.scrollWidth, behavior: stripFirst ? 'auto' : 'smooth' });
+  stripFirst = false;
+}
+$('pPrev').addEventListener('click', () => $('strip').scrollBy({ left: -360 }));
+$('pNext').addEventListener('click', () => $('strip').scrollBy({ left: 360 }));
+$('strip').addEventListener('keydown', e => { if (e.key === 'ArrowLeft') $('strip').scrollBy({ left: -140 }); if (e.key === 'ArrowRight') $('strip').scrollBy({ left: 140 }); });
 async function loadStats() {
   try {
-    const [s, top] = await Promise.all([api('/api/stats'), api('/api/graves?sort=mourned')]);
+    const [s, top] = await Promise.all([api('/api/stats'), api('/api/graves?sort=new')]);
     $('sGraves').textContent = s.graves.toLocaleString('tr-TR');
     $('sFailed').textContent = (s.failed || 0).toLocaleString('tr-TR');
     $('sLessons').textContent = (s.lessons || 0).toLocaleString('tr-TR');
     $('sCause').textContent = s.topCause ? s.topCause.cause : '–';
-    const t5 = top.slice(0, 5), max = Math.max(1, ...t5.map(g => g.candles + g.flowers + g.metoo));
-    $('lb').innerHTML = t5.map((g, i) => {
-      const sc = g.candles + g.flowers + g.metoo;
-      return `<li><span class="n">${i + 1}</span><div><div class="t">${esc(g.title)}</div><div class="s">${esc(g.candles)} mum · ${esc(g.flowers)} çiçek · ${esc(g.metoo)} kişi "ben de" dedi</div><div class="bar" style="width:${Math.round(sc / max * 100)}%"></div></div><span class="sc">${sc}</span></li>`;
-    }).join('') || '<li>Henüz yas tutulan bir mezar yok.</li>';
+    renderStrip(top);
   } catch (e) {}
 }
 
@@ -293,14 +315,16 @@ function refresh() { loadGraves(); loadStats(); }
 $('grid').addEventListener('click', async e => {
   const b = e.target.closest('button[data-k]'); if (!b) return;
   const id = b.dataset.id, k = b.dataset.k;
-  if (mine[id + k]) { toast(k === 'candle' ? 'Bu mezara zaten mum yaktın.' : k === 'flower' ? 'Çiçeğin zaten orada.' : 'Zaten "ben de" dedin.'); return; }
+  if (k !== 'candle' && mine[id + k]) { toast(k === 'candle' ? 'Bu mezara zaten mum yaktın.' : k === 'flower' ? 'Çiçeğin zaten orada.' : 'Zaten "ben de" dedin.'); return; }
   b.disabled = true;
   try {
     const g = await api('/api/graves/' + encodeURIComponent(id) + '/' + k, {});
-    mine[id + k] = 1; saveMine();
+    if (k !== 'candle') { mine[id + k] = 1; saveMine(); }
+    if (g.me) setBal(g.me.candles);
     graves = graves.map(x => x.id === id ? g : x); render(); loadStats();
-    toast(k === 'candle' ? 'Mum yakıldı. Tatlı rüyalar.' : k === 'flower' ? 'Çiçek bırakıldı.' : 'Yalnız değilsin.');
-  } catch (err) { toast(err.message); b.disabled = false; }
+    toast(k === 'candle' ? 'Mum yakıldı. Kalan mum hakkın: ' + $('bal').textContent : k === 'flower' ? 'Çiçek bırakıldı.' : 'Yalnız değilsin.');
+  } catch (err) { toast(err.message); }
+  b.disabled = false;
 });
 
 // sıralama ve süzme
@@ -326,13 +350,15 @@ $('gom').addEventListener('submit', async e => {
   if (body.epitaph.trim().length < 2) { $('fErr').textContent = 'Mezar taşına bir şey yaz.'; $('fEpi').focus(); return; }
   $('fBtn').disabled = true; $('fBtn').textContent = 'Toprak atılıyor…';
   try {
-    await api('/api/graves', body);
+    const made = await api('/api/graves', body);
+    if (made.me) setBal(made.me.candles);
+    myLast = made.id;
     try { localStorage.setItem('mezarlik-ad', body.by); } catch (e) {}
     $('fTitle').value = ''; $('fEpi').value = ''; $('fBorn').value = ''; $('fLes').value = ''; $('cLes').textContent = '0/120'; $('cTitle').textContent = '0/60'; $('cEpi').textContent = '0/120';
     sort = 'new'; document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x.dataset.sort === 'new' ? 'true' : 'false'));
     $('tCat').value = ''; await loadGraves(); loadStats();
-    $('hGraves').scrollIntoView({ behavior: 'smooth' });
-    toast('Uğurlandı. Yükünden kurtuldun, dersin kaldı.');
+    $('hBoard').scrollIntoView({ behavior: 'smooth' });
+    toast('Uğurlandı ve 2 mum kazandın! Büyük mezarlıkta yakabilirsin.');
   } catch (err) { $('fErr').textContent = err.message; }
   $('fBtn').disabled = false; $('fBtn').textContent = 'Toprağa ver';
 });
@@ -345,6 +371,7 @@ api('/api/meta').then(m => {
   const opts = a => a.map(x => `<option>${esc(x)}</option>`).join('');
   $('fCat').innerHTML = opts(m.cats); $('fCause').innerHTML = opts(m.causes); $('tCat').innerHTML += opts(m.cats);
 }).catch(() => {});
+api('/api/me').then(m => setBal(m.candles)).catch(() => {});
 refresh();
 setInterval(() => { if (!document.hidden) refresh(); }, 15000);
 }

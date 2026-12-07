@@ -25,6 +25,8 @@ if (process.env.DATABASE_URL) {
         created_at TIMESTAMPTZ NOT NULL DEFAULT now())`);
       await pool.query(`ALTER TABLE graves ADD COLUMN IF NOT EXISTS kind TEXT NOT NULL DEFAULT 'abandoned'`);
       await pool.query(`ALTER TABLE graves ADD COLUMN IF NOT EXISTS lesson TEXT NOT NULL DEFAULT ''`);
+      await pool.query(`CREATE TABLE IF NOT EXISTS visitors (id TEXT PRIMARY KEY, candles INT NOT NULL DEFAULT 1,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT now())`);
       const { rows } = await pool.query('SELECT count(*)::int AS n FROM graves');
       if (rows[0].n === 0) for (const g of SEED) await this.add(g);
     },
@@ -48,6 +50,21 @@ if (process.env.DATABASE_URL) {
       const { rows } = await pool.query(`UPDATE graves SET ${col} = ${col} + 1 WHERE id = $1 RETURNING *`, [id]);
       return rows[0] ? fromRow(rows[0]) : null;
     },
+    async me(id) {
+      await pool.query(`INSERT INTO visitors (id) VALUES ($1) ON CONFLICT DO NOTHING`, [id]);
+      const { rows } = await pool.query(`SELECT candles FROM visitors WHERE id = $1`, [id]);
+      return { candles: rows[0].candles };
+    },
+    async earn(id, n) {
+      const { rows } = await pool.query(`INSERT INTO visitors (id, candles) VALUES ($1, 1 + $2)
+        ON CONFLICT (id) DO UPDATE SET candles = visitors.candles + $2 RETURNING candles`, [id, n]);
+      return { candles: rows[0].candles };
+    },
+    async spend(id) {
+      await this.me(id);
+      const { rows } = await pool.query(`UPDATE visitors SET candles = candles - 1 WHERE id = $1 AND candles > 0 RETURNING candles`, [id]);
+      return rows[0] ? { candles: rows[0].candles } : null;
+    },
     async stats() {
       const { rows } = await pool.query(`SELECT count(*)::int AS graves, coalesce(sum(candles),0)::int AS candles,
         coalesce(sum(flowers),0)::int AS flowers, coalesce(sum(metoo),0)::int AS metoo FROM graves`);
@@ -58,7 +75,7 @@ if (process.env.DATABASE_URL) {
     },
   };
 } else {
-  const mem = [];
+  const mem = []; const vis = new Map();
   store = {
     async init() { for (const g of SEED) await this.add(g); },
     async list(sort, cat) {
@@ -72,6 +89,9 @@ if (process.env.DATABASE_URL) {
         died: g.died || null, by: g.by, kind: g.kind || 'abandoned', lesson: g.lesson || '', candles: g.candles || 0, flowers: g.flowers || 0, metoo: g.metoo || 0, createdAt: new Date().toISOString() };
       mem.push(x); return x;
     },
+    async me(id) { if (!vis.has(id)) vis.set(id, 1); return { candles: vis.get(id) }; },
+    async earn(id, n) { await this.me(id); vis.set(id, vis.get(id) + n); return { candles: vis.get(id) }; },
+    async spend(id) { await this.me(id); if (vis.get(id) < 1) return null; vis.set(id, vis.get(id) - 1); return { candles: vis.get(id) }; },
     async react(id, col) { const g = mem.find(x => x.id === id); if (!g) return null; g[col]++; return g; },
     async stats() {
       const sum = k => mem.reduce((s, g) => s + g[k], 0);
@@ -124,6 +144,13 @@ const server = http.createServer(async (req, res) => {
   try {
     if (req.method === 'GET' && (url.pathname === '/' || url.pathname === '/index.html'))
       return send(res, 200, fs.readFileSync(INDEX), 'text/html; charset=utf-8');
+    const vid = /^[a-zA-Z0-9-]{8,64}$/.test(req.headers['x-visitor'] || '') ? req.headers['x-visitor'] : null;
+    if (req.method === 'GET' && (url.pathname === '/mezarlik' || url.pathname === '/bahce.html'))
+      return send(res, 200, fs.readFileSync(path.join(__dirname, 'public', 'bahce.html')), 'text/html; charset=utf-8');
+    if (req.method === 'GET' && url.pathname === '/api/me') {
+      if (!vid) return send(res, 400, { error: 'Ziyaretçi kimliği eksik.' });
+      return send(res, 200, await store.me(vid));
+    }
     if (req.method === 'GET' && url.pathname === '/api/meta') return send(res, 200, { cats: CATS, causes: CAUSES });
     if (req.method === 'GET' && url.pathname === '/api/graves') {
       const cat = CATS.includes(url.searchParams.get('cat')) ? url.searchParams.get('cat') : null;
@@ -139,13 +166,22 @@ const server = http.createServer(async (req, res) => {
       if (!CATS.includes(g.cat) || !CAUSES.includes(g.cause)) return send(res, 400, { error: 'Kategori ya da ölüm sebebi geçersiz.' });
       if (!isDate(g.born) || !isDate(g.died)) return send(res, 400, { error: 'Tarih biçimi geçersiz.' });
       if (g.born && g.died && g.born > g.died) return send(res, 400, { error: 'Ölüm tarihi doğumdan önce olamaz. Bu kadar da erteleme olmaz.' });
-      return send(res, 201, await store.add(g));
+      const grave = await store.add(g);
+      const me = vid ? await store.earn(vid, 2) : null;
+      return send(res, 201, { ...grave, me });
     }
     const m = url.pathname.match(/^\/api\/graves\/([\w-]{1,64})\/(candle|flower|metoo)$/);
     if (req.method === 'POST' && m) {
       if (limited(ip)) return send(res, 429, { error: 'Bu kadar yas fazla. Bir dakika dinlen.' });
+      let me = null;
+      if (m[2] === 'candle') {
+        if (!vid) return send(res, 400, { error: 'Ziyaretçi kimliği eksik.' });
+        me = await store.spend(vid);
+        if (!me) return send(res, 402, { error: 'Mum hakkın kalmadı. Bir iş gömerek 2 mum kazan.', candles: 0 });
+      }
       const g = await store.react(m[1], REACTIONS[m[2]]);
-      return g ? send(res, 200, g) : send(res, 404, { error: 'Mezar bulunamadı.' });
+      if (!g && me) await store.earn(vid, 1); // mezar yoksa mumu iade et
+      return g ? send(res, 200, { ...g, me }) : send(res, 404, { error: 'Mezar bulunamadı.' });
     }
     send(res, 404, { error: 'Burada kimse yatmıyor.' });
   } catch (e) {
