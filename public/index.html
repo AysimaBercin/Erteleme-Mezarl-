@@ -112,15 +112,19 @@ textarea{resize:vertical;min-height:54px}.row2{display:grid;grid-template-column
 .rv{font-size:12px;font-weight:700;color:#2e7d4f;margin-top:4px}#grid .rv{display:none}
 .revive{background:var(--card);border-radius:18px;padding:14px 16px;margin-top:4px}.revive h3{font-size:17px}.revive p{margin:4px 0 8px;font-size:13px;color:var(--mut)}
 .revive input{margin-bottom:8px}.revive .cta{width:100%;justify-content:center;margin:0}
+.share{margin-top:10px;text-align:center}.share img{width:100%;border-radius:14px;margin-top:8px;display:block}.shbtns{display:flex;gap:6px;justify-content:center;margin-top:6px}
 .plans{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
-.plans li{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--card);border-radius:14px;padding:10px 14px;box-shadow:0 2px 0 var(--line)}
-.plans li div{display:flex;flex-direction:column}.plans li span{color:var(--mut);font-size:13px}.plans li.done span{text-decoration:line-through}.plans em{font-style:normal;font-weight:800;color:#2e7d4f;white-space:nowrap}
+.plans li{display:flex;flex-direction:column;gap:10px;background:var(--card);border-radius:14px;padding:10px 14px;box-shadow:0 2px 0 var(--line)}
+.ph{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}.ph>div:first-child{display:flex;flex-direction:column}.pst{text-align:right;font-size:12px;color:var(--mut);white-space:nowrap}.pst strong{font:800 22px "Baloo 2",sans-serif;color:var(--flame)}
+.days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px}.day{min-height:40px;border:1.5px solid var(--line);background:var(--bg);border-radius:9px;cursor:pointer;font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px 0}.day small{font-size:9px;font-weight:600;color:var(--mut)}.day.on{background:var(--moss);border-color:var(--moss);color:#fff}.day.on small{color:#e9fff1}.day.today{border-color:var(--flame);border-width:2px}
+@media(max-width:600px){.days{grid-template-columns:repeat(7,minmax(0,1fr))}}.plans li span{color:var(--mut);font-size:13px}.plans li.done span{text-decoration:line-through}.plans em{font-style:normal;font-weight:800;color:#2e7d4f;white-space:nowrap}
 .analiz{background:var(--bg2)}.agrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:12px 0}
 .apan{background:var(--card);border-radius:16px;padding:14px 16px;box-shadow:0 2px 0 var(--line)}.apan h3{font-size:15px;margin-bottom:8px}
 .br{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) auto;gap:8px;align-items:center;font-size:12px;margin:5px 0}.br span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .br i{height:10px;background:var(--bg2);border-radius:5px;overflow:hidden}.br u{display:block;height:100%;background:linear-gradient(90deg,var(--lav),var(--flame));border-radius:5px}.br b{font-variant-numeric:tabular-nums;white-space:nowrap}
 .split{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:6px 0 10px}.split u{background:var(--lav)}.split s{background:var(--flame)}
 .apan p{margin:4px 0;font-size:13px}
+.device{padding-top:0}.device details{background:var(--card);border-radius:16px;padding:12px 16px;box-shadow:0 2px 0 var(--line)}.device summary{cursor:pointer;font-weight:800;min-height:32px;display:flex;align-items:center}.device p{font-size:13px;color:var(--mut)}.code code{font-size:13px;background:var(--bg2);padding:4px 8px;border-radius:8px;overflow-wrap:anywhere}.rc{display:flex;gap:6px;flex-wrap:wrap}.rc input{flex:1 1 220px;width:auto}
 .empty{padding:40px;text-align:center;color:var(--mut);border:2px dashed var(--line);border-radius:24px}
 .note{font-size:12px;color:var(--mut)}
 /* sıralama ve ekip */
@@ -297,6 +301,11 @@ footer{padding:26px max(5vw,16px);font-size:12px;color:var(--mut);text-align:cen
   </div>
 </section>
 
+<section class="band device" aria-labelledby="hDev"><div class="wrap"><details><summary id="hDev">Başka cihazda devam et (üyelik gerekmez)</summary>
+  <p>Mum hakkın ve diriltme planların bu tarayıcıya atanmış rastgele bir kodla saklanır. Kodunu not al; başka bir cihazda girersen kaldığın yerden devam edersin. Kodunu kimseyle paylaşma.</p>
+  <p class="code"><code id="myCode"></code> <button type="button" class="seemore" id="cpCode">Kopyala</button></p>
+  <form id="rcForm" class="rc"><input id="rcIn" maxlength="64" placeholder="Başka cihazdaki kodunu yapıştır" aria-label="Kurtarma kodu"><button class="seemore" type="submit">Bu kodla devam et</button></form>
+</details></div></section>
 <footer>Erteleme Mezarlığı · YZ destekli kodlama dersi projesi · Node.js + PostgreSQL · Burada kimse yargılanmaz. Uğurlanan her işten bir ders kalır.<br>Gizlilik: Üyelik ve kişisel veri istenmez. İsim alanı isteğe bağlıdır; mum hakkı için tarayıcına rastgele bir kimlik atanır, kötüye kullanımı önlemek için IP adresi yalnızca anlık olarak bellekte tutulur, kaydedilmez.</footer>
 <div class="modal" id="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-label="Mezar taşı ayrıntısı"><button type="button" class="mclose" id="mClose" aria-label="Kapat">×</button><div id="mBody"></div></div></div>
 <div class="toast" id="toast" role="status"></div>
@@ -452,14 +461,58 @@ async function onAct(e) {
 $('grid').addEventListener('click', e => { if (e.target.closest('button[data-k]')) return onAct(e); const c = e.target.closest('.grave'); if (c) openModal(c.dataset.id); });
 $('mBody').addEventListener('click', onAct);
 let openId = null, lastFocus = null;
+function wrapText(ctx, text, x, y, maxW, lh, maxLines) {
+  const words = String(text).split(' '); let line = '', lines = [];
+  for (const w of words) { const t = line ? line + ' ' + w : w; if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; }
+  if (line) lines.push(line); lines = lines.slice(0, maxLines);
+  lines.forEach((l, i) => ctx.fillText(l, x, y + i * lh)); return y + lines.length * lh;
+}
+function makeShare(g) {
+  const c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const x = c.getContext('2d');
+  const bg = x.createLinearGradient(0, 0, 0, 1350); bg.addColorStop(0, '#1a1430'); bg.addColorStop(1, '#3a2c5e'); x.fillStyle = bg; x.fillRect(0, 0, 1080, 1350);
+  x.fillStyle = '#fff'; for (let i = 0; i < 60; i++) { x.globalAlpha = .3 + (i % 5) / 10; x.beginPath(); x.arc((i * 197) % 1080, (i * 89) % 520, 2 + (i % 3), 0, 7); x.fill(); } x.globalAlpha = 1;
+  x.fillStyle = '#fff3c4'; x.beginPath(); x.arc(880, 170, 80, 0, 7); x.fill();
+  x.fillStyle = '#33294f'; x.fillRect(0, 1180, 1080, 170);
+  const col = ['#d9ceff', '#c5ecd8', '#ffd3c2', '#cbe5f9'][hue(g.id)], side = ['#bfaef0', '#a6dcc0', '#f5b8a0', '#a8cdee'][hue(g.id)];
+  x.fillStyle = '#e3e3e3'; x.fillRect(150, 1140, 780, 70); x.fillStyle = '#a9a9a9'; x.fillRect(150, 1126, 780, 18);
+  const arch = (w, f) => { x.fillStyle = f; x.beginPath(); x.moveTo(200, 1130); x.lineTo(200, 560); x.arc(200 + w / 2, 560, w / 2, Math.PI, 0); x.lineTo(200 + w, 1130); x.closePath(); x.fill(); };
+  arch(680, side); arch(640, col);
+  x.strokeStyle = '#3b2f4a'; x.lineWidth = 9; x.lineCap = 'round';
+  [[440, 380], [560, 380]].forEach(([cx, cy]) => { x.beginPath(); x.arc(cx, cy, 24, .15 * Math.PI, .85 * Math.PI); x.stroke(); });
+  x.fillStyle = '#ff9fb2'; [[405, 420], [595, 420]].forEach(([cx, cy]) => { x.beginPath(); x.ellipse(cx, cy, 24, 13, 0, 0, 7); x.fill(); });
+  x.beginPath(); x.arc(500, 410, 18, .15 * Math.PI, .85 * Math.PI); x.stroke();
+  x.textAlign = 'center'; x.fillStyle = '#5d5068'; x.font = '700 34px Nunito, sans-serif'; x.fillText('Burada huzurla uyuyor', 520, 500);
+  x.fillStyle = '#3b2f4a'; x.font = '800 58px "Baloo 2", sans-serif'; let y = wrapText(x, g.title, 520, 580, 560, 62, 2);
+  x.font = '600 32px Nunito, sans-serif'; x.fillStyle = '#5d5068'; x.fillText(fmt(g.born) + ' – ' + fmt(g.died), 520, y + 10);
+  x.fillText((g.kind === 'failed' ? 'Denendi, olmadı' : 'Yarım kaldı') + ' · Sebep: ' + g.cause, 520, y + 56);
+  x.font = 'italic 40px Nunito, sans-serif'; x.fillStyle = '#3b2f4a'; y = wrapText(x, '“' + g.epitaph + '”', 520, y + 140, 540, 50, 3);
+  if (g.lesson) { x.font = '800 30px "Baloo 2", sans-serif'; x.fillStyle = '#2e7d4f'; x.fillText('Çıkarılan ders', 520, y + 40); x.font = '600 32px Nunito, sans-serif'; x.fillStyle = '#3b2f4a'; wrapText(x, g.lesson, 520, y + 84, 540, 40, 3); }
+  x.fillStyle = '#f3ecff'; x.font = '800 48px "Baloo 2", sans-serif'; x.fillText('Erteleme Mezarlığı', 540, 1270);
+  x.font = '600 28px Nunito, sans-serif'; x.fillStyle = '#d3c8e6'; x.fillText('Göm · Adlandır · Ders çıkar', 540, 1315);
+  c.toBlob(blob => {
+    if (!blob) { toast('Görsel oluşturulamadı.'); return; }
+    const url = URL.createObjectURL(blob), file = new File([blob], 'mezar-tasi.png', { type: 'image/png' });
+    $('shOut').innerHTML = `<img src="${url}" alt="Paylaşılabilir mezar taşı görseli"><div class="shbtns"><a class="seemore" href="${url}" download="mezar-tasi.png">İndir</a>${navigator.canShare && navigator.canShare({ files: [file] }) ? '<button type="button" class="seemore" id="shShare">Paylaş</button>' : ''}</div>`;
+    const sb = $('shShare'); if (sb) sb.addEventListener('click', () => navigator.share({ files: [file], title: 'Erteleme Mezarlığı' }).catch(() => {}));
+  }, 'image/png');
+}
 const SUGGEST = { 'Yarın başlarım': 'Şimdi 5 dakikalık bir zamanlayıcı kur ve sadece başla.', 'Hedef çok büyüktü': 'Hedefi 10 parçaya böl, bugün sadece ilk parçayı yap.', 'Plansız başladım': '3 maddelik mini plan yaz: ne, ne zaman, nerede.', 'Sonuç alamadım': 'İşe yaramayan tek şeyi yaz, sadece onu değiştirip yeniden dene.', 'Motivasyon kaybı': 'Bunu neden istediğini tek cümleyle yaz ve görünür bir yere as.', 'Dizi maratonu': 'Telefonu başka odaya koy, 15 dakika sadece bu işe ayır.', 'Sınav haftası': 'Sınavdan sonraki ilk güne 10 dakikalık bir hatırlatıcı kur.', 'Mükemmeliyetçilik': '5 dakikada bilerek "yeterince iyi" bir ilk taslak yap.', 'Yeni bir fikir': 'Yeni fikri bir nota yazıp park et, bu işe 5 dakika ver.', 'Diğer': 'Bu işin en küçük ilk adımını yaz ve 5 dakika içinde yap.' };
 async function loadPlans() {
   try {
     const list = await api('/api/revivals');
     $('planlar').hidden = !list.length;
-    $('plans').innerHTML = list.map(p => `<li class="${p.done ? 'done' : ''}"><div><b>${esc(p.title || '')}</b><span>${esc(p.step)}</span></div>${p.done ? '<em>Yapıldı</em>' : `<button type="button" class="seemore" data-done="${esc(p.id)}">Yaptım</button>`}</li>`).join('');
-    const d = list.filter(p => p.done).length;
-    $('planSum').textContent = list.length + ' iş dirilttin, ' + d + ' tanesinde ilk adımı attın.';
+    const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    const today = new Date(); today.setHours(12);
+    const days14 = Array.from({ length: 14 }, (_, i) => { const d = new Date(today); d.setDate(d.getDate() - 13 + i); return d; });
+    const streak = ds => { let n = 0; const d = new Date(today); if (!ds.includes(iso(d))) d.setDate(d.getDate() - 1); while (ds.includes(iso(d))) { n++; d.setDate(d.getDate() - 1); } return n; };
+    $('plans').innerHTML = list.map(p => {
+      const ds = p.days || [], st = streak(ds);
+      const cells = days14.map(d => { const k = iso(d), on = ds.includes(k), t = k === iso(today);
+        return `<button type="button" class="day${on ? ' on' : ''}${t ? ' today' : ''}" data-plan="${esc(p.id)}" data-day="${k}" aria-pressed="${on}" aria-label="${d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' })}${on ? ', yapıldı' : ''}"><small>${d.toLocaleDateString('tr-TR', { weekday: 'short' }).slice(0, 2)}</small>${d.getDate()}</button>`; }).join('');
+      return `<li><div class="ph"><div><b>${esc(p.title || '')}</b><span>${esc(p.step)}</span></div><div class="pst"><strong>${st}</strong> gün seri<br><small>Toplam ${ds.length} gün</small></div></div><div class="days" role="group" aria-label="Son 14 gün">${cells}</div></li>`;
+    }).join('');
+    const active = list.filter(p => (p.days || []).length).length;
+    $('planSum').textContent = list.length + ' iş dirilttin, ' + active + ' tanesinde en az bir gün çalıştın. Çalıştığın günlere dokunarak işaretle.';
   } catch (e) {}
 }
 async function loadAnalytics() {
@@ -476,13 +529,15 @@ async function loadAnalytics() {
   } catch (e) {}
 }
 $('plans').addEventListener('click', async e => {
-  const b = e.target.closest('[data-done]'); if (!b) return;
-  try { await api('/api/revivals/' + encodeURIComponent(b.dataset.done) + '/done', {}); toast('Harika! Ertelemeyi bir kez yendin.'); loadPlans(); refresh(); } catch (err) { toast(err.message); }
+  const b = e.target.closest('[data-day]'); if (!b) return;
+  b.disabled = true;
+  try { const x = await api('/api/revivals/' + encodeURIComponent(b.dataset.plan) + '/day', { day: b.dataset.day }); toast(x.days.includes(b.dataset.day) ? 'İşaretlendi. Ertelemeyi bir gün daha yendin!' : 'İşaret kaldırıldı.'); await loadPlans(); loadAnalytics(); } catch (err) { toast(err.message); b.disabled = false; }
 });
 function openModal(id) {
   const g = all.find(x => x.id === id) || graves.find(x => x.id === id); if (!g) return;
   if (!openId) lastFocus = document.activeElement;
-  openId = id; $('mBody').innerHTML = stone(g) + `<form class="revive" id="rvForm"><h3>Dirilt: küçük bir adımla yeniden başla</h3><p>Ölüm sebebi "${esc(g.cause)}" ise şu 5 dakikalık ilk adım işe yarayabilir. İstersen değiştir.</p><input id="rvStep" maxlength="140" value="${esc(SUGGEST[g.cause] || SUGGEST['Diğer'])}" aria-label="İlk adım"><button class="cta" type="submit">Diriltiyorum</button></form>`;
+  openId = id; $('mBody').innerHTML = stone(g) + `<form class="revive" id="rvForm"><h3>Dirilt: küçük bir adımla yeniden başla</h3><p>Ölüm sebebi "${esc(g.cause)}" ise şu 5 dakikalık ilk adım işe yarayabilir. İstersen değiştir.</p><input id="rvStep" maxlength="140" value="${esc(SUGGEST[g.cause] || SUGGEST['Diğer'])}" aria-label="İlk adım"><button class="cta" type="submit">Diriltiyorum</button></form><div class="share"><button type="button" class="seemore" id="shBtn">Paylaşılabilir görsel oluştur</button><div id="shOut"></div></div>`;
+  $('shBtn').addEventListener('click', () => makeShare(g));
   $('rvForm').addEventListener('submit', async ev => {
     ev.preventDefault();
     try { await api('/api/graves/' + encodeURIComponent(id) + '/revive', { step: $('rvStep').value }); toast('Diriltildi! İlk adımın "Diriltme planlarım" bölümünde.'); closeModal(); loadPlans(); refresh(); $('planlar').scrollIntoView({ behavior: 'smooth' }); }
@@ -541,6 +596,15 @@ api('/api/meta').then(m => {
 }).catch(() => {});
 api('/api/me').then(m => setBal(m.candles)).catch(() => {});
 loadPlans();
+$('myCode').textContent = VID;
+$('cpCode').addEventListener('click', () => navigator.clipboard.writeText(VID).then(() => toast('Kod kopyalandı.'), () => toast('Kopyalanamadı, kodu elle seç.')));
+$('rcForm').addEventListener('submit', e => {
+  e.preventDefault(); const v = $('rcIn').value.trim();
+  if (!/^[a-zA-Z0-9-]{8,64}$/.test(v)) { toast('Kod geçersiz.'); return; }
+  VID = v; try { localStorage.setItem('mezarlik-ziyaretci', v); } catch (err) {}
+  $('myCode').textContent = v; $('rcIn').value = '';
+  api('/api/me').then(m => setBal(m.candles)).catch(() => {}); loadPlans(); toast('Bu cihazda kaldığın yerden devam ediyorsun.');
+});
 refresh();
 setInterval(() => { if (!document.hidden) refresh(); }, 15000);
 }
