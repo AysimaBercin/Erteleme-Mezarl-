@@ -6,84 +6,100 @@
 <title>Erteleme Mezarlığı</title>
 <meta name="description" content="Ertelemeyi yenmek için: yarım bıraktığın ya da sonuç alamadığın işleri göm, sebebini adlandır, dersini çıkar.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: şakacı ama saygılı bir cenaze töreni; gotik mizah, abartısız.
-   IDEA: gece yarısı bir mezarlık; her kart gerçek bir mezar taşı gibi davranır.
-   PICTURE: ay ışığında tepeler, sisli mezar taşları ve titreyen mumlar (SVG).
-   COLOUR and TYPE: gece moru zemin, kemik beyazı yazı, mum alevi turuncusu, yosun yeşili çiçekler; Cinzel + Spectral.
-   LAYOUT: tam genişlik gece bandı, altında form solda ve mezar taşı ızgarası sağda, sonra yasın zirvesi ve ekip. */
+/* VOICE: sevecen ve tatlı; ertelemeyi suçlamadan, gülümseterek ele alır.
+   IDEA: bahar sabahında küçük bir bahçe mezarlığı; her mezar taşı uyuyan, yanakları pembe bir karakter.
+   PICTURE: tepede uyuyan yüzlü mezar taşları, papatyalar, sevimli bir hayalet ve bulutlar (SVG).
+   COLOUR and TYPE: krem zemin, lavanta ana renk, nane yeşili çiçekler, şeftali vurgu; Baloo 2 + Nunito.
+   LAYOUT: tam genişlik pastel karşılama bandı, altında form solda ve mezar taşı ızgarası sağda, sonra sıralama ve ekip. */
 :root{color-scheme:light dark;
---bg:light-dark(#e9e3d7,#16111c);--bg2:light-dark(#ddd5c6,#1f1828);--ink:light-dark(#22192a,#ece4d3);--mut:light-dark(#5d5262,#a99eae);
---stone:light-dark(#cfc8bd,#3a3343);--stone2:light-dark(#b7afa3,#2a2432);--line:light-dark(#b9ae9f,#3f3649);
---flame:#ff7a3d;--moss:light-dark(#4f7a3c,#8cb36f);--card:light-dark(#f4efe6,#211a2a)}
+--bg:light-dark(#fff8f0,#1d1a2e);--bg2:light-dark(#f3ecff,#25213a);--ink:light-dark(#3b2f4a,#f3ecff);--mut:light-dark(#7a6c88,#b9aecb);
+--line:light-dark(#e6dcef,#3a3454);--card:light-dark(#ffffff,#2a2541);
+--lav:#b9a5f0;--mint:#9fdcc0;--peach:#ffb59a;--sky:#a8d4f5;--blush:#ff9fb2;
+--flame:light-dark(#ff8a65,#ffa585);--moss:light-dark(#3f9c6e,#8fdcb4);--accent-ink:#3b2f4a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Spectral,Georgia,serif;overflow-x:clip}
-h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;text-wrap:balance;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.05;text-wrap:balance;margin:0;font-weight:800}
 .band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--flame);outline-offset:2px}
-/* hero */
-.hero{background:linear-gradient(#0d0a14,#241a33 70%,#2f2340);color:#ece4d3;padding-bottom:0;position:relative}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:end}
-.hero h1{font-size:clamp(38px,6vw,64px);font-weight:900;letter-spacing:.01em}
-.hero p.lead{font-size:19px;max-width:34em;color:#cfc4d6;margin:14px 0 22px}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#3f3352;border:1px solid #3f3352;border-radius:10px;overflow:hidden;margin-bottom:clamp(28px,4vw,56px)}
-.stats div{background:#1c1527;padding:12px 14px}.stats b{display:block;font:700 clamp(22px,3vw,30px)/1.1 Cinzel,serif;color:#fff}.stats span{font-size:13px;color:#b3a7bb}
+/* karşılama */
+.hero{background:linear-gradient(light-dark(#e9e1ff,#2b2450),light-dark(#fdf1f6,#352b55));padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:end}
+.hero h1{font-size:clamp(40px,6vw,64px);color:var(--ink)}
+.hero p.lead{font-size:18px;max-width:34em;color:var(--mut);margin:12px 0 18px}
+.steps{list-style:none;padding:0;margin:0 0 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:15px;color:var(--mut)}
+.steps li{background:var(--card);border-radius:16px;padding:10px 12px;box-shadow:0 3px 0 var(--line)}
+.steps b{display:block;font-family:'Baloo 2',sans-serif;color:var(--ink);font-size:18px}
+.cta{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--peach);color:var(--accent-ink);font-weight:700;cursor:pointer;text-decoration:none;margin-bottom:22px;box-shadow:0 4px 0 #e9967a}
+.cta:active{transform:translateY(2px);box-shadow:0 2px 0 #e9967a}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:clamp(28px,4vw,56px)}
+.stats div{background:var(--card);border-radius:16px;padding:12px 14px;box-shadow:0 3px 0 var(--line)}
+.stats b{display:block;font:800 clamp(22px,3vw,30px)/1.1 'Baloo 2',sans-serif}.stats span{font-size:13px;color:var(--mut)}
 .scene{width:100%;height:auto;display:block;align-self:end}
-.cta{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--flame);color:#1a0f08;font-weight:600;cursor:pointer;text-decoration:none;margin-bottom:22px}
-.steps{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:15px;color:#cfc4d6}.steps li{border-left:2px solid var(--flame);padding-left:10px}.steps b{display:block;font-family:Cinzel,serif;color:#fff;font-size:17px}
-.kind{display:grid;grid-template-columns:1fr 1fr;gap:6px}.kind label{margin:0;display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-weight:400;font-size:15px;padding:4px;position:relative}.kind input{position:absolute;opacity:0;width:1px;height:1px}.kind input:checked+span{font-weight:600}.kind label:has(input:checked){border-color:var(--flame);background:color-mix(in srgb,var(--flame) 14%,var(--card))}.kind label:has(input:focus-visible){outline:3px solid var(--flame)}
-.lesson{font-size:15px;text-align:left;background:color-mix(in srgb,var(--card) 55%,transparent);border-radius:8px;padding:8px 10px;margin:0 0 10px}.lesson b{font-family:Cinzel,serif;font-size:12px;letter-spacing:.05em;display:block}
-.flick{animation:fl 1.6s ease-in-out infinite alternate;transform-origin:50% 100%;transform-box:fill-box}
-@keyframes fl{0%{transform:scaleY(1) skewX(0)}40%{transform:scaleY(1.15) skewX(4deg)}100%{transform:scaleY(.9) skewX(-3deg)}}
-@media (prefers-reduced-motion:reduce){.steps{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:15px;color:#cfc4d6}.steps li{border-left:2px solid var(--flame);padding-left:10px}.steps b{display:block;font-family:Cinzel,serif;color:#fff;font-size:17px}
-.kind{display:grid;grid-template-columns:1fr 1fr;gap:6px}.kind label{margin:0;display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-weight:400;font-size:15px;padding:4px;position:relative}.kind input{position:absolute;opacity:0;width:1px;height:1px}.kind input:checked+span{font-weight:600}.kind label:has(input:checked){border-color:var(--flame);background:color-mix(in srgb,var(--flame) 14%,var(--card))}.kind label:has(input:focus-visible){outline:3px solid var(--flame)}
-.lesson{font-size:15px;text-align:left;background:color-mix(in srgb,var(--card) 55%,transparent);border-radius:8px;padding:8px 10px;margin:0 0 10px}.lesson b{font-family:Cinzel,serif;font-size:12px;letter-spacing:.05em;display:block}
-.flick{animation:none}}
-/* main */
+.bob{animation:bob 3s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){.bob{animation:none}.stone.new{animation:none}}
+/* ana bölüm */
 main .wrap{display:grid;grid-template-columns:340px minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:22px}
 @media(min-width:900px){.panel.sticky{position:sticky;top:16px}}
-.panel h2{font-size:24px;margin-bottom:6px}.panel p.hint{margin:0 0 14px;color:var(--mut);font-size:15px}
-label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
-input,select,textarea{width:100%;font-size:16px;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
-textarea{resize:vertical;min-height:76px}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.panel h2{font-size:28px;margin-bottom:4px}.panel p.hint{margin:0 0 12px;color:var(--mut);font-size:15px}
+label{display:block;font-size:14px;font-weight:700;margin:12px 0 4px}
+input,select,textarea{width:100%;font-size:16px;padding:10px 12px;min-height:44px;border:2px solid var(--line);border-radius:14px;background:var(--bg)}
+textarea{resize:vertical;min-height:72px}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .count{float:right;font-weight:400;color:var(--mut)}
+.kind{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.kind label{margin:0;display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;border:2px solid var(--line);border-radius:14px;cursor:pointer;font-weight:600;font-size:15px;padding:4px;position:relative}
+.kind input{position:absolute;opacity:0;width:1px;height:1px}
+.kind label:has(input:checked){border-color:var(--lav);background:color-mix(in srgb,var(--lav) 25%,var(--card))}
+.kind label:has(input:focus-visible){outline:3px solid var(--flame)}
 .err{color:#d9443a;font-size:15px;min-height:1.4em;margin:8px 0 0}
-.panel .cta{width:100%;justify-content:center;margin:12px 0 0}
-.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
-.seg button{border:0;background:none;min-height:42px;padding:0 16px;cursor:pointer}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.panel .cta{width:100%;justify-content:center;margin:10px 0 4px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.seg{display:inline-flex;background:var(--bg2);border-radius:999px;padding:4px}
+.seg button{border:0;background:none;min-height:40px;padding:0 16px;cursor:pointer;border-radius:999px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 2px 0 var(--line)}
 .tools select,.tools input{width:auto;flex:1 1 160px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
-.stone{position:relative;background:linear-gradient(160deg,var(--stone),var(--stone2));border-radius:120px 120px 10px 10px;padding:38px 18px 16px;text-align:center;box-shadow:inset 0 2px 0 rgba(255,255,255,.18),0 10px 0 -4px var(--bg2),0 14px 24px rgba(0,0,0,.22);display:flex;flex-direction:column}
-.stone.new{animation:rise .7s ease-out}@keyframes rise{from{transform:translateY(30px);opacity:0}}
-.stone .rip{font:700 13px Cinzel,serif;letter-spacing:.2em;opacity:.6}
-.stone h3{font-size:20px;margin:6px 0 6px;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:24px 20px;padding-top:10px}
+/* tatlı mezar taşı */
+.stone{--c:var(--lav);position:relative;background:linear-gradient(170deg,color-mix(in srgb,var(--c) 55%,var(--card)),color-mix(in srgb,var(--c) 30%,var(--card)));border-radius:130px 130px 22px 22px;padding:26px 16px 14px;text-align:center;box-shadow:inset 0 -6px 0 color-mix(in srgb,var(--c) 45%,transparent),0 8px 0 -2px color-mix(in srgb,var(--moss) 45%,var(--bg));display:flex;flex-direction:column;color:var(--ink)}
+.stone.c1{--c:var(--mint)}.stone.c2{--c:var(--peach)}.stone.c3{--c:var(--sky)}
+.stone.new{animation:pop .6s cubic-bezier(.3,1.6,.5,1)}@keyframes pop{from{transform:scale(.6);opacity:0}}
+.face{position:relative;width:74px;height:30px;margin:0 auto 4px}
+.face i{position:absolute;top:6px;width:16px;height:9px;border:3px solid var(--accent-ink);border-top:0;border-radius:0 0 16px 16px}
+.face i:first-child{left:12px}.face i:nth-child(2){right:12px}
+.face b{position:absolute;top:18px;width:14px;height:8px;border-radius:50%;background:var(--blush);opacity:.8}
+.face b:nth-of-type(1){left:0}.face b:nth-of-type(2){right:0}
+.face s{position:absolute;left:31px;top:20px;width:12px;height:6px;border:2.5px solid var(--accent-ink);border-top:0;border-radius:0 0 10px 10px;text-decoration:none}
+.stone .rip{font-size:13px;font-weight:700;color:var(--mut)}
+.stone h3{font-size:21px;margin:4px 0 4px;overflow-wrap:anywhere}
 .stone .dates{font-size:14px;color:var(--mut);white-space:nowrap}.stone .age{font-size:13px;color:var(--mut)}
-.stone blockquote{margin:12px 0;font-style:italic;font-size:17px;overflow-wrap:anywhere;flex:1}
+.stone blockquote{margin:10px 0;font-style:italic;font-size:17px;overflow-wrap:anywhere;flex:1}
 .stone .meta{font-size:13px;color:var(--mut);margin-bottom:10px}
-.tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);margin-top:6px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--card) 70%,transparent);margin-top:6px}
+.lesson{font-size:15px;text-align:left;background:color-mix(in srgb,var(--card) 75%,transparent);border-radius:14px;padding:8px 12px;margin:0 0 10px}
+.lesson b{font-family:'Baloo 2',sans-serif;font-size:14px;display:block;color:var(--moss)}
 .acts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.acts button{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;border:1px solid var(--line);background:var(--card);border-radius:10px;cursor:pointer;font-size:12px;padding:6px 2px}
-.acts button b{font-size:15px}.acts button svg{width:18px;height:18px}
-.acts button[aria-pressed=true]{border-color:var(--flame);background:color-mix(in srgb,var(--flame) 14%,var(--card))}
-.acts .fl[aria-pressed=true]{border-color:var(--moss);background:color-mix(in srgb,var(--moss) 16%,var(--card))}
-.empty{padding:40px;text-align:center;color:var(--mut);border:2px dashed var(--line);border-radius:14px}
+.acts button{display:flex;flex-direction:column;align-items:center;gap:1px;min-height:54px;border:0;background:var(--card);border-radius:14px;cursor:pointer;font-size:12px;font-weight:600;padding:6px 2px;box-shadow:0 3px 0 var(--line)}
+.acts button b{font-size:15px}.acts button svg{width:20px;height:20px}
+.acts button[aria-pressed=true]{background:color-mix(in srgb,var(--flame) 22%,var(--card))}
+.acts .fl[aria-pressed=true]{background:color-mix(in srgb,var(--moss) 25%,var(--card))}
+.empty{padding:40px;text-align:center;color:var(--mut);border:2px dashed var(--line);border-radius:24px}
 .note{font-size:14px;color:var(--mut)}
-/* leaderboard */
-.board{background:var(--bg2)}.board h2,.team h2{font-size:clamp(28px,4vw,40px);margin-bottom:18px}
+/* sıralama ve ekip */
+.board{background:var(--bg2)}.board h2,.team h2{font-size:clamp(30px,4vw,42px);margin-bottom:18px}
 .lb{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.lb li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
-.lb .n{font:900 26px Cinzel,serif;color:var(--flame);text-align:center}.lb .t{font-weight:600}.lb .s{font-size:14px;color:var(--mut)}
-.lb .bar{height:6px;border-radius:3px;background:var(--flame);margin-top:6px}.lb .sc{font:700 20px Cinzel,serif;white-space:nowrap;text-align:right}
+.lb li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border-radius:18px;padding:12px 16px;box-shadow:0 3px 0 var(--line)}
+.lb .n{font:800 22px 'Baloo 2',sans-serif;background:var(--lav);color:var(--accent-ink);width:40px;height:40px;border-radius:50%;display:grid;place-items:center}
+.lb .t{font-weight:700}.lb .s{font-size:14px;color:var(--mut)}
+.lb .bar{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--peach),var(--blush));margin-top:6px}.lb .sc{font:800 22px 'Baloo 2',sans-serif;white-space:nowrap;text-align:right}
 .team .people{display:flex;flex-wrap:wrap;gap:16px}
-.person{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;min-width:240px}
-.person b{font:700 20px Cinzel,serif;display:block}.person span{color:var(--mut)}
-footer{padding:26px max(5vw,16px);font-size:14px;color:var(--mut);text-align:center;border-top:1px solid var(--line)}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .3s}
+.person{background:var(--card);border-radius:20px;padding:18px 22px;min-width:240px;box-shadow:0 3px 0 var(--line)}
+.person b{font:800 22px 'Baloo 2',sans-serif;display:block}.person span{color:var(--mut)}
+footer{padding:26px max(5vw,16px);font-size:14px;color:var(--mut);text-align:center}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:9}
 .toast.on{opacity:1}
 @media(max-width:900px){main .wrap,.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.steps{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.row2{grid-template-columns:1fr}}
@@ -94,34 +110,29 @@ footer{padding:26px max(5vw,16px);font-size:14px;color:var(--mut);text-align:cen
   <div class="wrap">
     <div>
       <h1>Erteleme Mezarlığı</h1>
-      <p class="lead">Erteleme çoğu zaman yarım kalan işlerin suçluluğuyla büyür. Burada yarım bıraktığın ya da denediğin ama sonuç alamadığın işi dürüstçe gömüyorsun: ölüm sebebini adlandırıyor, dersini yazıyor, yükünden kurtuluyorsun. Herkesin sebepleri bir araya gelince ertelemenin gerçek nedenleri görünür oluyor.</p>
-      <ol class="steps"><li><b>Göm</b>Yarım kalanı ya da başaramadığını kabul et.</li><li><b>Adlandır</b>Seni durduran sebebi seç.</li><li><b>Ders çıkar</b>Bir dahakine neyi farklı yapacağını yaz.</li></ol>
-      <a class="cta" href="#gom">Bir işimi gömüp ders çıkarmak istiyorum</a>
+      <p class="lead">Erteleme çoğu zaman yarım kalan işlerin suçluluğuyla büyür. Burada yarım bıraktığın ya da denediğin ama sonuç alamadığın işi sevgiyle uğurluyorsun: sebebini adlandırıyor, dersini yazıyor, yükünden kurtuluyorsun. Herkesin sebepleri bir araya gelince ertelemenin gerçek nedenleri görünür oluyor.</p>
+      <ol class="steps"><li><b>Göm</b>Yarım kalanı ya da olmayanı kabul et.</li><li><b>Adlandır</b>Seni durduran sebebi seç.</li><li><b>Ders çıkar</b>Bir dahakine neyi farklı yapacağını yaz.</li></ol>
+      <a class="cta" href="#gom">Bir işimi uğurlayıp ders çıkarmak istiyorum</a>
       <div class="stats" aria-live="polite">
-        <div><b id="sGraves">–</b><span>gömülen iş</span></div>
+        <div><b id="sGraves">–</b><span>uğurlanan iş</span></div>
         <div><b id="sFailed">–</b><span>denendi, sonuç alınamadı</span></div>
         <div><b id="sLessons">–</b><span>çıkarılan ders</span></div>
-        <div><b id="sCause" style="font-size:clamp(15px,1.8vw,19px)">–</b><span>en ölümcül sebep</span></div>
+        <div><b id="sCause" style="font-size:clamp(15px,1.8vw,19px)">–</b><span>en sık sebep</span></div>
       </div>
     </div>
-    <svg class="scene" viewBox="0 0 640 340" role="img" aria-label="Ay ışığında sisli bir mezarlık ve yanan mumlar">
+    <svg class="scene" viewBox="0 0 640 340" role="img" aria-label="Çiçekli bir tepede uyuyan, gülümseyen mezar taşları ve sevimli bir hayalet">
       <defs>
-        <radialGradient id="moon" cx=".4" cy=".4"><stop offset="0" stop-color="#fffbe9"/><stop offset="1" stop-color="#d8cfb4"/></radialGradient>
-        <radialGradient id="glow"><stop offset="0" stop-color="#ff9a4d" stop-opacity=".55"/><stop offset="1" stop-color="#ff9a4d" stop-opacity="0"/></radialGradient>
-        <linearGradient id="st" x1="0" x2="1"><stop offset="0" stop-color="#5b5166"/><stop offset=".6" stop-color="#433a4e"/><stop offset="1" stop-color="#2e2738"/></linearGradient>
-        <linearGradient id="fog" y1="0" y2="1"><stop offset="0" stop-color="#cbbfe0" stop-opacity="0"/><stop offset="1" stop-color="#cbbfe0" stop-opacity=".22"/></linearGradient>
-        <g id="tomb"><path d="M-34 0V-70a34 34 0 0 1 68 0V0Z" fill="url(#st)"/><path d="M-34 -70a34 34 0 0 1 34-34" stroke="#8a7f96" stroke-width="2" fill="none" opacity=".7"/><text y="-58" text-anchor="middle" font-family="Cinzel" font-weight="700" font-size="13" fill="#9d92a8">R.I.P</text><rect x="-14" y="-44" width="28" height="3" rx="1.5" fill="#7d7289"/><rect x="-18" y="-36" width="36" height="3" rx="1.5" fill="#7d7289"/></g>
-        <g id="candle"><circle r="22" cy="-26" fill="url(#glow)"/><rect x="-4" y="-18" width="8" height="18" rx="2" fill="#efe6d2"/><path class="flick" d="M0 -32c5 6 5 11 0 13c-5-2-5-7 0-13Z" fill="#ffb347"/></g>
+        <g id="tomb"><path d="M-36 0V-64a36 36 0 0 1 72 0V0Z"/><path d="M-20 -62q5 6 10 0M10 -62q5 6 10 0" stroke="#3b2f4a" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="-24" cy="-50" rx="6" ry="3.5" fill="#ff9fb2" opacity=".8"/><ellipse cx="24" cy="-50" rx="6" ry="3.5" fill="#ff9fb2" opacity=".8"/><path d="M-5 -50q5 5 10 0" stroke="#3b2f4a" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+        <g id="daisy"><g fill="#fff"><circle cy="-6" r="4.5"/><circle cx="6" r="4.5"/><circle cy="6" r="4.5"/><circle cx="-6" r="4.5"/></g><circle r="3.8" fill="#ffd166"/></g>
       </defs>
-      <circle cx="500" cy="80" r="46" fill="url(#moon)"/><circle cx="500" cy="80" r="90" fill="#fff6d8" opacity=".06"/>
-      <g fill="#fff" opacity=".7"><circle cx="80" cy="40" r="1.4"/><circle cx="190" cy="80" r="1"/><circle cx="300" cy="30" r="1.6"/><circle cx="390" cy="110" r="1"/><circle cx="600" cy="170" r="1.2"/><circle cx="40" cy="130" r="1"/></g>
-      <path d="M0 230Q160 170 330 215T640 200V340H0Z" fill="#1b1424"/>
-      <g opacity=".75"><use href="#tomb" transform="translate(120 228) scale(.7)"/><use href="#tomb" transform="translate(470 214) scale(.65)"/><use href="#tomb" transform="translate(560 220) scale(.55)"/></g>
-      <path d="M0 280Q200 240 380 275T640 262V340H0Z" fill="#120d19"/>
-      <use href="#tomb" transform="translate(230 300)"/><use href="#tomb" transform="translate(380 306) scale(1.12)"/><use href="#tomb" transform="translate(70 312) scale(.9)"/>
-      <use href="#candle" transform="translate(276 306)"/><use href="#candle" transform="translate(432 312)"/><use href="#candle" transform="translate(112 316) scale(.8)"/>
-      <g fill="#8cb36f"><circle cx="340" cy="306" r="5"/><circle cx="348" cy="302" r="4"/><circle cx="333" cy="300" r="4"/></g>
-      <rect y="250" width="640" height="90" fill="url(#fog)"/>
+      <g fill="#fff" opacity=".9"><path d="M70 70a18 18 0 0 1 34-8a14 14 0 0 1 22 12H60a12 12 0 0 1 10-4Z"/><path d="M420 50a16 16 0 0 1 30-7a12 12 0 0 1 20 10h-58a10 10 0 0 1 8-3Z"/></g>
+      <circle cx="560" cy="70" r="34" fill="#ffd8a8"/><circle cx="560" cy="70" r="52" fill="#ffd8a8" opacity=".25"/>
+      <path d="M0 240Q170 180 340 222T640 205V340H0Z" fill="#c6ecd6"/>
+      <path d="M0 290Q200 245 390 282T640 268V340H0Z" fill="#9fdcc0"/>
+      <use href="#tomb" fill="#d9ceff" transform="translate(150 236) scale(.72)"/><use href="#tomb" fill="#ffd3c2" transform="translate(470 222) scale(.66)"/>
+      <use href="#tomb" fill="#b9a5f0" transform="translate(240 306)"/><use href="#tomb" fill="#a8d4f5" transform="translate(400 312) scale(1.1)"/><use href="#tomb" fill="#ffb59a" transform="translate(80 318) scale(.88)"/>
+      <use href="#daisy" transform="translate(290 304)"/><use href="#daisy" transform="translate(305 312) scale(.8)"/><use href="#daisy" transform="translate(130 320)"/><use href="#daisy" transform="translate(455 318) scale(.9)"/><use href="#daisy" transform="translate(560 300)"/><use href="#daisy" transform="translate(30 300) scale(.8)"/><use href="#daisy" transform="translate(200 248) scale(.7)"/>
+      <g class="bob"><path d="M520 200a32 32 0 0 1 64 0v44l-8-8-8 8-8-8-8 8-8-8-8 8-8-8-8 8Z" fill="#fff" stroke="#e6dcef" stroke-width="2"/><circle cx="541" cy="198" r="4.5" fill="#3b2f4a"/><circle cx="563" cy="198" r="4.5" fill="#3b2f4a"/><ellipse cx="535" cy="208" rx="5" ry="3" fill="#ff9fb2"/><ellipse cx="569" cy="208" rx="5" ry="3" fill="#ff9fb2"/><path d="M546 210q6 6 12 0" stroke="#3b2f4a" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
     </svg>
   </div>
 </header>
@@ -163,7 +174,7 @@ footer{padding:26px max(5vw,16px);font-size:14px;color:var(--mut);text-align:cen
         <select id="tCat" aria-label="Kategoriye göre süz"><option value="">Tüm kategoriler</option></select>
         <input id="tQ" type="search" placeholder="Mezar ara…" aria-label="Mezar ara">
       </div>
-      <div class="grid" id="grid"><div class="empty">Mezarlık kapısı açılıyor…</div></div>
+      <div class="grid" id="grid"><div class="empty">Bahçe kapısı açılıyor…</div></div>
       <p class="note" id="sync"></p>
     </section>
   </div>
@@ -183,7 +194,7 @@ footer{padding:26px max(5vw,16px);font-size:14px;color:var(--mut);text-align:cen
   </div>
 </section>
 
-<footer>Erteleme Mezarlığı · YZ destekli kodlama dersi projesi · Node.js + PostgreSQL · Burada kimse yargılanmaz. Gömülen her işten bir ders kalır.</footer>
+<footer>Erteleme Mezarlığı · YZ destekli kodlama dersi projesi · Node.js + PostgreSQL · Burada kimse yargılanmaz. Uğurlanan her işten bir ders kalır.</footer>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -224,14 +235,16 @@ async function api(path, opts) {
   return j;
 }
 
+const hue = id => [...String(id)].reduce((a, c) => a + c.charCodeAt(0), 0) % 4;
 function stone(g) {
   const isNew = !first && !seen.has(g.id);
   const acts = Object.keys(FIELD).map(k => {
     const on = mine[g.id + k];
     return `<button type="button" class="${k === 'flower' ? 'fl' : ''}" data-id="${esc(g.id)}" data-k="${k}" aria-pressed="${on ? 'true' : 'false'}" aria-label="${LABEL[k]}: ${g[FIELD[k]]}">${ICON[k]}<b>${Number(g[FIELD[k]]) || 0}</b>${LABEL[k]}</button>`;
   }).join('');
-  return `<article class="stone${isNew ? ' new' : ''}">
-    <div class="rip">BURADA YATIYOR</div>
+  return `<article class="stone c${hue(g.id)}${isNew ? ' new' : ''}">
+    <div class="face" aria-hidden="true"><i></i><i></i><b></b><b></b><s></s></div>
+    <div class="rip">Burada huzurla uyuyor</div>
     <h3>${esc(g.title)}</h3>
     <div class="dates">${fmt(g.born)} – ${fmt(g.died)}</div>
     <div class="age">${esc(lifespan(g.born, g.died))}</div>
@@ -286,7 +299,7 @@ $('grid').addEventListener('click', async e => {
     const g = await api('/api/graves/' + encodeURIComponent(id) + '/' + k, {});
     mine[id + k] = 1; saveMine();
     graves = graves.map(x => x.id === id ? g : x); render(); loadStats();
-    toast(k === 'candle' ? 'Mum yakıldı. Ruhu şad olsun.' : k === 'flower' ? 'Çiçek bırakıldı.' : 'Yalnız değilsin.');
+    toast(k === 'candle' ? 'Mum yakıldı. Tatlı rüyalar.' : k === 'flower' ? 'Çiçek bırakıldı.' : 'Yalnız değilsin.');
   } catch (err) { toast(err.message); b.disabled = false; }
 });
 
@@ -319,7 +332,7 @@ $('gom').addEventListener('submit', async e => {
     sort = 'new'; document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x.dataset.sort === 'new' ? 'true' : 'false'));
     $('tCat').value = ''; await loadGraves(); loadStats();
     $('hGraves').scrollIntoView({ behavior: 'smooth' });
-    toast('Toprağa verildi. Yükünden kurtuldun, dersin kaldı.');
+    toast('Uğurlandı. Yükünden kurtuldun, dersin kaldı.');
   } catch (err) { $('fErr').textContent = err.message; }
   $('fBtn').disabled = false; $('fBtn').textContent = 'Toprağa ver';
 });
