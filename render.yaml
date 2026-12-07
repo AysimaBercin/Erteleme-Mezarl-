@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: erteleme-mezarligi
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /api/stats
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: mezarlik-db
+          property: connectionString
+databases:
+  - name: mezarlik-db
+    plan: free
+    databaseName: mezarlik
+    user: mezarlik

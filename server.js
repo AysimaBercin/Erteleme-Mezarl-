@@ -1,0 +1,153 @@
+// Erteleme Mezarlığı — Node.js (bağımlılık: pg) + PostgreSQL
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+
+const PORT = process.env.PORT || 3000;
+const CATS = ['Spor', 'Dil öğrenme', 'Yan proje', 'Diyet', 'Kitap', 'Ders', 'Hobi', 'Diğer'];
+const CAUSES = ['Yarın başlarım', 'Dizi maratonu', 'Motivasyon kaybı', 'Sınav haftası', 'Mükemmeliyetçilik', 'Yeni bir fikir', 'Para bitti', 'Diğer'];
+const REACTIONS = { candle: 'candles', flower: 'flowers', metoo: 'metoo' };
+
+// ---------- Depolama: DATABASE_URL varsa PostgreSQL, yoksa bellek (yerel geliştirme) ----------
+let store;
+if (process.env.DATABASE_URL) {
+  const { Pool } = require('pg');
+  const url = process.env.DATABASE_URL;
+  const pool = new Pool({ connectionString: url, ssl: /render\.com|neon|supabase/.test(url) ? { rejectUnauthorized: false } : false });
+  store = {
+    async init() {
+      await pool.query(`CREATE TABLE IF NOT EXISTS graves (
+        id TEXT PRIMARY KEY, title TEXT NOT NULL, cat TEXT NOT NULL, cause TEXT NOT NULL,
+        epitaph TEXT NOT NULL, born DATE, died DATE, buried_by TEXT NOT NULL,
+        candles INT NOT NULL DEFAULT 0, flowers INT NOT NULL DEFAULT 0, metoo INT NOT NULL DEFAULT 0,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT now())`);
+      const { rows } = await pool.query('SELECT count(*)::int AS n FROM graves');
+      if (rows[0].n === 0) for (const g of SEED) await this.add(g);
+    },
+    async list(sort, cat) {
+      const order = sort === 'mourned' ? '(candles + flowers + metoo) DESC, created_at DESC' : 'created_at DESC';
+      const args = [];
+      let where = '';
+      if (cat) { where = 'WHERE cat = $1'; args.push(cat); }
+      const { rows } = await pool.query(`SELECT * FROM graves ${where} ORDER BY ${order} LIMIT 200`, args);
+      return rows.map(fromRow);
+    },
+    async add(g) {
+      const { rows } = await pool.query(
+        `INSERT INTO graves (id,title,cat,cause,epitaph,born,died,buried_by,candles,flowers,metoo)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING *`,
+        [g.id || crypto.randomUUID(), g.title, g.cat, g.cause, g.epitaph, g.born || null, g.died || null, g.by,
+         g.candles || 0, g.flowers || 0, g.metoo || 0]);
+      return fromRow(rows[0]);
+    },
+    async react(id, col) {
+      const { rows } = await pool.query(`UPDATE graves SET ${col} = ${col} + 1 WHERE id = $1 RETURNING *`, [id]);
+      return rows[0] ? fromRow(rows[0]) : null;
+    },
+    async stats() {
+      const { rows } = await pool.query(`SELECT count(*)::int AS graves, coalesce(sum(candles),0)::int AS candles,
+        coalesce(sum(flowers),0)::int AS flowers, coalesce(sum(metoo),0)::int AS metoo FROM graves`);
+      const c = await pool.query(`SELECT cause, count(*)::int AS n FROM graves GROUP BY cause ORDER BY n DESC LIMIT 1`);
+      const k = await pool.query(`SELECT cat, count(*)::int AS n FROM graves GROUP BY cat ORDER BY n DESC LIMIT 1`);
+      return { ...rows[0], topCause: c.rows[0] || null, topCat: k.rows[0] || null };
+    },
+  };
+} else {
+  const mem = [];
+  store = {
+    async init() { for (const g of SEED) await this.add(g); },
+    async list(sort, cat) {
+      let r = mem.filter(g => !cat || g.cat === cat);
+      r.sort(sort === 'mourned' ? (a, b) => (b.candles + b.flowers + b.metoo) - (a.candles + a.flowers + a.metoo) || b.createdAt.localeCompare(a.createdAt)
+                                : (a, b) => b.createdAt.localeCompare(a.createdAt));
+      return r.slice(0, 200);
+    },
+    async add(g) {
+      const x = { id: crypto.randomUUID(), title: g.title, cat: g.cat, cause: g.cause, epitaph: g.epitaph, born: g.born || null,
+        died: g.died || null, by: g.by, candles: g.candles || 0, flowers: g.flowers || 0, metoo: g.metoo || 0, createdAt: new Date().toISOString() };
+      mem.push(x); return x;
+    },
+    async react(id, col) { const g = mem.find(x => x.id === id); if (!g) return null; g[col]++; return g; },
+    async stats() {
+      const sum = k => mem.reduce((s, g) => s + g[k], 0);
+      const top = k => { const m = {}; mem.forEach(g => m[g[k]] = (m[g[k]] || 0) + 1); const e = Object.entries(m).sort((a, b) => b[1] - a[1])[0]; return e ? { [k]: e[0], n: e[1] } : null; };
+      return { graves: mem.length, candles: sum('candles'), flowers: sum('flowers'), metoo: sum('metoo'), topCause: top('cause'), topCat: top('cat') };
+    },
+  };
+}
+
+function fromRow(r) {
+  const d = v => (v instanceof Date ? v.toISOString().slice(0, 10) : v);
+  return { id: r.id, title: r.title, cat: r.cat, cause: r.cause, epitaph: r.epitaph, born: d(r.born), died: d(r.died),
+    by: r.buried_by, candles: r.candles, flowers: r.flowers, metoo: r.metoo,
+    createdAt: r.created_at instanceof Date ? r.created_at.toISOString() : r.created_at };
+}
+
+const SEED = [
+  { title: 'Her sabah 6\'da koşu', cat: 'Spor', cause: 'Yarın başlarım', epitaph: 'Alarm çaldı. Kimse kalkmadı.', born: '2026-01-01', died: '2026-01-03', by: 'Mezarlık bekçisi', candles: 14, flowers: 6, metoo: 21 },
+  { title: 'Duolingo İspanyolca serisi', cat: 'Dil öğrenme', cause: 'Dizi maratonu', epitaph: 'Baykuş hâlâ arıyor. Açmayın.', born: '2025-09-12', died: '2026-02-28', by: 'Mezarlık bekçisi', candles: 9, flowers: 11, metoo: 17 },
+  { title: 'Kendi oyun motorumu yazacaktım', cat: 'Yan proje', cause: 'Mükemmeliyetçilik', epitaph: 'Mimarisi kusursuzdu. Kendisi hiç yoktu.', born: '2024-06-01', died: '2024-06-20', by: 'Mezarlık bekçisi', candles: 7, flowers: 3, metoo: 12 },
+  { title: 'Şekeri bırakma kararı', cat: 'Diyet', cause: 'Sınav haftası', epitaph: 'Bir paket bisküviye yenik düştü.', born: '2026-11-01', died: '2026-11-04', by: 'Mezarlık bekçisi', candles: 5, flowers: 8, metoo: 9 },
+  { title: 'Yılda 52 kitap hedefi', cat: 'Kitap', cause: 'Yeni bir fikir', epitaph: 'Üçüncü kitabın 40. sayfasında huzura erdi.', born: '2026-01-01', died: '2026-03-15', by: 'Mezarlık bekçisi', candles: 4, flowers: 5, metoo: 15 },
+];
+
+// ---------- Yardımcılar ----------
+const hits = new Map(); // basit istek sınırı: IP başına dakikada 30 yazma
+function limited(ip) {
+  const now = Date.now(); const h = (hits.get(ip) || []).filter(t => now - t < 60000);
+  h.push(now); hits.set(ip, h); return h.length > 30;
+}
+function send(res, code, body, type = 'application/json; charset=utf-8') {
+  res.writeHead(code, { 'Content-Type': type, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
+  res.end(typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body));
+}
+function readBody(req) {
+  return new Promise((ok, fail) => {
+    let s = ''; req.on('data', c => { s += c; if (s.length > 10000) { fail(new Error('too big')); req.destroy(); } });
+    req.on('end', () => { try { ok(JSON.parse(s || '{}')); } catch (e) { fail(e); } });
+  });
+}
+const clean = (v, max) => String(v || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, max);
+const isDate = v => !v || /^\d{4}-\d{2}-\d{2}$/.test(v);
+
+// ---------- Sunucu ----------
+const INDEX = path.join(__dirname, 'public', 'index.html');
+const server = http.createServer(async (req, res) => {
+  const url = new URL(req.url, 'http://x');
+  const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
+  try {
+    if (req.method === 'GET' && (url.pathname === '/' || url.pathname === '/index.html'))
+      return send(res, 200, fs.readFileSync(INDEX), 'text/html; charset=utf-8');
+    if (req.method === 'GET' && url.pathname === '/api/meta') return send(res, 200, { cats: CATS, causes: CAUSES });
+    if (req.method === 'GET' && url.pathname === '/api/graves') {
+      const cat = CATS.includes(url.searchParams.get('cat')) ? url.searchParams.get('cat') : null;
+      return send(res, 200, await store.list(url.searchParams.get('sort'), cat));
+    }
+    if (req.method === 'GET' && url.pathname === '/api/stats') return send(res, 200, await store.stats());
+    if (req.method === 'POST' && url.pathname === '/api/graves') {
+      if (limited(ip)) return send(res, 429, { error: 'Biraz yavaş. Mezarlık kazıcısı yoruldu.' });
+      const b = await readBody(req);
+      const g = { title: clean(b.title, 60), cat: b.cat, cause: b.cause, epitaph: clean(b.epitaph, 120), born: b.born || null, died: b.died || null, by: clean(b.by, 30) || 'Anonim yaslı' };
+      if (g.title.length < 2) return send(res, 400, { error: 'Neyi gömdüğünü yaz.' });
+      if (g.epitaph.length < 2) return send(res, 400, { error: 'Mezar taşı yazısı boş kalamaz.' });
+      if (!CATS.includes(g.cat) || !CAUSES.includes(g.cause)) return send(res, 400, { error: 'Kategori ya da ölüm sebebi geçersiz.' });
+      if (!isDate(g.born) || !isDate(g.died)) return send(res, 400, { error: 'Tarih biçimi geçersiz.' });
+      if (g.born && g.died && g.born > g.died) return send(res, 400, { error: 'Ölüm tarihi doğumdan önce olamaz. Bu kadar da erteleme olmaz.' });
+      return send(res, 201, await store.add(g));
+    }
+    const m = url.pathname.match(/^\/api\/graves\/([\w-]{1,64})\/(candle|flower|metoo)$/);
+    if (req.method === 'POST' && m) {
+      if (limited(ip)) return send(res, 429, { error: 'Bu kadar yas fazla. Bir dakika dinlen.' });
+      const g = await store.react(m[1], REACTIONS[m[2]]);
+      return g ? send(res, 200, g) : send(res, 404, { error: 'Mezar bulunamadı.' });
+    }
+    send(res, 404, { error: 'Burada kimse yatmıyor.' });
+  } catch (e) {
+    console.error(e);
+    send(res, 500, { error: 'Mezarlıkta bir aksilik oldu.' });
+  }
+});
+
+store.init().then(() => server.listen(PORT, () => console.log('Erteleme Mezarlığı açık: http://localhost:' + PORT)))
+  .catch(e => { console.error('Veritabanı başlatılamadı', e); process.exit(1); });
