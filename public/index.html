@@ -97,7 +97,8 @@ textarea{resize:vertical;min-height:54px}.row2{display:grid;grid-template-column
 .seemore{display:inline-flex;align-items:center;min-height:36px;padding:0 16px;border:2px solid var(--line);background:var(--card);border-radius:999px;cursor:pointer;font-weight:700;color:var(--ink);text-decoration:none;margin:4px}
 /* kompakt üçlü ızgara: ayrıntı büyük pencerede */
 #grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px}
-#grid .grave{cursor:pointer}
+#grid .grave{cursor:pointer;width:100%;max-width:210px;justify-self:center}
+#grid .stone{min-height:170px;border-radius:105px 105px 0 0}
 #grid .stone{padding:12px 12px 8px 8px;box-shadow:inset -8px 0 0 color-mix(in srgb,var(--c) 80%,#3b2f4a 12%),inset 4px 4px 0 color-mix(in srgb,var(--c) 40%,#fff);margin:0 3px}
 #grid .face{transform:scale(.6);margin:-6px auto -4px}
 #grid .rip,#grid .age,#grid .lesson,#grid .meta,#grid .tag:not(:first-child){display:none}
