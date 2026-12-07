@@ -30,7 +30,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .top .play{background:var(--lav);color:#3b2f4a;padding:0 16px;border-radius:999px}.balance{background:color-mix(in srgb,var(--flame) 20%,var(--card));padding:8px 14px;border-radius:999px}
 /* karşılama */
 .hero{background:linear-gradient(light-dark(#e9e1ff,#2b2450),light-dark(#fdf1f6,#352b55));padding-bottom:0}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:end}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:stretch}
 .hero h1{font-size:clamp(29px,6vw,46px);color:var(--ink)}
 .hero p.lead{font-size:15px;max-width:34em;color:var(--mut);margin:12px 0 18px}
 .steps{list-style:none;padding:0;margin:0 0 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:12px;color:var(--mut)}
@@ -41,7 +41,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:clamp(28px,4vw,56px)}
 .stats div{background:var(--card);border-radius:16px;padding:12px 14px;box-shadow:0 3px 0 var(--line)}
 .stats b{display:block;font:800 clamp(16px,3vw,22px)/1.1 'Baloo 2',sans-serif}.stats span{font-size:12px;color:var(--mut)}
-.scene{width:100%;height:auto;display:block;align-self:end}
+.scene{width:100%;height:100%;max-height:620px;display:block;align-self:stretch}
 .bob{animation:bob 3s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-10px)}}
 @media (prefers-reduced-motion:reduce){.bob{animation:none}.stone.new{animation:none}}
 /* ana bölüm */
@@ -148,7 +148,7 @@ footer{padding:26px max(5vw,16px);font-size:12px;color:var(--mut);text-align:cen
 .mclose{position:absolute;top:-12px;right:-6px;z-index:3;width:40px;height:40px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:24px;font-weight:800;cursor:pointer;box-shadow:0 3px 0 var(--line)}
 .toast{position:fixed;left:50%;bottom:20px;z-index:30;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:9}
 .toast.on{opacity:1}
-@media(max-width:900px){main .wrap,.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){main .wrap,.hero .wrap{grid-template-columns:minmax(0,1fr)}.scene{height:auto;max-height:420px}}
 @media(max-width:600px){.steps{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.row2{grid-template-columns:1fr}}
 </style>
 </head>
@@ -168,19 +168,26 @@ footer{padding:26px max(5vw,16px);font-size:12px;color:var(--mut);text-align:cen
         <div><b id="sCause" style="font-size:clamp(12px,1.4vw,14px)">–</b><span>en sık sebep</span></div>
       </div>
     </div>
-    <svg class="scene" viewBox="0 0 640 340" role="img" aria-label="Çiçekli bir tepede uyuyan, gülümseyen mezar taşları ve sevimli bir hayalet">
+    <svg class="scene" viewBox="0 0 640 600" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Ay ışığında çiçekli bir tepe, uyuyan mezar taşları, siyah bir ağaç silüeti, yarasalar ve sevimli bir hayalet">
       <defs>
         <g id="tomb"><rect x="-44" y="-12" width="88" height="12" fill="#e3e3e3"/><rect x="-44" y="-15" width="88" height="4" fill="#a9a9a9"/><path d="M-34 -14V-64a34 34 0 0 1 68 0V-14Z"/><path d="M-34 -14V-64a34 34 0 0 1 68 0V-14Z" fill="#3b2f4a" opacity=".12"/><path d="M-34 -14V-64a30 32 0 0 1 60 0V-14Z"/><path d="M-20 -62q5 6 10 0M6 -62q5 6 10 0" stroke="#3b2f4a" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="-23" cy="-50" rx="6" ry="3.5" fill="#ff9fb2" opacity=".85"/><ellipse cx="19" cy="-50" rx="6" ry="3.5" fill="#ff9fb2" opacity=".85"/><path d="M-7 -50q5 5 10 0" stroke="#3b2f4a" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M-50 0c0-8-3-13-7-16c6 2 10 8 10 16ZM-44 0c1-9 5-15 10-18c-3 6-5 11-5 18Z" fill="#7cc35a"/><path d="M38 0c1-10 6-16 13-19c-5 7-7 12-8 19ZM46 0c2-6 6-9 11-11c-4 4-6 7-7 11Z" fill="#5aa045"/></g>
-        <g id="daisy"><g fill="#fff"><circle cy="-6" r="4.5"/><circle cx="6" r="4.5"/><circle cy="6" r="4.5"/><circle cx="-6" r="4.5"/></g><circle r="3.8" fill="#ffd166"/></g>
+        
+        <radialGradient id="mg"><stop offset="0" stop-color="#fff6d8" stop-opacity=".5"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient>
+        <g id="bat"><path d="M0 0c-6-8-16-10-24-6c5 1 8 4 8 8c-4-2-8-1-10 2c6 0 10 3 12 6c4-4 9-7 14-10c5 3 10 6 14 10c2-3 6-6 12-6c-2-3-6-4-10-2c0-4 3-7 8-8c-8-4-18-2-24 6Z" fill="#2a2140"/><ellipse cy="2" rx="7" ry="8" fill="#2a2140"/><path d="M-5-5l-2-6l5 3ZM5-5l2-6l-5 3Z" fill="#2a2140"/><circle cx="-2.6" cy="0" r="1.8" fill="#fff"/><circle cx="2.6" cy="0" r="1.8" fill="#fff"/><ellipse cx="-4.5" cy="4" rx="1.8" ry="1" fill="#ff9fb2"/><ellipse cx="4.5" cy="4" rx="1.8" ry="1" fill="#ff9fb2"/></g>
       </defs>
-      <g fill="#fff" opacity=".9"><path d="M70 70a18 18 0 0 1 34-8a14 14 0 0 1 22 12H60a12 12 0 0 1 10-4Z"/><path d="M420 50a16 16 0 0 1 30-7a12 12 0 0 1 20 10h-58a10 10 0 0 1 8-3Z"/></g>
-      <circle cx="560" cy="70" r="34" fill="#ffd8a8"/><circle cx="560" cy="70" r="52" fill="#ffd8a8" opacity=".25"/>
-      <path d="M0 240Q170 180 340 222T640 205V340H0Z" fill="#c6ecd6"/>
-      <path d="M0 290Q200 245 390 282T640 268V340H0Z" fill="#9fdcc0"/>
-      <use href="#tomb" fill="#d9ceff" transform="translate(150 236) scale(.72)"/><use href="#tomb" fill="#ffd3c2" transform="translate(470 222) scale(.66)"/>
-      <use href="#tomb" fill="#b9a5f0" transform="translate(240 306)"/><use href="#tomb" fill="#a8d4f5" transform="translate(400 312) scale(1.1)"/><use href="#tomb" fill="#ffb59a" transform="translate(80 318) scale(.88)"/>
-      <use href="#daisy" transform="translate(290 304)"/><use href="#daisy" transform="translate(305 312) scale(.8)"/><use href="#daisy" transform="translate(130 320)"/><use href="#daisy" transform="translate(455 318) scale(.9)"/><use href="#daisy" transform="translate(560 300)"/><use href="#daisy" transform="translate(30 300) scale(.8)"/><use href="#daisy" transform="translate(200 248) scale(.7)"/>
-      <g class="bob"><path d="M520 200a32 32 0 0 1 64 0v44l-8-8-8 8-8-8-8 8-8-8-8 8-8-8-8 8Z" fill="#fff" stroke="#e6dcef" stroke-width="2"/><circle cx="541" cy="198" r="4.5" fill="#3b2f4a"/><circle cx="563" cy="198" r="4.5" fill="#3b2f4a"/><ellipse cx="535" cy="208" rx="5" ry="3" fill="#ff9fb2"/><ellipse cx="569" cy="208" rx="5" ry="3" fill="#ff9fb2"/><path d="M546 210q6 6 12 0" stroke="#3b2f4a" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+      <g fill="#fff" opacity=".85"><circle cx="70" cy="60" r="1.6"/><circle cx="160" cy="130" r="1.2"/><circle cx="250" cy="40" r="1.8"/><circle cx="340" cy="110" r="1.2"/><circle cx="300" cy="210" r="1"/><circle cx="600" cy="250" r="1.4"/><circle cx="40" cy="200" r="1.1"/><circle cx="420" cy="30" r="1.3"/><circle cx="210" cy="280" r="1"/></g>
+      <circle cx="500" cy="130" r="120" fill="url(#mg)"/>
+      <circle cx="500" cy="130" r="58" fill="#fff3c4"/><circle cx="526" cy="112" r="52" fill="#3a2d5c" opacity=".0"/>
+      <circle cx="482" cy="112" r="9" fill="#f1e2a6"/><circle cx="520" cy="150" r="6" fill="#f1e2a6"/><circle cx="505" cy="100" r="4" fill="#f1e2a6"/>
+      <path d="M488 140q8 7 16 0" stroke="#c9a96a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M478 126q5 5 10 0M508 126q5 5 10 0" stroke="#c9a96a" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="472" cy="138" rx="6" ry="3.5" fill="#ffb0be" opacity=".8"/><ellipse cx="526" cy="138" rx="6" ry="3.5" fill="#ffb0be" opacity=".8"/>
+      <g class="bob"><use href="#bat" transform="translate(330 120) scale(1.3)"/><use href="#bat" transform="translate(400 230) scale(.9) rotate(-8)"/><use href="#bat" transform="translate(220 180) scale(1) rotate(10)"/></g>
+      <path d="M95 560c6-60 4-120-4-170c-14-10-34-12-52-28c18 4 34 10 46 14c-6-24-20-40-40-56c22 10 38 24 46 42c2-28-6-52-22-74c20 16 30 40 32 66c8-20 22-36 44-46c-18 16-30 34-34 58c14-6 30-6 48 0c-18 0-32 6-44 18c-4 50 2 110 10 176Z" fill="#141019"/>
+      <path d="M0 470Q170 400 340 452T640 430V600H0Z" fill="#c6ecd6"/>
+      <path d="M0 520Q200 470 390 512T640 498V600H0Z" fill="#9fdcc0"/>
+      <use href="#tomb" fill="#d9ceff" transform="translate(220 466) scale(.72)"/><use href="#tomb" fill="#ffd3c2" transform="translate(470 452) scale(.66)"/>
+      <use href="#tomb" fill="#b9a5f0" transform="translate(260 546)"/><use href="#tomb" fill="#a8d4f5" transform="translate(410 552) scale(1.1)"/><use href="#tomb" fill="#ffb59a" transform="translate(130 560) scale(.88)"/>
+      <use href="#daisy" transform="translate(310 548)"/><use href="#daisy" transform="translate(325 556) scale(.8)"/><use href="#daisy" transform="translate(180 562)"/><use href="#daisy" transform="translate(470 560) scale(.9)"/><use href="#daisy" transform="translate(590 540)"/><use href="#daisy" transform="translate(40 548) scale(.8)"/><use href="#daisy" transform="translate(270 478) scale(.7)"/>
+      <g class="bob"><path d="M530 430a32 32 0 0 1 64 0v44l-8-8-8 8-8-8-8 8-8-8-8 8-8-8-8 8Z" fill="#fff" stroke="#e6dcef" stroke-width="2"/><circle cx="551" cy="428" r="4.5" fill="#3b2f4a"/><circle cx="573" cy="428" r="4.5" fill="#3b2f4a"/><ellipse cx="545" cy="438" rx="5" ry="3" fill="#ff9fb2"/><ellipse cx="579" cy="438" rx="5" ry="3" fill="#ff9fb2"/><path d="M556 440q6 6 12 0" stroke="#3b2f4a" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
     </svg>
   </div>
 </header>
