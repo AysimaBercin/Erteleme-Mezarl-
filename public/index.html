@@ -128,7 +128,12 @@ textarea{resize:vertical;min-height:54px}.row2{display:grid;grid-template-column
 .person{background:var(--card);border-radius:20px;padding:18px 22px;min-width:240px;box-shadow:0 3px 0 var(--line)}
 .person b{font:800 16px 'Baloo 2',sans-serif;display:block}.person span{color:var(--mut)}
 footer{padding:26px max(5vw,16px);font-size:12px;color:var(--mut);text-align:center}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:9}
+.modal{position:fixed;inset:0;z-index:20;background:rgba(40,30,55,.55);display:grid;place-items:center;padding:16px;overflow-y:auto}.modal[hidden]{display:none}
+.mbox{position:relative;width:min(440px,100%);animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
+.mbox .stone{padding:30px 34px 22px 26px}.mbox .stone h3{font-size:26px}.mbox .stone blockquote{font-size:18px}.mbox .face{transform:scale(1.4);margin-bottom:12px}
+.mbox .dates,.mbox .stone .meta,.mbox .lesson{font-size:15px}.mbox .base{margin-bottom:12px}.mbox .acts button{font-size:13px;min-height:50px}
+.mclose{position:absolute;top:-12px;right:-6px;z-index:3;width:40px;height:40px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:24px;font-weight:800;cursor:pointer;box-shadow:0 3px 0 var(--line)}
+.toast{position:fixed;left:50%;bottom:20px;z-index:30;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:9}
 .toast.on{opacity:1}
 @media(max-width:900px){main .wrap,.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.steps{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.row2{grid-template-columns:1fr}}
@@ -234,6 +239,7 @@ footer{padding:26px max(5vw,16px);font-size:12px;color:var(--mut);text-align:cen
 </section>
 
 <footer>Erteleme Mezarlığı · YZ destekli kodlama dersi projesi · Node.js + PostgreSQL · Burada kimse yargılanmaz. Uğurlanan her işten bir ders kalır.<br>Gizlilik: Üyelik ve kişisel veri istenmez. İsim alanı isteğe bağlıdır; mum hakkı için tarayıcına rastgele bir kimlik atanır, kötüye kullanımı önlemek için IP adresi yalnızca anlık olarak bellekte tutulur, kaydedilmez.</footer>
+<div class="modal" id="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-label="Mezar taşı ayrıntısı"><button type="button" class="mclose" id="mClose" aria-label="Kapat">×</button><div id="mBody"></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -340,7 +346,7 @@ function showDetail() {
   $('dText').textContent = '“' + g.epitaph + '”' + (g.lesson ? '  Ders: ' + g.lesson : '');
   $('dBtn').disabled = false;
 }
-function pick(id) { sel = id; showDetail(); renderYard(); }
+function pick(id) { sel = id; showDetail(); renderYard(); openModal(id); }
 async function lightCandle(id) {
   sel = id; showDetail();
   if ($('bal').textContent === '0') { toast('Mum hakkın kalmadı. Bir iş gömerek 2 mum kazan.'); return; }
@@ -348,7 +354,7 @@ async function lightCandle(id) {
     const g = await api('/api/graves/' + encodeURIComponent(id) + '/candle', {});
     if (g.me) setBal(g.me.candles);
     all = all.map(x => x.id === id ? g : x); graves = graves.map(x => x.id === id ? g : x);
-    justLit = id; renderYard(); showDetail(); render();
+    justLit = id; renderYard(); showDetail(); render(); if (openId === id) openModal(id);
     toast('Mum yakıldı! Kalan hakkın: ' + $('bal').textContent);
   } catch (e) { if (/kalmadı/.test(e.message)) setBal(0); toast(e.message); }
 }
@@ -369,7 +375,7 @@ async function loadStats() {
 function refresh() { loadGraves(); loadStats(); }
 
 // tepkiler
-$('grid').addEventListener('click', async e => {
+async function onAct(e) {
   const b = e.target.closest('button[data-k]'); if (!b) return;
   const id = b.dataset.id, k = b.dataset.k;
   if (k !== 'candle' && mine[id + k]) { toast(k === 'candle' ? 'Bu mezara zaten mum yaktın.' : k === 'flower' ? 'Çiçeğin zaten orada.' : 'Zaten "ben de" dedin.'); return; }
@@ -378,11 +384,23 @@ $('grid').addEventListener('click', async e => {
     const g = await api('/api/graves/' + encodeURIComponent(id) + '/' + k, {});
     if (k !== 'candle') { mine[id + k] = 1; saveMine(); }
     if (g.me) setBal(g.me.candles);
-    graves = graves.map(x => x.id === id ? g : x); render(); loadStats();
+    graves = graves.map(x => x.id === id ? g : x); all = all.map(x => x.id === id ? g : x); render(); renderYard(); if (openId === id) openModal(id); loadStats();
     toast(k === 'candle' ? 'Mum yakıldı. Kalan mum hakkın: ' + $('bal').textContent : k === 'flower' ? 'Çiçek bırakıldı.' : 'Yalnız değilsin.');
   } catch (err) { toast(err.message); }
   b.disabled = false;
-});
+}
+$('grid').addEventListener('click', onAct);
+$('mBody').addEventListener('click', onAct);
+let openId = null, lastFocus = null;
+function openModal(id) {
+  const g = all.find(x => x.id === id) || graves.find(x => x.id === id); if (!g) return;
+  if (!openId) lastFocus = document.activeElement;
+  openId = id; $('mBody').innerHTML = stone(g); $('modal').hidden = false; document.body.style.overflow = 'hidden'; $('mClose').focus();
+}
+function closeModal() { openId = null; $('modal').hidden = true; document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
+$('mClose').addEventListener('click', closeModal);
+$('modal').addEventListener('click', e => { if (e.target === $('modal')) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && openId) closeModal(); });
 
 // sıralama ve süzme
 document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
