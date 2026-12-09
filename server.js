@@ -9,6 +9,7 @@ const CATS = ['Spor', 'Dil öğrenme', 'Yan proje', 'Diyet', 'Kitap', 'Ders', 'H
 const CAUSES = ['Yarın başlarım', 'Hedef çok büyüktü', 'Plansız başladım', 'Sonuç alamadım', 'Motivasyon kaybı', 'Dizi maratonu', 'Sınav haftası', 'Mükemmeliyetçilik', 'Yeni bir fikir', 'Diğer'];
 const KINDS = ['abandoned', 'failed'];
 const REACTIONS = { candle: 'candles', flower: 'flowers', metoo: 'metoo' };
+const CITIES = { 'İstanbul': [41.01, 28.98], 'Ankara': [39.93, 32.86], 'İzmir': [38.42, 27.14], 'Bursa': [40.19, 29.06], 'Antalya': [36.90, 30.70], 'Eskişehir': [39.78, 30.52], 'Konya': [37.87, 32.48], 'Adana': [37.00, 35.32], 'Gaziantep': [37.07, 37.38], 'Kayseri': [38.73, 35.48], 'Samsun': [41.29, 36.33], 'Trabzon': [41.00, 39.72], 'Diyarbakır': [37.91, 40.24], 'Erzurum': [39.90, 41.27], 'Denizli': [37.78, 29.09] };
 
 // ---------- Depolama: DATABASE_URL varsa PostgreSQL, yoksa bellek (yerel geliştirme) ----------
 let store;
@@ -29,6 +30,10 @@ if (process.env.DATABASE_URL) {
       await pool.query(`CREATE TABLE IF NOT EXISTS revivals (id TEXT PRIMARY KEY, grave_id TEXT NOT NULL, visitor TEXT NOT NULL,
         step TEXT NOT NULL, done BOOLEAN NOT NULL DEFAULT false, created_at TIMESTAMPTZ NOT NULL DEFAULT now(), done_at TIMESTAMPTZ)`);
       await pool.query(`ALTER TABLE revivals ADD COLUMN IF NOT EXISTS days TEXT NOT NULL DEFAULT '[]'`);
+      await pool.query(`ALTER TABLE revivals ADD COLUMN IF NOT EXISTS bdays TEXT NOT NULL DEFAULT '[]'`);
+      await pool.query(`ALTER TABLE revivals ADD COLUMN IF NOT EXISTS plan_b TEXT NOT NULL DEFAULT ''`);
+      await pool.query(`ALTER TABLE revivals ADD COLUMN IF NOT EXISTS city TEXT NOT NULL DEFAULT ''`);
+      await pool.query(`ALTER TABLE revivals ADD COLUMN IF NOT EXISTS goal INT NOT NULL DEFAULT 7`);
       await pool.query(`CREATE TABLE IF NOT EXISTS visitors (id TEXT PRIMARY KEY, candles INT NOT NULL DEFAULT 1,
         created_at TIMESTAMPTZ NOT NULL DEFAULT now())`);
       // Örnek mezarlar artık eklenmiyor; daha önce eklenmiş olanlar (başlık + yazı birebir aynı, sahibi yok) kaldırılır.
@@ -43,7 +48,8 @@ if (process.env.DATABASE_URL) {
       let where = '';
       if (cat) { where = 'WHERE cat = $1'; args.push(cat); }
       const { rows } = await pool.query(`SELECT g.*, (SELECT count(*) FROM revivals r WHERE r.grave_id = g.id)::int AS revived,
-        (SELECT count(*) FROM revivals r WHERE r.grave_id = g.id AND r.done)::int AS revived_done
+        (SELECT count(*) FROM revivals r WHERE r.grave_id = g.id AND r.done)::int AS revived_done,
+        (SELECT count(*) FROM revivals r WHERE r.grave_id = g.id AND json_array_length(r.days::json) >= 21)::int AS revived_broken
         FROM graves g ${where.replace('cat', 'g.cat')} ORDER BY ${order} LIMIT 500`, args);
       return rows.map(fromRow);
     },
@@ -78,27 +84,26 @@ if (process.env.DATABASE_URL) {
       const { rows } = await pool.query(`UPDATE visitors SET candles = candles - 1 WHERE id = $1 AND candles > 0 RETURNING candles`, [id]);
       return rows[0] ? { candles: rows[0].candles } : null;
     },
-    async revive(graveId, vid, step) {
+    async revive(graveId, vid, step, planB, city, goal) {
       const g = await pool.query('SELECT id FROM graves WHERE id = $1', [graveId]);
       if (!g.rows[0]) return null;
-      const { rows } = await pool.query(`INSERT INTO revivals (id, grave_id, visitor, step) VALUES ($1,$2,$3,$4) RETURNING *`, [crypto.randomUUID(), graveId, vid, step]);
+      const { rows } = await pool.query(`INSERT INTO revivals (id, grave_id, visitor, step, plan_b, city, goal) VALUES ($1,$2,$3,$4,$5,$6,$7) RETURNING *`, [crypto.randomUUID(), graveId, vid, step, planB, city, goal]);
       return revRow(rows[0]);
     },
     async myRevivals(vid) {
-      const { rows } = await pool.query(`SELECT r.*, g.title FROM revivals r JOIN graves g ON g.id = r.grave_id WHERE r.visitor = $1 ORDER BY r.created_at DESC LIMIT 50`, [vid]);
+      const { rows } = await pool.query(`SELECT r.*, g.title, g.cat FROM revivals r JOIN graves g ON g.id = r.grave_id WHERE r.visitor = $1 ORDER BY r.created_at DESC LIMIT 50`, [vid]);
       return rows.map(revRow);
     },
     async doneRevival(id, vid) {
       const { rows } = await pool.query(`UPDATE revivals SET done = true, done_at = now() WHERE id = $1 AND visitor = $2 RETURNING *`, [id, vid]);
       return rows[0] ? revRow(rows[0]) : null;
     },
-    async toggleDay(id, vid, day) {
-      const cur = await pool.query('SELECT days FROM revivals WHERE id = $1 AND visitor = $2', [id, vid]);
+    async toggleDay(id, vid, day, b) {
+      const cur = await pool.query('SELECT days, bdays FROM revivals WHERE id = $1 AND visitor = $2', [id, vid]);
       if (!cur.rows[0]) return null;
-      let days = []; try { days = JSON.parse(cur.rows[0].days); } catch (e) {}
-      days = days.includes(day) ? days.filter(d => d !== day) : [...days, day].sort();
-      const { rows } = await pool.query(`UPDATE revivals SET days = $3, done = $4, done_at = CASE WHEN $4 THEN coalesce(done_at, now()) ELSE NULL END
-        WHERE id = $1 AND visitor = $2 RETURNING *`, [id, vid, JSON.stringify(days), days.length > 0]);
+      const t = flip(parseDays(cur.rows[0].days), parseDays(cur.rows[0].bdays), day, b);
+      const { rows } = await pool.query(`UPDATE revivals SET days = $3, bdays = $4, done = $5, done_at = CASE WHEN $5 THEN coalesce(done_at, now()) ELSE NULL END
+        WHERE id = $1 AND visitor = $2 RETURNING *`, [id, vid, JSON.stringify(t.days), JSON.stringify(t.bdays), t.days.length > 0]);
       return revRow(rows[0]);
     },
     async allForAnalytics() {
@@ -123,7 +128,7 @@ if (process.env.DATABASE_URL) {
       let r = mem.filter(g => !cat || g.cat === cat);
       r.sort(sort === 'mourned' ? (a, b) => (b.candles + b.flowers + b.metoo) - (a.candles + a.flowers + a.metoo) || b.createdAt.localeCompare(a.createdAt)
                                 : (a, b) => b.createdAt.localeCompare(a.createdAt));
-      return r.slice(0, 500).map(({ owner, ...g }) => ({ ...g, revived: revs.filter(x => x.graveId === g.id).length, revived_done: revs.filter(x => x.graveId === g.id && x.done).length }));
+      return r.slice(0, 500).map(({ owner, ...g }) => ({ ...g, revived: revs.filter(x => x.graveId === g.id).length, revived_done: revs.filter(x => x.graveId === g.id && x.done).length, revived_broken: revs.filter(x => x.graveId === g.id && (x.days || []).length >= 21).length }));
     },
     async add(g) {
       const x = { id: crypto.randomUUID(), title: g.title, cat: g.cat, cause: g.cause, epitaph: g.epitaph, born: g.born || null,
@@ -134,10 +139,10 @@ if (process.env.DATABASE_URL) {
     async me(id) { if (!vis.has(id)) vis.set(id, 1); return { candles: vis.get(id) }; },
     async earn(id, n) { await this.me(id); vis.set(id, vis.get(id) + n); return { candles: vis.get(id) }; },
     async spend(id) { await this.me(id); if (vis.get(id) < 1) return null; vis.set(id, vis.get(id) - 1); return { candles: vis.get(id) }; },
-    async revive(graveId, vid, step) { if (!mem.find(x => x.id === graveId)) return null; const x = { id: crypto.randomUUID(), graveId, visitor: vid, step, done: false, createdAt: new Date().toISOString() }; revs.push(x); return revOut(x); },
-    async myRevivals(vid) { return revs.filter(x => x.visitor === vid).reverse().map(x => ({ ...revOut(x), title: (mem.find(g => g.id === x.graveId) || {}).title })); },
+    async revive(graveId, vid, step, planB, city, goal) { if (!mem.find(x => x.id === graveId)) return null; const x = { id: crypto.randomUUID(), graveId, visitor: vid, step, planB, city, goal, done: false, createdAt: new Date().toISOString() }; revs.push(x); return revOut(x); },
+    async myRevivals(vid) { return revs.filter(x => x.visitor === vid).reverse().map(x => { const g = mem.find(y => y.id === x.graveId) || {}; return { ...revOut(x), title: g.title, cat: g.cat }; }); },
     async doneRevival(id, vid) { const x = revs.find(y => y.id === id && y.visitor === vid); if (!x) return null; x.done = true; return revOut(x); },
-    async toggleDay(id, vid, day) { const x = revs.find(y => y.id === id && y.visitor === vid); if (!x) return null; x.days = x.days || []; x.days = x.days.includes(day) ? x.days.filter(d => d !== day) : [...x.days, day].sort(); x.done = x.days.length > 0; return revOut(x); },
+    async toggleDay(id, vid, day, b) { const x = revs.find(y => y.id === id && y.visitor === vid); if (!x) return null; Object.assign(x, flip(x.days || [], x.bdays || [], day, b)); x.done = x.days.length > 0; return revOut(x); },
     async allForAnalytics() { return { graves: mem, revs: revs.map(x => ({ graveId: x.graveId, done: x.done })) }; },
     async react(id, col) { const g = mem.find(x => x.id === id); if (!g) return null; g[col]++; const { owner, ...out } = g; return out; },
     async stats() {
@@ -148,9 +153,55 @@ if (process.env.DATABASE_URL) {
   };
 }
 
-const revOut = x => ({ id: x.id, graveId: x.graveId, step: x.step, done: x.done, days: x.days || [], createdAt: x.createdAt });
+const revOut = x => ({ id: x.id, graveId: x.graveId, step: x.step, planB: x.planB || '', city: x.city || '', goal: x.goal || 7, done: x.done, days: x.days || [], bdays: x.bdays || [], createdAt: x.createdAt });
 const parseDays = v => { try { const a = JSON.parse(v || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
-const revRow = r => ({ id: r.id, graveId: r.grave_id, step: r.step, done: r.done, days: parseDays(r.days), title: r.title, createdAt: r.created_at instanceof Date ? r.created_at.toISOString() : r.created_at });
+const revRow = r => ({ id: r.id, graveId: r.grave_id, step: r.step, planB: r.plan_b || '', city: r.city || '', goal: r.goal || 7, done: r.done, days: parseDays(r.days), bdays: parseDays(r.bdays), title: r.title, cat: r.cat, createdAt: r.created_at instanceof Date ? r.created_at.toISOString() : r.created_at });
+function flip(days, bdays, day, b) {
+  if (days.includes(day) && (!b || bdays.includes(day))) return { days: days.filter(d => d !== day), bdays: bdays.filter(d => d !== day) };
+  return { days: [...new Set([...days, day])].sort(), bdays: b ? [...new Set([...bdays, day])].sort() : bdays.filter(d => d !== day) };
+}
+
+const cache = new Map();
+async function cached(key, ms, fn) {
+  const hit = cache.get(key);
+  if (hit && Date.now() - hit.t < ms) return hit.v;
+  const v = await fn();
+  cache.set(key, { t: Date.now(), v });
+  return v;
+}
+async function getJson(url) {
+  const r = await fetch(url, { signal: AbortSignal.timeout(6000) });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}
+const trDay = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Istanbul' });
+function sky(code) {
+  if (code === 0) return 'açık';
+  if (code <= 3) return 'parçalı bulutlu';
+  if (code <= 48) return 'sisli';
+  if (code <= 57) return 'çiseliyor';
+  if (code <= 67) return 'yağmurlu';
+  if (code <= 77) return 'karlı';
+  if (code <= 82) return 'sağanak yağışlı';
+  if (code <= 86) return 'kar sağanaklı';
+  return 'fırtınalı';
+}
+async function weather(city) {
+  const [lat, lon] = CITIES[city];
+  return cached('w:' + city, 30 * 60000, async () => {
+    const j = await getJson(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code,wind_speed_10m&timezone=Europe%2FIstanbul`);
+    const c = j.current, temp = Math.round(c.temperature_2m), code = c.weather_code, wind = Math.round(c.wind_speed_10m);
+    const reason = code >= 51 ? sky(code) : wind >= 40 ? 'rüzgârlı' : temp <= 2 ? 'çok soğuk' : temp >= 34 ? 'çok sıcak' : '';
+    return { temp, code, wind, text: sky(code), bad: !!reason, reason };
+  });
+}
+async function nextHoliday() {
+  const y = Number(trDay().slice(0, 4));
+  const list = await cached('h:' + y, 12 * 3600000, async () => (await Promise.all([y, y + 1].map(v => getJson(`https://date.nager.at/api/v3/PublicHolidays/${v}/TR`)))).flat());
+  const today = trDay(), h = list.find(x => x.date >= today);
+  if (!h) return null;
+  return { name: h.localName.replace(/\s*\(.*?\)\s*/g, '').trim(), date: h.date, days: Math.round((new Date(h.date) - new Date(today)) / 864e5), tentative: /tentative/i.test(h.localName) };
+}
 
 // ---------- Analiz ----------
 function analytics({ graves, revs }) {
@@ -183,7 +234,7 @@ function badText(t) {
 function fromRow(r) {
   const d = v => (v instanceof Date ? v.toISOString().slice(0, 10) : v);
   return { id: r.id, title: r.title, cat: r.cat, cause: r.cause, epitaph: r.epitaph, born: d(r.born), died: d(r.died),
-    by: r.buried_by, revived: r.revived || 0, revived_done: r.revived_done || 0, kind: r.kind || 'abandoned', lesson: r.lesson || '', candles: r.candles, flowers: r.flowers, metoo: r.metoo,
+    by: r.buried_by, revived: r.revived || 0, revived_done: r.revived_done || 0, revived_broken: r.revived_broken || 0, kind: r.kind || 'abandoned', lesson: r.lesson || '', candles: r.candles, flowers: r.flowers, metoo: r.metoo,
     createdAt: r.created_at instanceof Date ? r.created_at.toISOString() : r.created_at };
 }
 
@@ -229,6 +280,12 @@ const server = http.createServer(async (req, res) => {
   try {
     if (req.method === 'GET' && (url.pathname === '/' || url.pathname === '/index.html'))
       return send(res, 200, fs.readFileSync(INDEX), 'text/html; charset=utf-8');
+    if (req.method === 'GET' && (url.pathname === '/gizlilik' || url.pathname === '/gizlilik.html'))
+      return send(res, 200, fs.readFileSync(path.join(__dirname, 'public', 'gizlilik.html')), 'text/html; charset=utf-8');
+    if (req.method === 'GET' && url.pathname === '/og.png') {
+      res.writeHead(200, { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=86400' });
+      return res.end(fs.readFileSync(path.join(__dirname, 'public', 'og.png')));
+    }
     const vid = /^[a-zA-Z0-9-]{8,64}$/.test(req.headers['x-visitor'] || '') ? req.headers['x-visitor'] : null;
     if (req.method === 'GET' && (url.pathname === '/disiplin' || url.pathname === '/disiplin.html')) { res.writeHead(302, { Location: '/#disiplin' }); return res.end(); }
     if (req.method === 'GET' && (url.pathname === '/mezarlik' || url.pathname === '/bahce.html')) { res.writeHead(302, { Location: '/#buyuk' }); return res.end(); }
@@ -236,7 +293,12 @@ const server = http.createServer(async (req, res) => {
       if (!vid) return send(res, 400, { error: 'Ziyaretçi kimliği eksik.' });
       return send(res, 200, await store.me(vid));
     }
-    if (req.method === 'GET' && url.pathname === '/api/meta') return send(res, 200, { cats: CATS, causes: CAUSES });
+    if (req.method === 'GET' && url.pathname === '/api/meta') return send(res, 200, { cats: CATS, causes: CAUSES, cities: Object.keys(CITIES) });
+    if (req.method === 'GET' && url.pathname === '/api/conditions') {
+      const city = CITIES[url.searchParams.get('city')] ? url.searchParams.get('city') : null;
+      const [w, h] = await Promise.allSettled([city ? weather(city) : Promise.resolve(null), nextHoliday()]);
+      return send(res, 200, { city, weather: w.value || null, holiday: h.value || null });
+    }
     if (req.method === 'GET' && url.pathname === '/api/graves') {
       const cat = CATS.includes(url.searchParams.get('cat')) ? url.searchParams.get('cat') : null;
       return send(res, 200, await store.list(url.searchParams.get('sort'), cat));
@@ -245,7 +307,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'POST' && url.pathname === '/api/graves') {
       if (limited(ip)) return send(res, 429, { error: 'Biraz yavaş. Mezarlık kazıcısı yoruldu.' });
       const b = await readBody(req);
-      const g = { title: clean(b.title, 60), cat: b.cat, cause: b.cause, epitaph: clean(b.epitaph, 120), born: b.born || null, died: b.died || null, by: clean(b.by, 30) || 'Anonim yaslı', kind: KINDS.includes(b.kind) ? b.kind : 'abandoned', lesson: clean(b.lesson, 120), owner: vid };
+      const g = { title: clean(b.title, 60), cat: b.cat, cause: b.cause, epitaph: clean(b.epitaph, 120), born: b.born || null, died: b.died || null, by: clean(b.by, 30), kind: KINDS.includes(b.kind) ? b.kind : 'abandoned', lesson: clean(b.lesson, 120), owner: vid };
       if (g.title.length < 2) return send(res, 400, { error: 'Neyi gömdüğünü yaz.' });
       if (g.epitaph.length < 2) return send(res, 400, { error: 'Mezar taşı yazısı boş kalamaz.' });
       if (!CATS.includes(g.cat) || !CAUSES.includes(g.cause)) return send(res, 400, { error: 'Kategori ya da ölüm sebebi geçersiz.' });
@@ -270,10 +332,11 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'POST' && rv) {
       if (!vid) return send(res, 400, { error: 'Ziyaretçi kimliği eksik.' });
       if (limited(ip)) return send(res, 429, { error: 'Biraz yavaş, bir dakika dinlen.' });
-      const b = await readBody(req); const step = clean(b.step, 140);
+      const b = await readBody(req); const step = clean(b.step, 140), planB = clean(b.planB, 140), city = CITIES[b.city] ? b.city : '', goal = [1, 3, 5, 7].includes(b.goal) ? b.goal : 0;
       if (step.length < 3) return send(res, 400, { error: 'İlk adımı yaz.' });
-      const bad = badText(step); if (bad) return send(res, 400, { error: bad });
-      const x = await store.revive(rv[1], vid, step);
+      if (!goal) return send(res, 400, { error: 'Haftalık hedefini seç.' });
+      const bad = badText(step) || badText(planB); if (bad) return send(res, 400, { error: bad });
+      const x = await store.revive(rv[1], vid, step, planB, city, goal);
       return x ? send(res, 201, x) : send(res, 404, { error: 'Mezar bulunamadı.' });
     }
     const rday = url.pathname.match(/^\/api\/revivals\/([\w-]{1,64})\/day$/);
@@ -283,7 +346,7 @@ const server = http.createServer(async (req, res) => {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(b.day || '')) return send(res, 400, { error: 'Gün geçersiz.' });
       const diff = (new Date(b.day + 'T12:00:00Z') - Date.now()) / 864e5;
       if (diff > 1.5 || diff < -60) return send(res, 400, { error: 'Sadece son 60 günü işaretleyebilirsin.' });
-      const x = await store.toggleDay(rday[1], vid, b.day);
+      const x = await store.toggleDay(rday[1], vid, b.day, b.b === true);
       return x ? send(res, 200, x) : send(res, 404, { error: 'Plan bulunamadı.' });
     }
     const rd = url.pathname.match(/^\/api\/revivals\/([\w-]{1,64})\/done$/);
@@ -305,7 +368,8 @@ const server = http.createServer(async (req, res) => {
       if (!g && me) await store.earn(vid, 1); // mezar yoksa mumu iade et
       return g ? send(res, 200, { ...g, me }) : send(res, 404, { error: 'Mezar bulunamadı.' });
     }
-    send(res, 404, { error: 'Burada kimse yatmıyor.' });
+    if (url.pathname.startsWith('/api/')) return send(res, 404, { error: 'Burada kimse yatmıyor.' });
+    send(res, 404, fs.readFileSync(path.join(__dirname, 'public', '404.html')), 'text/html; charset=utf-8');
   } catch (e) {
     console.error(e);
     send(res, 500, { error: 'Mezarlıkta bir aksilik oldu.' });

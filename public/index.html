@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Erteleme Mezarlığı</title>
 <meta name="description" content="Ertelemeyi yenmek için: yarım bıraktığın ya da sonuç alamadığın işleri göm, sebebini adlandır, dersini çıkar.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Erteleme Mezarlığı">
+<meta property="og:title" content="Erteleme Mezarlığı">
+<meta property="og:description" content="Yarım bıraktığın işi uğurla, sebebini adlandır, dersini çıkar. Hazırsan dirilt.">
+<meta property="og:url" content="https://erteleme-mezarligi.onrender.com/">
+<meta property="og:image" content="https://erteleme-mezarligi.onrender.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cpath d=%22M14 60V28a18 18 0 0 1 36 0v32Z%22 fill=%22%23c9b8ff%22/%3E%3Cpath d=%22M24 32q4 4 8 0M36 32q4 4 8 0%22 stroke=%22%233b2f4a%22 stroke-width=%223%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Grenze+Gotisch:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
@@ -120,6 +130,17 @@ textarea{resize:vertical;min-height:54px}.row2{display:grid;grid-template-column
 .plans li{display:flex;flex-direction:column;gap:10px;background:var(--card);border-radius:14px;padding:10px 14px;box-shadow:0 2px 0 var(--line)}
 .ph{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}.ph>div:first-child{display:flex;flex-direction:column}.pst{text-align:right;font-size:12px;color:var(--mut);white-space:nowrap}.pst strong{font:800 22px "Baloo 2",sans-serif;color:var(--flame)}
 .days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px}.day{min-height:40px;border:1.5px solid var(--line);background:var(--bg);border-radius:9px;cursor:pointer;font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px 0}.day small{font-size:9px;font-weight:600;color:var(--mut)}.day.on{background:var(--moss);border-color:var(--moss);color:#fff}.day.on small{color:#e9fff1}.day.today{border-color:var(--flame);border-width:2px}
+.day.bd{background:var(--flame);border-color:var(--flame)}.day.bd small{color:#fff3ee}
+.pb{font-size:13px;color:var(--mut)}.revive label{display:block;font-size:13px;font-weight:700;margin:4px 0 4px}.revive label small{font-weight:400;color:var(--mut)}.revive select{width:100%;margin-bottom:10px}
+.cond{background:var(--bg2);border-left:3px solid var(--moss);padding:9px 12px;font-size:14px}.cond.bad{border-left-color:var(--flame)}.cond q{display:block;quotes:none;font:italic 600 17px "Cormorant Garamond",serif;margin-top:2px}.cond small{display:block;margin-top:6px;color:var(--moss);font-weight:700}
+.cbtn{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.cbtn button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font:800 14px "Baloo 2",sans-serif;cursor:pointer;min-height:40px}.cbtn .bb{background:var(--flame);border-color:var(--flame);color:#2a1f2e}
+.hol{font-size:13px;color:var(--mut);margin:0}
+.mineh{margin-top:30px}.shp{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 13px;font:800 13px "Baloo 2",sans-serif;cursor:pointer;min-height:36px;white-space:nowrap}
+.wk>div{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}.wk i{display:block;height:9px;background:var(--bg2);border-radius:99px;overflow:hidden}.wk u{display:block;height:100%;background:var(--moss);border-radius:99px}.wk small{display:block;margin-top:5px;font-size:12px;color:var(--mut)}
+.wk.brk u{background:var(--flame)}.ph .wk{margin-top:10px}.pst svg{display:block;margin:0 auto 6px}
+.goals{display:grid;gap:6px;margin-top:4px}.goals[hidden]{display:none}.goals h4{margin:4px 0 2px;font:700 20px "Cormorant Garamond",serif}.goals button{text-align:left;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:9px 12px;cursor:pointer;font:inherit;font-size:14px}.goals button:hover,.goals button:focus-visible{border-color:var(--flame)}.goals button small{display:block;font-size:12px;color:var(--mut)}.goals p{margin:4px 0 0;font-size:12px;color:var(--mut)}
+.cele{text-align:center;padding:20px 18px;background:var(--card);border-radius:18px}.cele svg{width:110px;height:156px}.cele .conf{display:block;width:100%;height:40px;margin-bottom:4px}.cele .conf g{animation:fall 1.6s cubic-bezier(.3,.6,.4,1) both}.cele .conf g:nth-child(2){animation-delay:.15s}.cele .conf g:nth-child(3){animation-delay:.3s}.cele .big{font:800 44px/1 "Baloo 2",sans-serif;color:var(--flame);margin:4px 0 6px}
+@keyframes fall{from{transform:translateY(-14px);opacity:0}to{transform:none;opacity:1}}@media (prefers-reduced-motion:reduce){.cele .conf g{animation:none}}.cele h3{font:700 26px "Cormorant Garamond",serif;margin:6px 0 2px}.cele p{color:var(--mut);margin:0 0 14px}.cele .shbtns{flex-wrap:wrap}.plans li.src{background:none;box-shadow:none;padding:0 4px;font-size:12px;color:var(--mut)}
 @media(max-width:600px){.days{grid-template-columns:repeat(7,minmax(0,1fr))}}.plans li span{color:var(--mut);font-size:13px}.plans li.done span{text-decoration:line-through}.plans em{font-style:normal;font-weight:800;color:#2e7d4f;white-space:nowrap}
 .analiz{background:var(--bg2)}.agrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:12px 0}
 .apan{background:var(--card);border-radius:16px;padding:14px 16px;box-shadow:0 2px 0 var(--line)}.apan h3{font-size:15px;margin-bottom:8px}
@@ -270,7 +291,7 @@ footer{padding:26px max(5vw,16px);font-size:12px;color:var(--mut);text-align:cen
 </header>
 
 <nav class="sections" role="tablist" aria-label="Bölümler">
-  <a href="#gom" role="tab" data-tab="gom">Göm ve mezar taşları</a><a href="#buyuk" class="jump">Büyük mezarlık ↓</a><a href="#planlar" role="tab" data-tab="planlar">Diriltme planlarım</a><a href="#analiz" role="tab" data-tab="analiz">Neden erteliyoruz?</a><a href="#ekip" role="tab" data-tab="ekip">Proje ekibi</a><a href="#disiplin" role="tab" data-tab="disiplin" >Disiplin rehberi</a>
+  <a href="#gom" role="tab" data-tab="gom">Göm ve mezar taşları</a><a href="#buyuk" class="jump">Büyük mezarlık ↓</a><a href="#planlar" role="tab" data-tab="planlar">Diriltme planlarım</a><a href="#analiz" role="tab" data-tab="analiz">Neden erteliyoruz?</a><a href="#disiplin" role="tab" data-tab="disiplin" >Disiplin rehberi</a>
 </nav>
 <main class="band tabp" data-panel="gom">
   <div class="wrap">
@@ -294,8 +315,8 @@ footer{padding:26px max(5vw,16px);font-size:12px;color:var(--mut);text-align:cen
       <label for="fLes">Bu mezardan çıkardığım ders <span class="count" id="cLes">0/120</span></label>
       <textarea id="fLes" maxlength="120" placeholder="Örn. Hedefi küçültüp her gün 10 dakikayla başlamalıydım."></textarea>
       <label for="fBy">İsim veya rumuz (isteğe bağlı)</label>
-      <input id="fBy" maxlength="30" placeholder="Boş bırakırsan: Anonim yaslı" autocomplete="off">
-      <p class="kvkk">Gerçek adını yazmak zorunda değilsin, rumuz öneririz. Telefon, e-posta, okul numarası gibi kişisel bilgi yazma. Hesap yok; sadece yazdıkların ve tarayıcına atanan rastgele bir mum kimliği saklanır.</p>
+      <input id="fBy" maxlength="30" placeholder="Boş bırakırsan mezar taşında isim görünmez" autocomplete="off">
+      <p class="kvkk">Gerçek adını yazmak zorunda değilsin, rumuz öneririz. Telefon, e-posta, okul numarası gibi kişisel bilgi yazma. Hesap yok; sadece yazdıkların ve tarayıcına atanan rastgele bir mum kimliği saklanır. <a href="/gizlilik">Aydınlatma metni</a></p>
       <p class="err" id="fErr" role="alert"></p>
       <button class="cta" type="submit" id="fBtn">Toprağa ver</button>
     </form>
@@ -320,7 +341,7 @@ footer{padding:26px max(5vw,16px);font-size:12px;color:var(--mut);text-align:cen
 
 
 <section class="band tabp" data-panel="planlar" id="planlar" aria-labelledby="hPlan">
-  <div class="wrap"><h2 id="hPlan" class="sec">Diriltme planlarım</h2><p class="note" id="planSum"></p><ul class="plans" id="plans"></ul></div>
+  <div class="wrap"><h2 id="hPlan" class="sec">Diriltme planlarım</h2><p class="note" id="planSum"></p><ul class="plans" id="plans"></ul><h2 class="sec mineh">Gömdüklerim</h2><p class="note" id="mineSum"></p><ul class="plans" id="mine"></ul></div>
 </section>
 
 <section class="band analiz tabp" data-panel="analiz" id="analiz" aria-labelledby="hAn">
@@ -390,13 +411,6 @@ footer{padding:26px max(5vw,16px);font-size:12px;color:var(--mut);text-align:cen
 
 </section>
 
-<section class="band team tabp" data-panel="ekip" id="ekip" aria-labelledby="hTeam">
-  <div class="wrap">
-    <h2 id="hTeam">Proje ekibi</h2>
-    <p style="margin:-6px 0 14px;color:var(--mut)">Bu siteyi geliştiren ekip üyeleri: ad, soyad ve bölüm.</p>
-    <div class="people" id="people"></div>
-  </div>
-</section>
 
 <section class="band sharebar tabp" data-panel="gom" aria-labelledby="hShare">
   <div class="wrap shwrap">
@@ -430,14 +444,12 @@ footer{padding:26px max(5vw,16px);font-size:12px;color:var(--mut);text-align:cen
   <p class="code"><code id="myCode"></code> <button type="button" class="seemore" id="cpCode">Kopyala</button></p>
   <form id="rcForm" class="rc"><input id="rcIn" maxlength="64" placeholder="Başka cihazdaki kodunu yapıştır" aria-label="Kurtarma kodu"><button class="seemore" type="submit">Bu kodla devam et</button></form>
 </details></div></section>
-<footer>Erteleme Mezarlığı · YZ destekli kodlama dersi projesi · Node.js + PostgreSQL · Burada kimse yargılanmaz. Uğurlanan her işten bir ders kalır.<br>Gizlilik: Üyelik ve kişisel veri istenmez. İsim alanı isteğe bağlıdır; mum hakkı için tarayıcına rastgele bir kimlik atanır, kötüye kullanımı önlemek için IP adresi yalnızca anlık olarak bellekte tutulur, kaydedilmez.</footer>
+<footer>Erteleme Mezarlığı · YZ destekli kodlama dersi projesi · Node.js + PostgreSQL · Burada kimse yargılanmaz. Uğurlanan her işten bir ders kalır.<br>Gizlilik: Üyelik ve kişisel veri istenmez. İsim alanı isteğe bağlıdır; mum hakkı için tarayıcına rastgele bir kimlik atanır, kötüye kullanımı önlemek için IP adresi yalnızca anlık olarak bellekte tutulur, kaydedilmez. <a href="/gizlilik">Gizlilik ve aydınlatma metni</a><br>Hava durumu: Open-Meteo. Resmî tatiller: Nager.Date.</footer>
 <div class="modal" id="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-label="Mezar taşı ayrıntısı"><button type="button" class="mclose" id="mClose" aria-label="Kapat">×</button><div id="mBody"></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 {
-// Ekip üyeleri: ödev gereği ad, soyad, bölüm
-const TEAM = [{ name: 'Aysima Berçin', dept: 'Büyük Veri Analistliği' }];
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -463,7 +475,7 @@ function lifespan(b, d) {
   if (days < 365) return Math.round(days / 30) + ' ay yaşadı';
   return (days / 365).toFixed(1).replace('.', ',') + ' yıl yaşadı';
 }
-function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 2600); }
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 2600 + Math.min(2400, msg.length * 25)); }
 
 let VID; try { VID = localStorage.getItem('mezarlik-ziyaretci'); if (!VID) { VID = crypto.randomUUID(); localStorage.setItem('mezarlik-ziyaretci', VID); } } catch (e) { VID = VID || crypto.randomUUID(); }
 function setBal(n) { if (typeof n === 'number') $('bal').textContent = n; }
@@ -493,8 +505,8 @@ function stone(g) {
     <div><span class="tag">${g.kind === 'failed' ? 'Denendi, olmadı' : 'Yarım kaldı'}</span> <span class="tag">${esc(g.cat)}</span> <span class="tag">Sebep: ${esc(g.cause)}</span></div>
     <blockquote>“${esc(g.epitaph)}”</blockquote>
     ${g.lesson ? `<p class="lesson"><b>Çıkarılan ders</b>${esc(g.lesson)}</p>` : ''}
-    <div class="meta">Gömen: ${esc(g.by)}</div>
-    ${g.revived ? `<div class="rv">${Number(g.revived)} kişi yeniden başladı · ${Number(g.revived_done) || 0} kişi ilk adımı attı</div>` : ''}
+    ${g.by && g.by !== 'Anonim yaslı' ? `<div class="meta">Gömen: ${esc(g.by)}</div>` : ''}
+    ${g.revived ? `<div class="rv">${Number(g.revived)} kişi yeniden başladı · ${Number(g.revived_done) || 0} kişi ilk adımı attı${g.revived_broken ? ' · ' + Number(g.revived_broken) + ' kişi mezarı kırdı' : ''}</div>` : ''}
     </div><div class="base">${GRASS}</div>
     <div class="acts">${acts}</div>
   </article>`;
@@ -510,11 +522,13 @@ function render() {
   graves.forEach(g => seen.add(g.id)); first = false;
 }
 
+let deepDone = false;
 async function loadGraves() {
   try {
     const cat = $('tCat').value;
     graves = await api('/api/graves?sort=' + sort + (cat ? '&cat=' + encodeURIComponent(cat) : ''));
     render();
+    if (!deepDone && location.hash.startsWith('#m=')) { deepDone = true; const g = graves.find(x => x.id === decodeURIComponent(location.hash.slice(3))); if (g) shareGrave(g); }
     $('sync').textContent = 'Canlı: her 15 saniyede yenileniyor · son güncelleme ' + new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
   } catch (e) { $('sync').textContent = 'Mezarlığa ulaşılamadı, tekrar deneniyor… (' + e.message + ')'; }
 }
@@ -577,7 +591,7 @@ async function lightCandle(id) {
     if (g.me) setBal(g.me.candles);
     all = all.map(x => x.id === id ? g : x); graves = graves.map(x => x.id === id ? g : x);
     justLit = id; renderYard(); showDetail(); render(); if (openId === id) openModal(id);
-    toast('Mum yakıldı! Kalan hakkın: ' + $('bal').textContent);
+    toast('Bir yabancının yasına ortak oldun. Kalan mum hakkın: ' + $('bal').textContent);
   } catch (e) { if (/kalmadı/.test(e.message)) setBal(0); toast(e.message); }
 }
 $('yard').addEventListener('click', e => { const l = e.target.closest('[data-light]'); if (l) { e.stopPropagation(); lightCandle(l.dataset.light); return; } const b = e.target.closest('.g'); if (b) pick(b.dataset.id); });
@@ -607,7 +621,7 @@ async function onAct(e) {
     if (k !== 'candle') { mine[id + k] = 1; saveMine(); }
     if (g.me) setBal(g.me.candles);
     graves = graves.map(x => x.id === id ? g : x); all = all.map(x => x.id === id ? g : x); render(); renderYard(); if (openId === id) openModal(id); loadStats();
-    toast(k === 'candle' ? 'Mum yakıldı. Kalan mum hakkın: ' + $('bal').textContent : k === 'flower' ? 'Çiçek bırakıldı.' : 'Yalnız değilsin.');
+    toast(k === 'candle' ? 'Bir yabancının yasına ortak oldun. Kalan mum hakkın: ' + $('bal').textContent : k === 'flower' ? 'Çiçeğin bırakıldı. Birinin günü güzelleşti.' : 'Yalnız olmadığını gösterdin.');
   } catch (err) { toast(err.message); }
   b.disabled = false;
 }
@@ -650,23 +664,84 @@ function makeShare(g) {
   }, 'image/png');
 }
 const SUGGEST = { 'Yarın başlarım': 'Şimdi 5 dakikalık bir zamanlayıcı kur ve sadece başla.', 'Hedef çok büyüktü': 'Hedefi 10 parçaya böl, bugün sadece ilk parçayı yap.', 'Plansız başladım': '3 maddelik mini plan yaz: ne, ne zaman, nerede.', 'Sonuç alamadım': 'İşe yaramayan tek şeyi yaz, sadece onu değiştirip yeniden dene.', 'Motivasyon kaybı': 'Bunu neden istediğini tek cümleyle yaz ve görünür bir yere as.', 'Dizi maratonu': 'Telefonu başka odaya koy, 15 dakika sadece bu işe ayır.', 'Sınav haftası': 'Sınavdan sonraki ilk güne 10 dakikalık bir hatırlatıcı kur.', 'Mükemmeliyetçilik': '5 dakikada bilerek "yeterince iyi" bir ilk taslak yap.', 'Yeni bir fikir': 'Yeni fikri bir nota yazıp park et, bu işe 5 dakika ver.', 'Diğer': 'Bu işin en küçük ilk adımını yaz ve 5 dakika içinde yap.' };
+let CITIES = [];
+const OUTDOOR = ['Spor', 'Hobi', 'Diğer'];
+const loc = c => { const v = (c.match(/[aeıioöuü]/gi) || ['a']).pop().toLocaleLowerCase('tr'), hard = /[çfhkpsşt]$/i.test(c); return c + "'" + (hard ? 't' : 'd') + ('eiöü'.includes(v) ? 'e' : 'a'); };
+async function conditions(cities) {
+  const keys = [...new Set(['', ...cities])];
+  const res = await Promise.all(keys.map(c => api('/api/conditions?city=' + encodeURIComponent(c)).catch(() => null)));
+  return Object.fromEntries(keys.map((c, i) => [c, res[i]]));
+}
+function condHtml(p, cond, today) {
+  let out = '';
+  const w = OUTDOOR.includes(p.cat) && p.city && cond[p.city] && cond[p.city].weather;
+  if (w) {
+    const head = `Bugün ${esc(loc(p.city))} hava ${esc(w.bad ? w.reason : w.text)}, ${w.temp}°C.`;
+    const done = (p.days || []).includes(today), bdone = (p.bdays || []).includes(today);
+    if (w.bad) out += `<div class="cond bad"><b>${head}</b><q>${p.planB ? 'Bahanen hazır, ama B planın da hazır: ' + esc(p.planB) : 'Bahanen hazır. Kapalı alanda yapabileceğin iki dakikalık bir hâlini düşün.'}</q>${done ? `<small>${bdone ? 'Bugün B planını yaptın.' : 'Bugünü işaretledin.'}</small>` : `<div class="cbtn">${p.planB ? `<button type="button" class="bb" data-plan="${esc(p.id)}" data-day="${today}" data-b="1">B planını yaptım</button>` : ''}<button type="button" data-plan="${esc(p.id)}" data-day="${today}">Asıl planı yaptım</button></div>`}</div>`;
+    else out += `<div class="cond"><b>${head}</b><q>Bahane yok, sadece başla.</q></div>`;
+  }
+  const h = cond[''] && cond[''].holiday;
+  if (h && h.days <= 30) out += `<p class="hol">${h.days === 0 ? 'Bugün ' + esc(h.name) + '. Seriyi korumak için iki dakikalık hâli yeter.' : 'Sıradaki resmî tatil: ' + esc(h.name) + ', ' + h.days + ' gün sonra' + (h.tentative ? ' (tarihi kesinleşmedi)' : '') + '. Tatilde seriyi kırmamak için iki dakikalık hâlini şimdiden düşün.'}</p>`;
+  return out;
+}
+const GOALS = [[1, 'Haftada 1-2 gün', 'Yavaş ama sağlam başlangıç'], [3, 'Haftada 3-4 gün', 'Gün aşırı, alışkanlık için ideal'], [5, 'Haftada 5-6 gün', 'Neredeyse her gün'], [7, 'Her gün', 'Zinciri hiç kırmadan']];
+const goalText = g => (GOALS.find(x => x[0] === g) || GOALS[3])[1];
+const PIECES = 21, ARCH = 'M4 150V62A56 56 0 0 1 116 62V150Z';
+const SHARDS = ['M10 164l9-7 7 8Z', 'M92 165l9-6 5 7Z', 'M54 167l6-7 7 6Z', 'M30 168l5-5 6 5Z', 'M74 168l7-6 4 6Z', 'M104 160l5-4 4 6Z'];
+const pieceOrder = id => { let h = [...String(id)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7); return Array.from({ length: PIECES }, (_, i) => { h = (h * 1103515245 + 12345) >>> 0; return [h, i]; }).sort((a, b) => a[0] - b[0]).map(x => x[1]); };
+const brokenN = p => Math.min(PIECES, (p.days || []).length);
+const cellOf = i => [4 + (i % 3) * 37.33, 6 + Math.floor(i / 3) * 20.57, 37.33, 20.57];
+function graveSvg(p, w = 96) {
+  const n = brokenN(p), gone = new Set(pieceOrder(p.id).slice(0, n)), cid = 'c' + String(p.id).replace(/\W/g, '').slice(0, 16);
+  const rects = Array.from({ length: PIECES }, (_, i) => gone.has(i) ? '' : `<rect x="${cellOf(i)[0]}" y="${cellOf(i)[1]}" width="${cellOf(i)[2]}" height="${cellOf(i)[3]}"/>`).join('');
+  const shards = SHARDS.slice(0, n >= PIECES ? 6 : Math.ceil(n / 5)).map(d => `<path d="${d}"/>`).join('');
+  return `<svg viewBox="0 0 120 172" width="${w}" height="${Math.round(w * 172 / 120)}" role="img" aria-label="${n >= PIECES ? 'Mezar taşı kırıldı' : n + ' / 21 parça kırıldı'}"><defs><clipPath id="${cid}"><path d="${ARCH}"/></clipPath></defs><path d="${ARCH}" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 4"/><g clip-path="url(#${cid})" fill="${PASTEL[hue(p.graveId || p.id)]}" stroke="var(--card)" stroke-width="2">${rects}</g><g fill="${SIDE[hue(p.graveId || p.id)]}">${shards}</g><rect x="0" y="150" width="120" height="6" rx="2" fill="#a9a9a9"/></svg>`;
+}
+const WD = ['Pz', 'Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct'];
+const dayIso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const noon = d => { const x = new Date(d); x.setHours(12, 0, 0, 0); return x; };
+function weeks(p) {
+  const start = noon(p.createdAt || Date.now()), today = noon(Date.now()), ds = new Set(p.days || []), out = [];
+  const m = noon(start); m.setDate(m.getDate() - (m.getDay() + 6) % 7);
+  for (; m <= today; m.setDate(m.getDate() + 7)) {
+    let avail = 0, n = 0;
+    for (let i = 0; i < 7; i++) { const d = new Date(m); d.setDate(d.getDate() + i); const k = dayIso(d); if (k >= dayIso(start)) avail++; if (ds.has(k)) n++; }
+    const target = Math.max(1, Math.min(p.goal || 7, avail));
+    out.push({ n, target, ok: n >= target });
+  }
+  return out;
+}
+function progress(p) {
+  const w = weeks(p), cur = w[w.length - 1] || { n: 0, target: p.goal || 7, ok: false };
+  const past = cur.ok ? w : w.slice(0, -1);
+  let streak = 0; for (let i = past.length - 1; i >= 0 && past[i].ok; i--) streak++;
+  return { cur, streak };
+}
+let PLANS = [], MINE = [];
 async function loadPlans() {
   try {
+    loadMine();
     const list = await api('/api/revivals');
     if (!list.length) { $('plans').innerHTML = ''; $('planSum').textContent = 'Henüz bir iş diriltmedin. Bir mezar taşını aç ve "Diriltiyorum" de; ilk adımın burada gün gün takip edilir.'; return; }
     const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
     const today = new Date(); today.setHours(12);
     const days14 = Array.from({ length: 14 }, (_, i) => { const d = new Date(today); d.setDate(d.getDate() - 13 + i); return d; });
-    const streak = ds => { let n = 0; const d = new Date(today); if (!ds.includes(iso(d))) d.setDate(d.getDate() - 1); while (ds.includes(iso(d))) { n++; d.setDate(d.getDate() - 1); } return n; };
+    PLANS = list;
+    const cond = await conditions(list.filter(p => p.city && OUTDOOR.includes(p.cat)).map(p => p.city));
     $('plans').innerHTML = list.map(p => {
-      const ds = p.days || [], st = streak(ds);
-      const cells = days14.map(d => { const k = iso(d), on = ds.includes(k), t = k === iso(today);
-        return `<button type="button" class="day${on ? ' on' : ''}${t ? ' today' : ''}" data-plan="${esc(p.id)}" data-day="${k}" aria-pressed="${on}" aria-label="${d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' })}${on ? ', yapıldı' : ''}"><small>${d.toLocaleDateString('tr-TR', { weekday: 'short' }).slice(0, 2)}</small>${d.getDate()}</button>`; }).join('');
-      return `<li><div class="ph"><div><b>${esc(p.title || '')}</b><span>${esc(p.step)}</span></div><div class="pst"><strong>${st}</strong> gün seri<br><small>Toplam ${ds.length} gün</small></div></div><div class="days" role="group" aria-label="Son 14 gün">${cells}</div></li>`;
-    }).join('');
+      const ds = p.days || [], bs = p.bdays || [], pr = progress(p), cur = pr.cur;
+      const cells = days14.map(d => { const k = iso(d), on = ds.includes(k), b = bs.includes(k), t = k === iso(today);
+        return `<button type="button" class="day${on ? ' on' : ''}${b ? ' bd' : ''}${t ? ' today' : ''}" data-plan="${esc(p.id)}" data-day="${k}" aria-pressed="${on}" aria-label="${d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' })}${b ? ', B planı yapıldı' : on ? ', yapıldı' : ''}"><small>${WD[d.getDay()]}</small>${d.getDate()}</button>`; }).join('');
+      const n = brokenN(p), left = PIECES - n;
+      const br = `<div class="wk brk"><div><span>${left ? 'Mezarı kırmana' : 'Mezar kırıldı'}</span><b>${left ? left + ' görev günü' : '21 / 21'}</b></div><i><u style="width:${Math.round(n / PIECES * 100)}%"></u></i><small>${left ? n + ' / 21 parça kırıldı. Her işaretlediğin gün bir parça düşer.' : '21 görev gününü tamamladın, temeli attın.'}</small></div>`;
+      const wk = `<div class="wk"><div><span>Bu hafta</span><b>${cur.n > cur.target ? cur.n + ' gün, hedef ' + cur.target : cur.n + ' / ' + cur.target + ' gün'}</b></div><i><u style="width:${Math.min(100, Math.round(cur.n / cur.target * 100))}%"></u></i><small>${cur.ok ? 'Haftalık hedefini tutturdun.' : (cur.target - cur.n) + ' gün daha işaretlersen haftalık hedefini tutturursun.'}${pr.streak ? ' ' + pr.streak + ' hafta üst üste hedefinde kaldın.' : ''}${bs.length ? ' ' + bs.length + ' gün B planıyla.' : ''}</small></div>`;
+      return `<li><div class="ph"><div><b>${esc(p.title || '')}</b><span>${esc(p.step)}</span><span class="pb">Hedef: ${goalText(p.goal).toLocaleLowerCase('tr')}</span>${p.planB ? `<span class="pb">B planı: ${esc(p.planB)}</span>` : ''}${br}</div><div class="pst">${graveSvg(p)}<button type="button" class="shp" data-share="${esc(p.id)}">Paylaş</button></div></div>${condHtml(p, cond, iso(today))}${wk}<div class="days" role="group" aria-label="Son 14 gün">${cells}</div></li>`;
+    }).join('') + (Object.values(cond).some(c => c && (c.weather || c.holiday)) ? '<li class="src">Hava: Open-Meteo. Resmî tatiller: Nager.Date.</li>' : '');
     const active = list.filter(p => (p.days || []).length).length;
-    $('planSum').textContent = list.length + ' iş dirilttin, ' + active + ' tanesinde en az bir gün çalıştın. Çalıştığın günlere dokunarak işaretle.';
-  } catch (e) {}
+    const broken = list.filter(p => brokenN(p) >= PIECES).length;
+    $('planSum').textContent = list.length + ' iş dirilttin, ' + active + ' tanesinde en az bir gün çalıştın. Kırdığın mezar taşı: ' + broken + '. Çalıştığın günlere dokunarak işaretle.';
+  } catch (e) { console.error('plans', e); }
 }
 async function loadAnalytics() {
   try {
@@ -683,19 +758,107 @@ async function loadAnalytics() {
     $('aInsight').textContent = a.causes[0] ? 'En sık ölüm sebebi "' + a.causes[0].name + '". ' + (a.avgLife[0] ? 'En kısa ömür ortalaması "' + a.avgLife[0].name + '" kategorisinde: ' + (a.avgLife[0].days ? a.avgLife[0].days + ' gün.' : 'aynı gün bırakılmış.') : '') : '';
   } catch (e) {}
 }
+async function loadMine() {
+  try {
+    MINE = (await api('/api/mine')).graves || [];
+    $('mineSum').textContent = MINE.length ? 'Bu tarayıcıdan gömdüğün işler. Her birini ayrı paylaşabilirsin.' : 'Henüz bir iş gömmedin. Gömdüğün işler burada listelenir.';
+    $('mine').innerHTML = MINE.map(g => `<li><div class="ph"><div><b>${esc(g.title)}</b><span>${g.kind === 'failed' ? 'Denendi, olmadı' : 'Yarım kaldı'}, ${Number(g.candles) || 0} mum, ${Number(g.flowers) || 0} çiçek</span></div><button type="button" class="shp" data-gshare="${esc(g.id)}">Paylaş</button></div></li>`).join('');
+  } catch (e) {}
+}
+function showModal(html) {
+  if (!openId) lastFocus = document.activeElement;
+  openId = 'x'; $('mBody').innerHTML = html; $('modal').hidden = false; document.body.style.overflow = 'hidden'; $('mClose').focus();
+}
+function shareOut(blob, name, link) {
+  const url = URL.createObjectURL(blob), file = new File([blob], name, { type: 'image/png' });
+  $('shOut').innerHTML = `<img src="${url}" alt="Paylaşılabilir görsel"><div class="shbtns"><a class="seemore" href="${url}" download="${name}">İndir</a>${navigator.canShare && navigator.canShare({ files: [file] }) ? '<button type="button" class="seemore" id="shShare">Telefonda paylaş</button>' : ''}<button type="button" class="seemore" id="shLink">Linki kopyala</button></div>`;
+  const sb = $('shShare'); if (sb) sb.addEventListener('click', () => navigator.share({ files: [file], title: 'Erteleme Mezarlığı' }).catch(() => {}));
+  $('shLink').addEventListener('click', () => navigator.clipboard.writeText(link).then(() => toast('Link kopyalandı.'), () => toast('Kopyalanamadı: ' + link)));
+}
+async function revivalImage(p) {
+  try { await document.fonts.load('700 60px "Grenze Gotisch"', 'Erteleme Mezarlığı'); await document.fonts.load('800 60px "Baloo 2"', 'ğüşıöç'); } catch (e) {}
+  const pr = progress(p), c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const x = c.getContext('2d');
+  const bg = x.createLinearGradient(0, 0, 0, 1350); bg.addColorStop(0, '#1a1430'); bg.addColorStop(1, '#3a2c5e'); x.fillStyle = bg; x.fillRect(0, 0, 1080, 1350);
+  x.fillStyle = '#fff'; for (let i = 0; i < 50; i++) { x.globalAlpha = .25 + (i % 5) / 10; x.beginPath(); x.arc((i * 197) % 1080, (i * 89) % 420, 2 + (i % 3), 0, 7); x.fill(); } x.globalAlpha = 1;
+  x.fillStyle = '#fff3c4'; x.beginPath(); x.arc(900, 160, 70, 0, 7); x.fill();
+  const n = brokenN(p), done = n >= PIECES, total = PLANS.filter(q => brokenN(q) >= PIECES).length;
+  x.textAlign = 'left'; x.fillStyle = '#d3c8e6'; x.font = '700 36px Nunito, sans-serif'; x.fillText(done ? 'Mezarı kırdım' : 'Mezardan çıktı', 90, 170);
+  x.fillStyle = '#f3ecff'; x.font = '800 84px "Baloo 2", sans-serif'; let y = wrapText(x, p.title || '', 90, 270, 760, 88, 2);
+  x.fillStyle = '#d3c8e6'; x.font = '600 34px Nunito, sans-serif'; y = wrapText(x, 'İlk adım: ' + p.step, 90, y + 20, 880, 44, 2);
+  const gx = 700, gy = y + 10, sc = 2.4, gone = new Set(pieceOrder(p.id).slice(0, n));
+  x.save(); x.translate(gx, gy); x.scale(sc, sc); x.setLineDash([4, 4]); x.strokeStyle = '#4a4266'; x.lineWidth = 1.5; x.stroke(new Path2D(ARCH)); x.setLineDash([]);
+  x.save(); x.clip(new Path2D(ARCH)); x.fillStyle = PASTEL[hue(p.graveId || p.id)]; x.strokeStyle = '#2a2541'; x.lineWidth = 2;
+  for (let i = 0; i < PIECES; i++) if (!gone.has(i)) { const c = cellOf(i); x.fillRect(c[0], c[1], c[2], c[3]); x.strokeRect(c[0], c[1], c[2], c[3]); }
+  x.restore(); x.fillStyle = SIDE[hue(p.graveId || p.id)]; SHARDS.slice(0, done ? 6 : Math.ceil(n / 5)).forEach(d => x.fill(new Path2D(d))); x.fillStyle = '#a9a9a9'; x.fillRect(0, 150, 120, 6); x.restore();
+  x.fillStyle = '#ffa585'; x.font = '800 130px "Baloo 2", sans-serif'; x.fillText(done ? String(total) : n + ' / 21', 90, y + 150);
+  x.fillStyle = '#f3ecff'; x.font = '700 36px Nunito, sans-serif'; x.fillText(done ? 'kırılmış mezar taşı' : 'parça kırıldı', 90, y + 205);
+  x.fillStyle = '#b9aecb'; x.font = '600 30px Nunito, sans-serif'; x.fillText('Hedef: ' + goalText(p.goal).toLocaleLowerCase('tr'), 90, y + 255);
+  if (pr.streak) x.fillText(pr.streak + ' hafta üst üste hedefinde', 90, y + 300);
+  y += 170;
+  const ds = new Set(p.days || []), bs = new Set(p.bdays || []);
+  for (let i = 0; i < 7; i++) { const d = noon(Date.now()); d.setDate(d.getDate() - 6 + i); const k = dayIso(d); x.fillStyle = bs.has(k) ? '#ffa585' : ds.has(k) ? '#8fdcb4' : '#3a3454'; x.beginPath(); x.roundRect(90 + i * 128, y + 300, 112, 112, 18); x.fill(); x.fillStyle = ds.has(k) ? '#1d1a2e' : '#b9aecb'; x.font = '700 28px Nunito, sans-serif'; x.textAlign = 'center'; x.fillText(WD[d.getDay()], 146 + i * 128, y + 366); x.textAlign = 'left'; }
+  x.fillStyle = '#2b6b45'; x.fillRect(0, 1210, 1080, 140); x.fillStyle = '#f3ecff'; x.textAlign = 'center'; x.font = '700 64px "Grenze Gotisch", serif'; x.fillText('Erteleme Mezarlığı', 540, 1295);
+  return new Promise(ok => c.toBlob(ok, 'image/png'));
+}
+async function shareRevival(p) {
+  showModal(`<div class="share"><h3 class="sec" style="font-size:24px">Diriltmeni paylaş</h3><div id="shOut"><p class="note">Görsel hazırlanıyor…</p></div></div>`);
+  const blob = await revivalImage(p); if (!blob) { toast('Görsel oluşturulamadı.'); return; }
+  shareOut(blob, 'diriltme.png', SITE);
+}
+function shareGrave(g) {
+  showModal(stone(g) + `<div class="share"><div id="shOut"></div><div class="shbtns"><button type="button" class="seemore" id="gLink">Bu mezarın linkini kopyala</button></div></div>`);
+  const link = SITE + '#m=' + encodeURIComponent(g.id);
+  $('gLink').addEventListener('click', () => navigator.clipboard.writeText(link).then(() => toast('Link kopyalandı.'), () => toast('Kopyalanamadı: ' + link)));
+  makeShare(g);
+}
+const DAY_MSGS = ['Bir parça daha düştü. Mezar seni tanımaya başladı.', 'Bugünü kurtardın. Ertelemeye bir gün daha geri adım attırdın.', 'Küçük bir gün gibi görünüyor ama taş öyle düşünmüyor.', 'Yaptın. Gerisi yarının işi.', 'Taş biraz daha çatladı.', 'Dün söz verdin, bugün tuttun.', 'Ertelemek kolaydı, sen zor olanı seçtin.', 'Bugün de geldin. Bu az şey değil.'];
+const MILESTONES = [[1, 'İlk parça düştü', 'Başlamak çoğu zaman en zor kısımdır. Sen başladın.'], [7, 'Üçte biri yerde', 'Yedi görev günü, taşın üçte birini kırdı.'], [11, 'Yarıyı geçtin', 'Mezar taşının yarısından fazlası yerde. Ritmini buldun.'], [20, 'Son bir parça kaldı', 'Bir görev günü daha ve mezar tamamen kırılıyor.']];
+const CONFETTI = '<svg class="conf" viewBox="0 0 260 40" aria-hidden="true"><g fill="#d9ceff"><path d="M30 8l8-6 5 8Z"/><path d="M120 14l6-8 7 7Z"/><path d="M210 6l8-4 3 8Z"/></g><g fill="#ffa585"><path d="M70 24l6-5 4 6Z"/><path d="M170 28l7-4 3 6Z"/></g><g fill="#8fdcb4"><path d="M95 34l5-4 4 5Z"/><path d="M235 30l5-5 4 6Z"/></g></svg>';
+function milestone(big, title, text) {
+  showModal(`<div class="cele">${CONFETTI}<p class="big">${esc(big)}</p><h3>${esc(title)}</h3><p>${esc(text)}</p><div class="shbtns"><button type="button" class="cta" id="ceOk">Devam</button></div></div>`);
+  $('ceOk').addEventListener('click', closeModal); $('ceOk').focus();
+}
+function celebrate(p, total) {
+  showModal(`<div class="cele">${CONFETTI}${graveSvg(p, 110)}<h3>Mezarı kırdın</h3><p><b>${esc(p.title)}</b> için 21 görev gününü tamamladın ve temeli attın. Devam ettikçe daha da kolaylaşacak. Kırdığın mezar taşı: <b>${total}</b>.</p><div class="shbtns"><button type="button" class="cta" id="ceShare">Paylaş</button><button type="button" class="seemore" id="ceOk">Teşekkürler</button></div></div>`);
+  $('ceShare').addEventListener('click', () => shareRevival(p));
+  $('ceOk').addEventListener('click', closeModal);
+}
+$('mine').addEventListener('click', e => { const b = e.target.closest('[data-gshare]'); if (!b) return; const g = MINE.find(x => x.id === b.dataset.gshare); if (g) shareGrave(g); });
 $('plans').addEventListener('click', async e => {
+  const s = e.target.closest('[data-share]'); if (s) { const p = PLANS.find(x => x.id === s.dataset.share); if (p) shareRevival(p); return; }
   const b = e.target.closest('[data-day]'); if (!b) return;
   b.disabled = true;
-  try { const x = await api('/api/revivals/' + encodeURIComponent(b.dataset.plan) + '/day', { day: b.dataset.day }); toast(x.days.includes(b.dataset.day) ? 'İşaretlendi. Ertelemeyi bir gün daha yendin!' : 'İşaret kaldırıldı.'); await loadPlans(); loadAnalytics(); } catch (err) { toast(err.message); b.disabled = false; }
+  const before = PLANS.find(x => x.id === b.dataset.plan);
+  try {
+    const x = await api('/api/revivals/' + encodeURIComponent(b.dataset.plan) + '/day', { day: b.dataset.day, b: !!b.dataset.b });
+    const on = x.days.includes(b.dataset.day);
+    await loadPlans(); loadAnalytics();
+    const now = PLANS.find(y => y.id === b.dataset.plan);
+    if (!on) { toast('Sorun değil, yarın yeniden denersin.'); return; }
+    const was = before ? brokenN(before) : 0, n = now ? brokenN(now) : 0, cross = m => was < m && n >= m;
+    if (now && cross(PIECES)) { celebrate(now, PLANS.filter(q => brokenN(q) >= PIECES).length); return; }
+    const ms = MILESTONES.find(m => cross(m[0]));
+    if (now && ms) { milestone(ms[0] + ' / 21', ms[1], ms[2]); return; }
+    if (before && now && !progress(before).cur.ok && progress(now).cur.ok) { const c = progress(now).cur; milestone(c.n + ' gün', 'Haftalık hedefini tutturdun', 'Bu hafta ' + c.n + ' gün çalıştın. Kendine verdiğin sözü tuttun.'); return; }
+    toast(b.dataset.b ? 'Hava bile durduramadı. B planı da sayılır.' : DAY_MSGS[n % DAY_MSGS.length]);
+  } catch (err) { toast(err.message); b.disabled = false; }
 });
+const lastCity = () => { try { return localStorage.getItem('mezarlik-sehir') || ''; } catch (e) { return ''; } };
 function openModal(id) {
   const g = all.find(x => x.id === id) || graves.find(x => x.id === id); if (!g) return;
   if (!openId) lastFocus = document.activeElement;
-  openId = id; $('mBody').innerHTML = stone(g) + `<form class="revive" id="rvForm"><h3>Dirilt: küçük bir adımla yeniden başla</h3><p>Ölüm sebebi "${esc(g.cause)}" ise şu 5 dakikalık ilk adım işe yarayabilir. İstersen değiştir.</p><input id="rvStep" maxlength="140" value="${esc(SUGGEST[g.cause] || SUGGEST['Diğer'])}" aria-label="İlk adım"><button class="cta" type="submit">Diriltiyorum</button></form><div class="share"><button type="button" class="seemore" id="shBtn">Paylaşılabilir görsel oluştur</button><div id="shOut"></div></div>`;
+  openId = id; $('mBody').innerHTML = stone(g) + `<form class="revive" id="rvForm"><h3>Dirilt: küçük bir adımla yeniden başla</h3><p>Ölüm sebebi "${esc(g.cause)}" ise şu 5 dakikalık ilk adım işe yarayabilir. İstersen değiştir.</p><input id="rvStep" maxlength="140" value="${esc(SUGGEST[g.cause] || SUGGEST['Diğer'])}" aria-label="İlk adım">${OUTDOOR.includes(g.cat) ? `<label for="rvB">Hava kötü olursa ne yaparsın? <small>(isteğe bağlı)</small></label><input id="rvB" maxlength="140" placeholder="Örn. Evde 15 dakika egzersiz videosu"><label for="rvCity">Şehrin <small>(hava durumu için)</small></label><select id="rvCity"><option value="">Seçmek istemiyorum</option>${CITIES.map(c => `<option${c === lastCity() ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select>` : ''}<button class="cta" type="submit" id="rvGo">Haftalık hedefimi seç</button><div class="goals" id="rvGoals" hidden role="group" aria-labelledby="rvGq"><h4 id="rvGq">Haftada kaç gün yapabilirsin?</h4>${GOALS.map(x => `<button type="button" data-goal="${x[0]}"><b>${x[1]}</b><small>${x[2]}</small></button>`).join('')}<p>Her işaretlediğin gün mezar taşından bir parça kırar; 21 görev gününde mezar tamamen kırılır. Seçince iş dirilir.</p></div></form><div class="share"><button type="button" class="seemore" id="shBtn">Paylaşılabilir görsel oluştur</button><div id="shOut"></div></div>`;
   $('shBtn').addEventListener('click', () => makeShare(g));
-  $('rvForm').addEventListener('submit', async ev => {
+  $('rvForm').addEventListener('submit', ev => {
     ev.preventDefault();
-    try { await api('/api/graves/' + encodeURIComponent(id) + '/revive', { step: $('rvStep').value }); toast('Diriltildi! İlk adımın "Diriltme planlarım" bölümünde.'); closeModal(); loadPlans(); refresh(); showTab('planlar'); }
+    if ($('rvStep').value.trim().length < 3) { toast('İlk adımı yaz.'); $('rvStep').focus(); return; }
+    $('rvGo').hidden = true; $('rvGoals').hidden = false; $('rvGoals').querySelector('button').focus();
+  });
+  $('rvGoals').addEventListener('click', async ev => {
+    const gb = ev.target.closest('[data-goal]'); if (!gb) return;
+    const city = $('rvCity') ? $('rvCity').value : '';
+    if (city) try { localStorage.setItem('mezarlik-sehir', city); } catch (e) {}
+    try { await api('/api/graves/' + encodeURIComponent(id) + '/revive', { step: $('rvStep').value, planB: $('rvB') ? $('rvB').value : '', city, goal: Number(gb.dataset.goal) }); toast('Yeniden başladın. En zor kısım buydu. İlk adımın "Diriltme planlarım" bölümünde.'); closeModal(); loadPlans(); refresh(); showTab('planlar'); }
     catch (e) { toast(e.message); }
   }); $('modal').hidden = false; document.body.style.overflow = 'hidden'; $('mClose').focus();
 }
@@ -719,7 +882,7 @@ const counter = (inp, out, max) => inp.addEventListener('input', () => { $(out).
 counter($('fTitle'), 'cTitle', 60); counter($('fLes'), 'cLes', 120); counter($('fEpi'), 'cEpi', 120);
 const today = new Date(); const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 $('fDied').value = iso(today); $('fDied').max = iso(today); $('fBorn').max = iso(today);
-try { $('fBy').value = localStorage.getItem('mezarlik-ad') || ''; } catch (e) {}
+try { localStorage.removeItem('mezarlik-ad'); } catch (e) {}
 
 $('gom').addEventListener('submit', async e => {
   e.preventDefault(); $('fErr').textContent = '';
@@ -731,25 +894,23 @@ $('gom').addEventListener('submit', async e => {
     const made = await api('/api/graves', body);
     if (made.me) setBal(made.me.candles);
     myLast = made.id;
-    try { localStorage.setItem('mezarlik-ad', body.by); } catch (e) {}
-    $('fTitle').value = ''; $('fEpi').value = ''; $('fBorn').value = ''; $('fLes').value = ''; $('cLes').textContent = '0/120'; $('cTitle').textContent = '0/60'; $('cEpi').textContent = '0/120';
+    $('fBy').value = ''; $('fTitle').value = ''; $('fEpi').value = ''; $('fBorn').value = ''; $('fLes').value = ''; $('cLes').textContent = '0/120'; $('cTitle').textContent = '0/60'; $('cEpi').textContent = '0/120';
     sort = 'new'; document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x.dataset.sort === 'new' ? 'true' : 'false'));
     $('tCat').value = ''; await loadGraves(); loadStats();
     showTab('buyuk');
-    toast('Uğurlandı ve 2 mum kazandın! Büyük mezarlıkta yakabilirsin.');
+    toast('Yarım kalanı kabul etmek cesaret ister. Uğurladın ve 2 mum kazandın.');
   } catch (err) { $('fErr').textContent = err.message; }
   $('fBtn').disabled = false; $('fBtn').textContent = 'Toprağa ver';
 });
 
-// ekip
-$('people').innerHTML = TEAM.map(p => `<div class="person"><b>${esc(p.name)}</b><span>${esc(p.dept)}</span></div>`).join('');
 
 // başlat
 api('/api/meta').then(m => {
   const opts = a => a.map(x => `<option>${esc(x)}</option>`).join('');
   $('fCat').innerHTML = opts(m.cats); $('fCause').innerHTML = opts(m.causes); $('tCat').innerHTML += opts(m.cats);
+  CITIES = m.cities || [];
 }).catch(() => {});
-const TAB_OF = { gom: 'gom', taslar: 'gom', planlar: 'planlar', analiz: 'analiz', disiplin: 'disiplin', ekip: 'ekip' };
+const TAB_OF = { gom: 'gom', taslar: 'gom', planlar: 'planlar', analiz: 'analiz', disiplin: 'disiplin', ekip: 'gom' };
 function showTab(name, focusMenu) {
   if (name === 'buyuk') { showTab('gom'); $('buyuk').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
   const t = TAB_OF[name] || 'gom';
@@ -763,6 +924,7 @@ document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]'); if (!a) return;
   const id = a.getAttribute('href').slice(1); if (!(id in TAB_OF) && id !== 'buyuk') return;
   e.preventDefault(); showTab(id);
+  if (a.classList.contains('cta') && id === 'gom') { $('gom').scrollIntoView({ behavior: 'smooth', block: 'start' }); $('fTitle').focus({ preventScroll: true }); }
   if (id !== 'buyuk') try { history.replaceState(null, '', '#' + id); } catch (err) {}
 });
 showTab(location.hash.slice(1) === 'buyuk' ? 'gom' : location.hash.slice(1)); if (location.hash === '#buyuk') setTimeout(() => showTab('buyuk'), 300);
