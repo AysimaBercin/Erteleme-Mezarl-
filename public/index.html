@@ -144,6 +144,9 @@ textarea{resize:vertical;min-height:54px}.row2{display:grid;grid-template-column
 .wk.brk u{background:var(--flame)}.ph .wk{margin-top:10px}.pst{flex:0 0 auto}.pst svg{display:block;margin:0 auto 6px;width:min(96px,24vw);height:auto}
 .goals{display:grid;gap:6px;margin-top:10px}.gg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.goals button[aria-checked=true]{border:2px solid var(--flame);background:var(--bg2)}.revive .sug{margin:6px 0 10px}.revive .sug button{background:none;border:0;padding:0;color:var(--flame);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left;display:inline;width:auto;min-height:0}.revive .err{color:#ff8a8a;font-size:13px;font-weight:700;margin:6px 0 0;min-height:0}.goals[hidden]{display:none}.goals h4{margin:4px 0 2px;font:700 13px Nunito,sans-serif}.goals button{text-align:left;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:9px 12px;cursor:pointer;font:inherit;font-size:14px}.goals button:hover,.goals button:focus-visible{border-color:var(--flame)}.goals button small{display:block;font-size:12px;color:var(--mut)}.goals p{margin:4px 0 0;font-size:12px;color:var(--mut)}
 .cele{text-align:center;padding:20px 18px;background:var(--card);border-radius:18px}.cele svg{width:110px;height:156px}.cele .conf{display:block;width:100%;height:40px;margin-bottom:4px}.cele .conf g{animation:fall 1.6s cubic-bezier(.3,.6,.4,1) both}.cele .conf g:nth-child(2){animation-delay:.15s}.cele .conf g:nth-child(3){animation-delay:.3s}.cele .big{font:800 44px/1 "Baloo 2",sans-serif;color:var(--flame);margin:4px 0 6px}
+@keyframes ghRise{0%{transform:translateY(60px) scale(.6);opacity:0}35%{opacity:1}70%{transform:translateY(-5px)}100%{transform:none;opacity:1}}@keyframes ghBob{50%{transform:translateY(-5px)}}@keyframes ghWave{50%{transform:rotate(-22deg)}}@keyframes ghBlink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.ghr{animation:ghRise 1.8s cubic-bezier(.3,.7,.3,1) both;transform-box:fill-box;transform-origin:center bottom}.ghb{animation:ghBob 2.6s ease-in-out infinite}.cele .ghb{animation-delay:1.8s}.ghw{animation:ghWave 1.2s 1.9s ease-in-out 3;transform-box:fill-box;transform-origin:left bottom}.ghe{animation:ghBlink 4s 2s infinite;transform-box:fill-box;transform-origin:center}.cele .ghq{color:var(--flame);font-weight:700;margin:-6px 0 14px}
+@media (prefers-reduced-motion:reduce){.ghr,.ghb,.ghw,.ghe{animation:none}}
 @keyframes fall{from{transform:translateY(-14px);opacity:0}to{transform:none;opacity:1}}@media (prefers-reduced-motion:reduce){.cele .conf g{animation:none}}.cele h3{font:700 26px "Cormorant Garamond",serif;margin:6px 0 2px}.cele p{color:var(--mut);margin:0 0 14px}.cele .shbtns{flex-wrap:wrap}.plans li.src{background:none;box-shadow:none;padding:0 4px;font-size:12px;color:var(--mut)}
 @media(max-width:600px){.days{grid-template-columns:repeat(7,minmax(0,1fr))}}.plans li span{color:var(--mut);font-size:13px}.plans li.done span{text-decoration:line-through}.plans em{font-style:normal;font-weight:800;color:#2e7d4f;white-space:nowrap}
 .analiz{background:var(--bg2)}.agrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:12px 0}
@@ -721,16 +724,29 @@ function graveParts(p) {
   const fall = S.order.slice(Math.max(0, n - 8), n);
   return { n, S, gone, crack, fall, col: PASTEL[hue(p.graveId || p.id)], side: SIDE[hue(p.graveId || p.id)] };
 }
-function graveSvg(p, w = 96) {
+const GHOST_BODY = 'M36 100V58a24 24 0 0 1 48 0v42l-6-6-6 6-6-6-6 6-6-6-6 6-6-6Z';
+const GHOST = `<path d="${GHOST_BODY}" fill="#fff" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/><path class="ghw" d="M83 72q11-4 13-14" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/><ellipse class="ghe" cx="52" cy="58" rx="3" ry="4" fill="#3b2f4a"/><ellipse class="ghe" cx="68" cy="58" rx="3" ry="4" fill="#3b2f4a"/><path d="M56 67q4 4 8 0" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="45" cy="66" rx="5" ry="3" fill="#ff9fb2"/><ellipse cx="75" cy="66" rx="5" ry="3" fill="#ff9fb2"/>`;
+function graveSvg(p, w = 96, rise = false) {
   const { n, S, gone, crack, fall, col, side } = graveParts(p), cid = 'c' + String(p.id).replace(/\W/g, '').slice(0, 16);
+  if (n >= PIECES) {
+    const pile = fall.map(i => `<path d="${polyD(S.cells[i])}" transform="translate(${S.dx[i]} 163) rotate(${S.rot[i]}) scale(.34) translate(${-S.mid[i][0].toFixed(1)} ${-S.mid[i][1].toFixed(1)})"/>`).join('');
+    return `<svg viewBox="0 0 120 172" width="${w}" height="${Math.round(w * 172 / 120)}" role="img" aria-label="Mezar kırıldı, hayalet özgür"><g transform="translate(0 40)"><g class="${rise ? 'ghr' : ''}"><g class="ghb">${GHOST}</g></g></g><g fill="${side}" stroke="#3b2f4a" stroke-opacity=".25" stroke-width="2">${pile}</g><rect x="0" y="150" width="120" height="6" rx="2" fill="#a9a9a9"/></svg>`;
+  }
   const body = S.cells.map((c, i) => gone.has(i) ? '' : `<path d="${polyD(c)}"/>`).join('');
   const lines = S.cells.map((c, i) => crack[i] ? `<path d="${polyD(c)}"/>` : '').join('');
   const pile = fall.map(i => `<path d="${polyD(S.cells[i])}" transform="translate(${S.dx[i]} 163) rotate(${S.rot[i]}) scale(.34) translate(${-S.mid[i][0].toFixed(1)} ${-S.mid[i][1].toFixed(1)})"/>`).join('');
   return `<svg viewBox="0 0 120 172" width="${w}" height="${Math.round(w * 172 / 120)}" role="img" aria-label="${n >= PIECES ? 'Mezar taşı kırıldı' : n + ' / 21 parça kırıldı'}"><defs><clipPath id="${cid}"><path d="${ARCH}"/></clipPath></defs><path d="${ARCH}" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 4"/><g clip-path="url(#${cid})"><g fill="${col}" stroke="${col}" stroke-width=".8" stroke-linejoin="round">${body}</g><g fill="none" stroke="#3b2f4a" stroke-opacity=".45" stroke-width="1.2" stroke-linejoin="round">${lines}</g></g><g fill="${side}" stroke="#3b2f4a" stroke-opacity=".25" stroke-width="2">${pile}</g><rect x="0" y="150" width="120" height="6" rx="2" fill="#a9a9a9"/></svg>`;
 }
 function drawGrave(x, p, gx, gy, sc) {
-  const { S, gone, crack, fall, col, side } = graveParts(p);
-  x.save(); x.translate(gx, gy); x.scale(sc, sc); x.setLineDash([4, 4]); x.strokeStyle = '#4a4266'; x.lineWidth = 1.5; x.stroke(new Path2D(ARCH)); x.setLineDash([]);
+  const { n, S, gone, crack, fall, col, side } = graveParts(p);
+  x.save(); x.translate(gx, gy); x.scale(sc, sc);
+  if (n >= PIECES) {
+    x.save(); x.translate(0, 40); x.fillStyle = '#fff'; x.strokeStyle = '#3b2f4a'; x.lineWidth = 2.5; x.lineJoin = 'round'; x.lineCap = 'round'; const b = new Path2D(GHOST_BODY); x.fill(b); x.stroke(b);
+    x.stroke(new Path2D('M83 72q11-4 13-14')); x.stroke(new Path2D('M56 67q4 4 8 0')); x.fillStyle = '#3b2f4a'; [52, 68].forEach(cx => { x.beginPath(); x.ellipse(cx, 58, 3, 4, 0, 0, 7); x.fill(); });
+    x.fillStyle = '#ff9fb2'; [45, 75].forEach(cx => { x.beginPath(); x.ellipse(cx, 66, 5, 3, 0, 0, 7); x.fill(); }); x.restore();
+    x.fillStyle = side; fall.forEach(i => { x.save(); x.translate(S.dx[i], 163); x.rotate(S.rot[i] * Math.PI / 180); x.scale(.34, .34); x.translate(-S.mid[i][0], -S.mid[i][1]); x.fill(new Path2D(polyD(S.cells[i]))); x.restore(); });
+    x.fillStyle = '#a9a9a9'; x.fillRect(0, 150, 120, 6); x.restore(); return;
+  } x.setLineDash([4, 4]); x.strokeStyle = '#4a4266'; x.lineWidth = 1.5; x.stroke(new Path2D(ARCH)); x.setLineDash([]);
   x.save(); x.clip(new Path2D(ARCH)); x.fillStyle = col; x.strokeStyle = col; x.lineWidth = .8; x.lineJoin = 'round';
   S.cells.forEach((c, i) => { if (!gone.has(i)) { const d = new Path2D(polyD(c)); x.fill(d); x.stroke(d); } });
   x.strokeStyle = 'rgba(59,47,74,.45)'; x.lineWidth = 1.2; S.cells.forEach((c, i) => { if (crack[i]) x.stroke(new Path2D(polyD(c))); });
@@ -862,7 +878,7 @@ function milestone(big, title, text) {
   $('ceOk').addEventListener('click', closeModal); $('ceOk').focus();
 }
 function celebrate(p, total) {
-  showModal(`<div class="cele">${CONFETTI}${graveSvg(p, 110)}<h3>Mezarı kırdın</h3><p><b>${esc(p.title)}</b> için ${need(p)} görev gününü tamamladın ve temeli attın. Devam ettikçe daha da kolaylaşacak. Kırdığın mezar taşı: <b>${total}</b>.</p><div class="shbtns"><button type="button" class="cta" id="ceShare">Paylaş</button><button type="button" class="seemore" id="ceOk">Teşekkürler</button></div></div>`);
+  showModal(`<div class="cele">${CONFETTI}${graveSvg(p, 110, true)}<h3>Mezarı kırdın</h3><p><b>${esc(p.title)}</b> artık özgür. ${need(p)} görev gününü tamamladın ve temeli attın. Devam ettikçe daha da kolaylaşacak. Kırdığın mezar taşı: <b>${total}</b>.</p><p class="ghq">“Sonunda çıktım! Teşekkürler.”</p><div class="shbtns"><button type="button" class="cta" id="ceShare">Paylaş</button><button type="button" class="seemore" id="ceOk">Teşekkürler</button></div></div>`);
   $('ceShare').addEventListener('click', () => shareRevival(p));
   $('ceOk').addEventListener('click', closeModal);
 }
