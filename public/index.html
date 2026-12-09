@@ -44,6 +44,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .hero{background:linear-gradient(#1a1430,#2b2150 55%,#3a2c5e);padding-bottom:0;color:#f3ecff}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:stretch}
 .hero h1{font-family:'Grenze Gotisch',serif;font-weight:700;letter-spacing:.5px;font-size:clamp(36px,7vw,58px);line-height:1.05;color:#f3ecff;text-shadow:0 2px 0 #120d22,0 0 18px rgba(201,184,255,.35)}
+.hero .quote{margin:10px 0 0;border-left:2px solid var(--flame);padding:2px 0 2px 12px;max-width:34em}.hero .quote blockquote{margin:0;font:italic 600 18px/1.35 "Cormorant Garamond",serif;color:#f3ecff}.hero .quote figcaption{margin-top:3px;font-size:12px;color:#b9aecb}
 .hero p.lead{font-size:15px;max-width:34em;color:#d3c8e6;margin:12px 0 18px}
 .steps{list-style:none;padding:0;margin:0 0 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:12px;color:var(--mut)}
 .steps li{background:var(--card);border-radius:16px;padding:10px 12px;box-shadow:0 3px 0 var(--line)}
@@ -130,15 +131,18 @@ textarea{resize:vertical;min-height:54px}.row2{display:grid;grid-template-column
 .plans li{display:flex;flex-direction:column;gap:10px;background:var(--card);border-radius:14px;padding:10px 14px;box-shadow:0 2px 0 var(--line)}
 .ph{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}.ph>div:first-child{display:flex;flex-direction:column}.pst{text-align:right;font-size:12px;color:var(--mut);white-space:nowrap}.pst strong{font:800 22px "Baloo 2",sans-serif;color:var(--flame)}
 .days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px}.day{min-height:40px;border:1.5px solid var(--line);background:var(--bg);border-radius:9px;cursor:pointer;font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px 0}.day small{font-size:9px;font-weight:600;color:var(--mut)}.day.on{background:var(--moss);border-color:var(--moss);color:#fff}.day.on small{color:#e9fff1}.day.today{border-color:var(--flame);border-width:2px}
-.day.bd{background:var(--flame);border-color:var(--flame)}.day.bd small{color:#fff3ee}
+.day.pre{border-style:dashed;opacity:.45;cursor:not-allowed}.day.pre.on{background:var(--moss);color:#fff}
+.pact{display:flex;gap:14px;flex-wrap:wrap}.pact button,.miss button{background:none;border:0;padding:0;color:var(--mut);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font:inherit;font-size:12px}.miss button{color:var(--flame);font-weight:700;font-size:13px}
+.miss{font-size:13px;color:var(--mut);margin:0}.gedit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.gedit[hidden],.aconf[hidden]{display:none}.gedit small{grid-column:1/-1;font-size:12px;color:var(--mut)}.gedit button,.aconf button{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:7px 6px;cursor:pointer;font:700 13px Nunito,sans-serif}.gedit button[aria-pressed=true]{border-color:var(--flame)}
+.aconf{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--mut)}.aconf button:first-of-type{border-color:var(--flame)}.plans li.sleep{opacity:.62}.plans li.sleep:hover,.plans li.sleep:focus-within{opacity:1}.day.bd{background:var(--flame);border-color:var(--flame)}.day.bd small{color:#fff3ee}
 .pb{font-size:13px;color:var(--mut)}.revive label{display:block;font-size:13px;font-weight:700;margin:4px 0 4px}.revive label small{font-weight:400;color:var(--mut)}.revive select{width:100%;margin-bottom:10px}
 .cond{background:var(--bg2);border-left:3px solid var(--moss);padding:9px 12px;font-size:14px}.cond.bad{border-left-color:var(--flame)}.cond q{display:block;quotes:none;font:italic 600 17px "Cormorant Garamond",serif;margin-top:2px}.cond small{display:block;margin-top:6px;color:var(--moss);font-weight:700}
 .cbtn{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.cbtn button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font:800 14px "Baloo 2",sans-serif;cursor:pointer;min-height:40px}.cbtn .bb{background:var(--flame);border-color:var(--flame);color:#2a1f2e}
 .hol{font-size:13px;color:var(--mut);margin:0}
 .mineh{margin-top:30px}.shp{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 13px;font:800 13px "Baloo 2",sans-serif;cursor:pointer;min-height:36px;white-space:nowrap}
 .wk>div{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}.wk i{display:block;height:9px;background:var(--bg2);border-radius:99px;overflow:hidden}.wk u{display:block;height:100%;background:var(--moss);border-radius:99px}.wk small{display:block;margin-top:5px;font-size:12px;color:var(--mut)}
-.wk.brk u{background:var(--flame)}.ph .wk{margin-top:10px}.pst svg{display:block;margin:0 auto 6px}
-.goals{display:grid;gap:6px;margin-top:4px}.goals[hidden]{display:none}.goals h4{margin:4px 0 2px;font:700 20px "Cormorant Garamond",serif}.goals button{text-align:left;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:9px 12px;cursor:pointer;font:inherit;font-size:14px}.goals button:hover,.goals button:focus-visible{border-color:var(--flame)}.goals button small{display:block;font-size:12px;color:var(--mut)}.goals p{margin:4px 0 0;font-size:12px;color:var(--mut)}
+.wk.brk u{background:var(--flame)}.ph .wk{margin-top:10px}.pst{flex:0 0 auto}.pst svg{display:block;margin:0 auto 6px;width:min(96px,24vw);height:auto}
+.goals{display:grid;gap:6px;margin-top:10px}.gg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.goals button[aria-checked=true]{border:2px solid var(--flame);background:var(--bg2)}.revive .sug{margin:6px 0 10px}.revive .sug button{background:none;border:0;padding:0;color:var(--flame);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left;display:inline;width:auto;min-height:0}.revive .err{color:#ff8a8a;font-size:13px;font-weight:700;margin:6px 0 0;min-height:0}.goals[hidden]{display:none}.goals h4{margin:4px 0 2px;font:700 13px Nunito,sans-serif}.goals button{text-align:left;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:9px 12px;cursor:pointer;font:inherit;font-size:14px}.goals button:hover,.goals button:focus-visible{border-color:var(--flame)}.goals button small{display:block;font-size:12px;color:var(--mut)}.goals p{margin:4px 0 0;font-size:12px;color:var(--mut)}
 .cele{text-align:center;padding:20px 18px;background:var(--card);border-radius:18px}.cele svg{width:110px;height:156px}.cele .conf{display:block;width:100%;height:40px;margin-bottom:4px}.cele .conf g{animation:fall 1.6s cubic-bezier(.3,.6,.4,1) both}.cele .conf g:nth-child(2){animation-delay:.15s}.cele .conf g:nth-child(3){animation-delay:.3s}.cele .big{font:800 44px/1 "Baloo 2",sans-serif;color:var(--flame);margin:4px 0 6px}
 @keyframes fall{from{transform:translateY(-14px);opacity:0}to{transform:none;opacity:1}}@media (prefers-reduced-motion:reduce){.cele .conf g{animation:none}}.cele h3{font:700 26px "Cormorant Garamond",serif;margin:6px 0 2px}.cele p{color:var(--mut);margin:0 0 14px}.cele .shbtns{flex-wrap:wrap}.plans li.src{background:none;box-shadow:none;padding:0 4px;font-size:12px;color:var(--mut)}
 @media(max-width:600px){.days{grid-template-columns:repeat(7,minmax(0,1fr))}}.plans li span{color:var(--mut);font-size:13px}.plans li.done span{text-decoration:line-through}.plans em{font-style:normal;font-weight:800;color:#2e7d4f;white-space:nowrap}
@@ -249,6 +253,7 @@ footer{padding:26px max(5vw,16px);font-size:12px;color:var(--mut);text-align:cen
   <div class="wrap">
     <div>
       <h1>Erteleme Mezarlığı</h1>
+      <figure class="quote" id="quote" hidden><blockquote id="qText"></blockquote><figcaption id="qSrc"></figcaption></figure>
       <p class="lead">Erteleme çoğu zaman yarım kalan işlerin suçluluğuyla büyür. Burada yarım bıraktığın ya da denediğin ama sonuç alamadığın işi sevgiyle uğurluyorsun: sebebini adlandırıyor, dersini yazıyor, yükünden kurtuluyorsun. Herkesin sebepleri bir araya gelince ertelemenin gerçek nedenleri görünür oluyor.</p>
       <ol class="steps"><li><b>Göm</b>Yarım kalanı ya da olmayanı kabul et.</li><li><b>Adlandır</b>Seni durduran sebebi seç.</li><li><b>Ders çıkar</b>Bir dahakine neyi farklı yapacağını yaz.</li></ol>
       <a class="cta" href="#gom">Bir işimi uğurlayıp ders çıkarmak istiyorum</a>
@@ -417,7 +422,7 @@ footer{padding:26px max(5vw,16px);font-size:12px;color:var(--mut);text-align:cen
     <div><h2 id="hShare" class="sec">Mezarlığı paylaş</h2><p class="note">Arkadaşların da yarım kalan işlerini uğurlasın. LinkedIn'de paylaş ya da Instagram hikâyen için hazır görseli indir.</p></div>
     <div class="shacts">
       <a class="sbtn li" id="liShare" href="https://www.linkedin.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5ZM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.84-2.06 3.78-2.06C21.2 9.04 22 11.5 22 14.7V21h-4v-5.6c0-1.34-.03-3.06-1.86-3.06c-1.87 0-2.16 1.46-2.16 2.96V21h-4z"/></svg>LinkedIn'de paylaş</a>
-      <button type="button" class="sbtn ig" id="igStory"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg>Instagram hikâye görseli</button>
+      <button type="button" class="sbtn ig" id="igStory" aria-expanded="false" aria-controls="igOut"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg>Instagram hikâye görseli</button>
       <button type="button" class="sbtn" id="cpLink">Linki kopyala</button>
       <button type="button" class="sbtn" id="nativeShare" hidden>Telefonda paylaş</button>
     </div>
@@ -688,15 +693,50 @@ function condHtml(p, cond, today) {
 const GOALS = [[1, 'Haftada 1-2 gün', 'Yavaş ama sağlam başlangıç'], [3, 'Haftada 3-4 gün', 'Gün aşırı, alışkanlık için ideal'], [5, 'Haftada 5-6 gün', 'Neredeyse her gün'], [7, 'Her gün', 'Zinciri hiç kırmadan']];
 const goalText = g => (GOALS.find(x => x[0] === g) || GOALS[3])[1];
 const PIECES = 21, ARCH = 'M4 150V62A56 56 0 0 1 116 62V150Z';
-const SHARDS = ['M10 164l9-7 7 8Z', 'M92 165l9-6 5 7Z', 'M54 167l6-7 7 6Z', 'M30 168l5-5 6 5Z', 'M74 168l7-6 4 6Z', 'M104 160l5-4 4 6Z'];
-const pieceOrder = id => { let h = [...String(id)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7); return Array.from({ length: PIECES }, (_, i) => { h = (h * 1103515245 + 12345) >>> 0; return [h, i]; }).sort((a, b) => a[0] - b[0]).map(x => x[1]); };
-const brokenN = p => Math.min(PIECES, (p.days || []).length);
-const cellOf = i => [4 + (i % 3) * 37.33, 6 + Math.floor(i / 3) * 20.57, 37.33, 20.57];
+const seeded = id => { let h = [...String(id)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) || 1; return () => (h = (h * 1103515245 + 12345) >>> 0) / 4294967296; };
+const clipHalf = (poly, p, q) => { const nx = q[0] - p[0], ny = q[1] - p[1], mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2, f = v => (v[0] - mx) * nx + (v[1] - my) * ny, out = []; poly.forEach((a, i) => { const b = poly[(i + 1) % poly.length], fa = f(a), fb = f(b); if (fa <= 0) out.push(a); if ((fa < 0) !== (fb < 0) && fa !== fb) { const t = fa / (fa - fb); out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); } }); return out; };
+const SHARD_CACHE = {};
+function shardsOf(id) {
+  if (SHARD_CACHE[id]) return SHARD_CACHE[id];
+  const r = seeded(id), pts = Array.from({ length: PIECES }, (_, i) => [4 + ((i % 3) + .06 + r() * .88) * 37.33, 6 + (Math.floor(i / 3) + .06 + r() * .88) * 20.57]);
+  const cells = pts.map((p, i) => pts.reduce((poly, q, j) => i === j ? poly : clipHalf(poly, p, q), [[0, 0], [120, 0], [120, 152], [0, 152]]));
+  const mid = cells.map(c => [c.reduce((a, v) => a + v[0], 0) / c.length, c.reduce((a, v) => a + v[1], 0) / c.length]);
+  const near = (a, b) => Math.abs(a[0] - b[0]) < .6 && Math.abs(a[1] - b[1]) < .6;
+  const nb = cells.map((c, i) => cells.map((d, j) => j !== i && c.filter(v => d.some(w => near(v, w))).length >= 2 ? j : -1).filter(j => j >= 0));
+  const order = cells.map((c, i) => [Math.min(...c.map(v => v[1])) + r() * 8, i]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+  return SHARD_CACHE[id] = { cells, mid, nb, order, rot: pts.map(() => Math.round((r() - .5) * 140)), dx: pts.map(() => Math.round(10 + r() * 100)) };
+}
+const polyD = c => 'M' + c.map(v => v[0].toFixed(1) + ' ' + v[1].toFixed(1)).join('L') + 'Z';
+const need = p => (p.goal || 7) * 3;
+const counted = p => weeks(p).reduce((a, w) => a + Math.min(w.n, w.target), 0);
+const brokenN = p => { if (p.brokenAt) return PIECES; const c = counted(p); return c >= need(p) ? PIECES : Math.min(PIECES - 1, Math.floor(c / need(p) * PIECES)); };
+const startDay = p => dayIso(noon(p.createdAt || Date.now()));
+const daysAgo = k => Math.round((noon(Date.now()) - noon(k + 'T12:00:00')) / 864e5);
+const sleeping = p => { if (p.brokenAt) return false; const last = [startDay(p), p.wokeAt ? dayIso(noon(p.wokeAt)) : '', ...(p.days || [])].sort().pop(); return daysAgo(last) >= 14; };
+const MS_KEY = 'mezarlik-anlar';
+const seenMs = k => { try { const o = JSON.parse(localStorage.getItem(MS_KEY) || '{}'); if (o[k]) return true; o[k] = 1; localStorage.setItem(MS_KEY, JSON.stringify(o)); } catch (e) {} return false; };
+function graveParts(p) {
+  const n = brokenN(p), S = shardsOf(p.id), gone = new Set(S.order.slice(0, n));
+  const crack = S.cells.map((c, i) => !gone.has(i) && S.nb[i].some(j => gone.has(j)));
+  const fall = S.order.slice(Math.max(0, n - 8), n);
+  return { n, S, gone, crack, fall, col: PASTEL[hue(p.graveId || p.id)], side: SIDE[hue(p.graveId || p.id)] };
+}
 function graveSvg(p, w = 96) {
-  const n = brokenN(p), gone = new Set(pieceOrder(p.id).slice(0, n)), cid = 'c' + String(p.id).replace(/\W/g, '').slice(0, 16);
-  const rects = Array.from({ length: PIECES }, (_, i) => gone.has(i) ? '' : `<rect x="${cellOf(i)[0]}" y="${cellOf(i)[1]}" width="${cellOf(i)[2]}" height="${cellOf(i)[3]}"/>`).join('');
-  const shards = SHARDS.slice(0, n >= PIECES ? 6 : Math.ceil(n / 5)).map(d => `<path d="${d}"/>`).join('');
-  return `<svg viewBox="0 0 120 172" width="${w}" height="${Math.round(w * 172 / 120)}" role="img" aria-label="${n >= PIECES ? 'Mezar taşı kırıldı' : n + ' / 21 parça kırıldı'}"><defs><clipPath id="${cid}"><path d="${ARCH}"/></clipPath></defs><path d="${ARCH}" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 4"/><g clip-path="url(#${cid})" fill="${PASTEL[hue(p.graveId || p.id)]}" stroke="var(--card)" stroke-width="2">${rects}</g><g fill="${SIDE[hue(p.graveId || p.id)]}">${shards}</g><rect x="0" y="150" width="120" height="6" rx="2" fill="#a9a9a9"/></svg>`;
+  const { n, S, gone, crack, fall, col, side } = graveParts(p), cid = 'c' + String(p.id).replace(/\W/g, '').slice(0, 16);
+  const body = S.cells.map((c, i) => gone.has(i) ? '' : `<path d="${polyD(c)}"/>`).join('');
+  const lines = S.cells.map((c, i) => crack[i] ? `<path d="${polyD(c)}"/>` : '').join('');
+  const pile = fall.map(i => `<path d="${polyD(S.cells[i])}" transform="translate(${S.dx[i]} 163) rotate(${S.rot[i]}) scale(.34) translate(${-S.mid[i][0].toFixed(1)} ${-S.mid[i][1].toFixed(1)})"/>`).join('');
+  return `<svg viewBox="0 0 120 172" width="${w}" height="${Math.round(w * 172 / 120)}" role="img" aria-label="${n >= PIECES ? 'Mezar taşı kırıldı' : n + ' / 21 parça kırıldı'}"><defs><clipPath id="${cid}"><path d="${ARCH}"/></clipPath></defs><path d="${ARCH}" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 4"/><g clip-path="url(#${cid})"><g fill="${col}" stroke="${col}" stroke-width=".8" stroke-linejoin="round">${body}</g><g fill="none" stroke="#3b2f4a" stroke-opacity=".45" stroke-width="1.2" stroke-linejoin="round">${lines}</g></g><g fill="${side}" stroke="#3b2f4a" stroke-opacity=".25" stroke-width="2">${pile}</g><rect x="0" y="150" width="120" height="6" rx="2" fill="#a9a9a9"/></svg>`;
+}
+function drawGrave(x, p, gx, gy, sc) {
+  const { S, gone, crack, fall, col, side } = graveParts(p);
+  x.save(); x.translate(gx, gy); x.scale(sc, sc); x.setLineDash([4, 4]); x.strokeStyle = '#4a4266'; x.lineWidth = 1.5; x.stroke(new Path2D(ARCH)); x.setLineDash([]);
+  x.save(); x.clip(new Path2D(ARCH)); x.fillStyle = col; x.strokeStyle = col; x.lineWidth = .8; x.lineJoin = 'round';
+  S.cells.forEach((c, i) => { if (!gone.has(i)) { const d = new Path2D(polyD(c)); x.fill(d); x.stroke(d); } });
+  x.strokeStyle = 'rgba(59,47,74,.45)'; x.lineWidth = 1.2; S.cells.forEach((c, i) => { if (crack[i]) x.stroke(new Path2D(polyD(c))); });
+  x.restore(); x.fillStyle = side;
+  fall.forEach(i => { x.save(); x.translate(S.dx[i], 163); x.rotate(S.rot[i] * Math.PI / 180); x.scale(.34, .34); x.translate(-S.mid[i][0], -S.mid[i][1]); x.fill(new Path2D(polyD(S.cells[i]))); x.restore(); });
+  x.fillStyle = '#a9a9a9'; x.fillRect(0, 150, 120, 6); x.restore();
 }
 const WD = ['Pz', 'Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct'];
 const dayIso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -706,7 +746,7 @@ function weeks(p) {
   const m = noon(start); m.setDate(m.getDate() - (m.getDay() + 6) % 7);
   for (; m <= today; m.setDate(m.getDate() + 7)) {
     let avail = 0, n = 0;
-    for (let i = 0; i < 7; i++) { const d = new Date(m); d.setDate(d.getDate() + i); const k = dayIso(d); if (k >= dayIso(start)) avail++; if (ds.has(k)) n++; }
+    for (let i = 0; i < 7; i++) { const d = new Date(m); d.setDate(d.getDate() + i); const k = dayIso(d); if (k >= dayIso(start)) { avail++; if (ds.has(k)) n++; } }
     const target = Math.max(1, Math.min(p.goal || 7, avail));
     out.push({ n, target, ok: n >= target });
   }
@@ -728,15 +768,22 @@ async function loadPlans() {
     const today = new Date(); today.setHours(12);
     const days14 = Array.from({ length: 14 }, (_, i) => { const d = new Date(today); d.setDate(d.getDate() - 13 + i); return d; });
     PLANS = list;
+    list.sort((a, b) => sleeping(a) - sleeping(b));
     const cond = await conditions(list.filter(p => p.city && OUTDOOR.includes(p.cat)).map(p => p.city));
     $('plans').innerHTML = list.map(p => {
       const ds = p.days || [], bs = p.bdays || [], pr = progress(p), cur = pr.cur;
+      const sd = startDay(p), zz = sleeping(p), wk7 = (() => { const d = new Date(today); d.setDate(d.getDate() - 6); return iso(d); })();
       const cells = days14.map(d => { const k = iso(d), on = ds.includes(k), b = bs.includes(k), t = k === iso(today);
+        if (k < sd || k < wk7) return `<span class="day pre${on ? ' on' : ''}" title="${k < sd ? 'Diriltmeden önce' : 'Sadece son 7 gün işaretlenebilir'}"><small>${WD[d.getDay()]}</small>${d.getDate()}</span>`;
         return `<button type="button" class="day${on ? ' on' : ''}${b ? ' bd' : ''}${t ? ' today' : ''}" data-plan="${esc(p.id)}" data-day="${k}" aria-pressed="${on}" aria-label="${d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' })}${b ? ', B planı yapıldı' : on ? ', yapıldı' : ''}"><small>${WD[d.getDay()]}</small>${d.getDate()}</button>`; }).join('');
-      const n = brokenN(p), left = PIECES - n;
-      const br = `<div class="wk brk"><div><span>${left ? 'Mezarı kırmana' : 'Mezar kırıldı'}</span><b>${left ? left + ' görev günü' : '21 / 21'}</b></div><i><u style="width:${Math.round(n / PIECES * 100)}%"></u></i><small>${left ? n + ' / 21 parça kırıldı. Her işaretlediğin gün bir parça düşer.' : '21 görev gününü tamamladın, temeli attın.'}</small></div>`;
+      const n = brokenN(p), c = Math.min(counted(p), need(p)), left = need(p) - c;
+      const br = `<div class="wk brk"><div><span>${left ? 'Mezarı kırmana' : 'Mezar kırıldı'}</span><b>${left ? left + ' görev günü' : c + ' / ' + need(p)}</b></div><i><u style="width:${Math.round(n / PIECES * 100)}%"></u></i><small>${left ? c + ' / ' + need(p) + ' görev günü tamamlandı. Haftada hedefinden fazlası sayılmaz.' : need(p) + ' görev gününü tamamladın, temeli attın.'}</small></div>`;
       const wk = `<div class="wk"><div><span>Bu hafta</span><b>${cur.n > cur.target ? cur.n + ' gün, hedef ' + cur.target : cur.n + ' / ' + cur.target + ' gün'}</b></div><i><u style="width:${Math.min(100, Math.round(cur.n / cur.target * 100))}%"></u></i><small>${cur.ok ? 'Haftalık hedefini tutturdun.' : (cur.target - cur.n) + ' gün daha işaretlersen haftalık hedefini tutturursun.'}${pr.streak ? ' ' + pr.streak + ' hafta üst üste hedefinde kaldın.' : ''}${bs.length ? ' ' + bs.length + ' gün B planıyla.' : ''}</small></div>`;
-      return `<li><div class="ph"><div><b>${esc(p.title || '')}</b><span>${esc(p.step)}</span><span class="pb">Hedef: ${goalText(p.goal).toLocaleLowerCase('tr')}</span>${p.planB ? `<span class="pb">B planı: ${esc(p.planB)}</span>` : ''}${br}</div><div class="pst">${graveSvg(p)}<button type="button" class="shp" data-share="${esc(p.id)}">Paylaş</button></div></div>${condHtml(p, cond, iso(today))}${wk}<div class="days" role="group" aria-label="Son 14 gün">${cells}</div></li>`;
+      const w = weeks(p), prev = w[w.length - 2];
+      const miss = !zz && !p.brokenAt && prev && !prev.ok && p.goal > 1 ? `<p class="miss">Geçen hafta olmadı, sorun değil; ilerlemen yerinde. İstersen <button type="button" data-op="goal-open" data-plan="${esc(p.id)}">hedefini küçült</button>.</p>` : '';
+      const sleepNote = zz ? `<p class="miss zz">Bu plan uykuda: 14 gündür işaret yok. İlerlemen yerinde. <button type="button" data-op="wake" data-plan="${esc(p.id)}">Uyandır</button></p>` : '';
+      const tools = `<div class="pact"><button type="button" data-op="goal-open" data-plan="${esc(p.id)}">Hedefi değiştir</button><button type="button" data-op="abandon-ask" data-plan="${esc(p.id)}">Bu planı bırak</button></div><div class="gedit" hidden>${GOALS.map(x => `<button type="button" data-op="goal" data-plan="${esc(p.id)}" data-goal="${x[0]}" aria-pressed="${x[0] === p.goal}">${x[1].replace('Haftada ', '')}</button>`).join('')}<small>Gereken görev günü yeni hedefe göre hesaplanır, yaptığın günler kaybolmaz.</small></div><div class="aconf" hidden><span>Plan kapanır ve mezar yeniden gömülür. İstersen sonra sıfırdan diriltebilirsin.</span><button type="button" data-op="abandon" data-plan="${esc(p.id)}">Evet, bırak</button><button type="button" data-op="abandon-no">Vazgeç</button></div>`;
+      return `<li class="${zz ? 'sleep' : ''}${p.brokenAt ? ' brkn' : ''}"><div class="ph"><div><b>${esc(p.title || '')}</b><span>${esc(p.step)}</span><span class="pb">Hedef: ${goalText(p.goal).toLocaleLowerCase('tr')}</span>${p.planB ? `<span class="pb">B planı: ${esc(p.planB)}</span>` : ''}${br}</div><div class="pst">${graveSvg(p)}<button type="button" class="shp" data-share="${esc(p.id)}">Paylaş</button></div></div>${sleepNote}${miss}${zz ? '' : condHtml(p, cond, iso(today))}${wk}<div class="days" role="group" aria-label="Son 14 gün">${cells}</div>${tools}</li>`;
     }).join('') + (Object.values(cond).some(c => c && (c.weather || c.holiday)) ? '<li class="src">Hava: Open-Meteo. Resmî tatiller: Nager.Date.</li>' : '');
     const active = list.filter(p => (p.days || []).length).length;
     const broken = list.filter(p => brokenN(p) >= PIECES).length;
@@ -785,11 +832,7 @@ async function revivalImage(p) {
   x.textAlign = 'left'; x.fillStyle = '#d3c8e6'; x.font = '700 36px Nunito, sans-serif'; x.fillText(done ? 'Mezarı kırdım' : 'Mezardan çıktı', 90, 170);
   x.fillStyle = '#f3ecff'; x.font = '800 84px "Baloo 2", sans-serif'; let y = wrapText(x, p.title || '', 90, 270, 760, 88, 2);
   x.fillStyle = '#d3c8e6'; x.font = '600 34px Nunito, sans-serif'; y = wrapText(x, 'İlk adım: ' + p.step, 90, y + 20, 880, 44, 2);
-  const gx = 700, gy = y + 10, sc = 2.4, gone = new Set(pieceOrder(p.id).slice(0, n));
-  x.save(); x.translate(gx, gy); x.scale(sc, sc); x.setLineDash([4, 4]); x.strokeStyle = '#4a4266'; x.lineWidth = 1.5; x.stroke(new Path2D(ARCH)); x.setLineDash([]);
-  x.save(); x.clip(new Path2D(ARCH)); x.fillStyle = PASTEL[hue(p.graveId || p.id)]; x.strokeStyle = '#2a2541'; x.lineWidth = 2;
-  for (let i = 0; i < PIECES; i++) if (!gone.has(i)) { const c = cellOf(i); x.fillRect(c[0], c[1], c[2], c[3]); x.strokeRect(c[0], c[1], c[2], c[3]); }
-  x.restore(); x.fillStyle = SIDE[hue(p.graveId || p.id)]; SHARDS.slice(0, done ? 6 : Math.ceil(n / 5)).forEach(d => x.fill(new Path2D(d))); x.fillStyle = '#a9a9a9'; x.fillRect(0, 150, 120, 6); x.restore();
+  drawGrave(x, p, 700, y + 10, 2.4);
   x.fillStyle = '#ffa585'; x.font = '800 130px "Baloo 2", sans-serif'; x.fillText(done ? String(total) : n + ' / 21', 90, y + 150);
   x.fillStyle = '#f3ecff'; x.font = '700 36px Nunito, sans-serif'; x.fillText(done ? 'kırılmış mezar taşı' : 'parça kırıldı', 90, y + 205);
   x.fillStyle = '#b9aecb'; x.font = '600 30px Nunito, sans-serif'; x.fillText('Hedef: ' + goalText(p.goal).toLocaleLowerCase('tr'), 90, y + 255);
@@ -812,19 +855,33 @@ function shareGrave(g) {
   makeShare(g);
 }
 const DAY_MSGS = ['Bir parça daha düştü. Mezar seni tanımaya başladı.', 'Bugünü kurtardın. Ertelemeye bir gün daha geri adım attırdın.', 'Küçük bir gün gibi görünüyor ama taş öyle düşünmüyor.', 'Yaptın. Gerisi yarının işi.', 'Taş biraz daha çatladı.', 'Dün söz verdin, bugün tuttun.', 'Ertelemek kolaydı, sen zor olanı seçtin.', 'Bugün de geldin. Bu az şey değil.'];
-const MILESTONES = [[1, 'İlk parça düştü', 'Başlamak çoğu zaman en zor kısımdır. Sen başladın.'], [7, 'Üçte biri yerde', 'Yedi görev günü, taşın üçte birini kırdı.'], [11, 'Yarıyı geçtin', 'Mezar taşının yarısından fazlası yerde. Ritmini buldun.'], [20, 'Son bir parça kaldı', 'Bir görev günü daha ve mezar tamamen kırılıyor.']];
+const MILESTONES = [[1, 'İlk parça düştü', 'Başlamak çoğu zaman en zor kısımdır. Sen başladın.'], [7, 'Üçte biri yerde', 'Taşın üçte biri kırıldı. Böyle devam.'], [11, 'Yarıyı geçtin', 'Mezar taşının yarısından fazlası yerde. Ritmini buldun.'], [20, 'Son bir parça kaldı', 'Bir görev günü daha ve mezar tamamen kırılıyor.']];
 const CONFETTI = '<svg class="conf" viewBox="0 0 260 40" aria-hidden="true"><g fill="#d9ceff"><path d="M30 8l8-6 5 8Z"/><path d="M120 14l6-8 7 7Z"/><path d="M210 6l8-4 3 8Z"/></g><g fill="#ffa585"><path d="M70 24l6-5 4 6Z"/><path d="M170 28l7-4 3 6Z"/></g><g fill="#8fdcb4"><path d="M95 34l5-4 4 5Z"/><path d="M235 30l5-5 4 6Z"/></g></svg>';
 function milestone(big, title, text) {
   showModal(`<div class="cele">${CONFETTI}<p class="big">${esc(big)}</p><h3>${esc(title)}</h3><p>${esc(text)}</p><div class="shbtns"><button type="button" class="cta" id="ceOk">Devam</button></div></div>`);
   $('ceOk').addEventListener('click', closeModal); $('ceOk').focus();
 }
 function celebrate(p, total) {
-  showModal(`<div class="cele">${CONFETTI}${graveSvg(p, 110)}<h3>Mezarı kırdın</h3><p><b>${esc(p.title)}</b> için 21 görev gününü tamamladın ve temeli attın. Devam ettikçe daha da kolaylaşacak. Kırdığın mezar taşı: <b>${total}</b>.</p><div class="shbtns"><button type="button" class="cta" id="ceShare">Paylaş</button><button type="button" class="seemore" id="ceOk">Teşekkürler</button></div></div>`);
+  showModal(`<div class="cele">${CONFETTI}${graveSvg(p, 110)}<h3>Mezarı kırdın</h3><p><b>${esc(p.title)}</b> için ${need(p)} görev gününü tamamladın ve temeli attın. Devam ettikçe daha da kolaylaşacak. Kırdığın mezar taşı: <b>${total}</b>.</p><div class="shbtns"><button type="button" class="cta" id="ceShare">Paylaş</button><button type="button" class="seemore" id="ceOk">Teşekkürler</button></div></div>`);
   $('ceShare').addEventListener('click', () => shareRevival(p));
   $('ceOk').addEventListener('click', closeModal);
 }
 $('mine').addEventListener('click', e => { const b = e.target.closest('[data-gshare]'); if (!b) return; const g = MINE.find(x => x.id === b.dataset.gshare); if (g) shareGrave(g); });
 $('plans').addEventListener('click', async e => {
+  const op = e.target.closest('[data-op]');
+  if (op) {
+    const li = op.closest('li'), id = op.dataset.plan, o = op.dataset.op;
+    if (o === 'goal-open') { li.querySelector('.gedit').hidden = !li.querySelector('.gedit').hidden; li.querySelector('.aconf').hidden = true; return; }
+    if (o === 'abandon-ask') { li.querySelector('.aconf').hidden = false; li.querySelector('.gedit').hidden = true; return; }
+    if (o === 'abandon-no') { li.querySelector('.aconf').hidden = true; return; }
+    try {
+      if (o === 'goal') { await api('/api/revivals/' + encodeURIComponent(id) + '/goal', { goal: Number(op.dataset.goal) }); toast('Hedefin güncellendi. Yaptığın günler yerinde.'); }
+      if (o === 'wake') { await api('/api/revivals/' + encodeURIComponent(id) + '/wake', {}); toast('Uyandın. Kaldığın yerden devam.'); }
+      if (o === 'abandon') { await api('/api/revivals/' + encodeURIComponent(id) + '/abandon', {}); toast('Plan bırakıldı. Mezar yerinde; istediğin zaman yeniden diriltebilirsin.'); refresh(); }
+      await loadPlans(); loadAnalytics();
+    } catch (err) { toast(err.message); }
+    return;
+  }
   const s = e.target.closest('[data-share]'); if (s) { const p = PLANS.find(x => x.id === s.dataset.share); if (p) shareRevival(p); return; }
   const b = e.target.closest('[data-day]'); if (!b) return;
   b.disabled = true;
@@ -836,26 +893,35 @@ $('plans').addEventListener('click', async e => {
     const now = PLANS.find(y => y.id === b.dataset.plan);
     if (!on) { toast('Sorun değil, yarın yeniden denersin.'); return; }
     const was = before ? brokenN(before) : 0, n = now ? brokenN(now) : 0, cross = m => was < m && n >= m;
-    if (now && cross(PIECES)) { celebrate(now, PLANS.filter(q => brokenN(q) >= PIECES).length); return; }
-    const ms = MILESTONES.find(m => cross(m[0]));
-    if (now && ms) { milestone(ms[0] + ' / 21', ms[1], ms[2]); return; }
-    if (before && now && !progress(before).cur.ok && progress(now).cur.ok) { const c = progress(now).cur; milestone(c.n + ' gün', 'Haftalık hedefini tutturdun', 'Bu hafta ' + c.n + ' gün çalıştın. Kendine verdiğin sözü tuttun.'); return; }
+    if (now && before && !before.brokenAt && now.brokenAt && !seenMs(now.id + ':kirildi')) { celebrate(now, PLANS.filter(q => brokenN(q) >= PIECES).length); return; }
+    const ms = MILESTONES.find(m => cross(m[0]) && !seenMs(now.id + ':' + m[0]));
+    if (now && ms) { milestone(n + ' / 21', ms[1], ms[2]); return; }
+    if (before && now && !progress(before).cur.ok && progress(now).cur.ok && !seenMs(now.id + ':hafta:' + weeks(now).length)) { const c = progress(now).cur; milestone(c.n + ' gün', 'Haftalık hedefini tutturdun', 'Bu hafta ' + c.n + ' gün çalıştın. Kendine verdiğin sözü tuttun.'); return; }
     toast(b.dataset.b ? 'Hava bile durduramadı. B planı da sayılır.' : DAY_MSGS[n % DAY_MSGS.length]);
   } catch (err) { toast(err.message); b.disabled = false; }
 });
 const lastCity = () => { try { return localStorage.getItem('mezarlik-sehir') || ''; } catch (e) { return ''; } };
+function revivedHtml(p) {
+  return `<div class="revive"><h3>Bu işi zaten dirilttin</h3><p>${need(p)} görev gününden ${Math.min(counted(p), need(p))} tanesini tamamladın. Devam etmek için planına git.</p><button type="button" class="cta" id="rvGoPlan">Diriltme planıma git</button></div>`;
+}
 function openModal(id) {
   const g = all.find(x => x.id === id) || graves.find(x => x.id === id); if (!g) return;
   if (!openId) lastFocus = document.activeElement;
-  openId = id; $('mBody').innerHTML = stone(g) + `<form class="revive" id="rvForm"><h3>Dirilt: küçük bir adımla yeniden başla</h3><p>Ölüm sebebi "${esc(g.cause)}" ise şu 5 dakikalık ilk adım işe yarayabilir. İstersen değiştir.</p><input id="rvStep" maxlength="140" value="${esc(SUGGEST[g.cause] || SUGGEST['Diğer'])}" aria-label="İlk adım">${OUTDOOR.includes(g.cat) ? `<label for="rvB">Hava kötü olursa ne yaparsın? <small>(isteğe bağlı)</small></label><input id="rvB" maxlength="140" placeholder="Örn. Evde 15 dakika egzersiz videosu"><label for="rvCity">Şehrin <small>(hava durumu için)</small></label><select id="rvCity"><option value="">Seçmek istemiyorum</option>${CITIES.map(c => `<option${c === lastCity() ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select>` : ''}<button class="cta" type="submit" id="rvGo">Haftalık hedefimi seç</button><div class="goals" id="rvGoals" hidden role="group" aria-labelledby="rvGq"><h4 id="rvGq">Haftada kaç gün yapabilirsin?</h4>${GOALS.map(x => `<button type="button" data-goal="${x[0]}"><b>${x[1]}</b><small>${x[2]}</small></button>`).join('')}<p>Her işaretlediğin gün mezar taşından bir parça kırar; 21 görev gününde mezar tamamen kırılır. Seçince iş dirilir.</p></div></form><div class="share"><button type="button" class="seemore" id="shBtn">Paylaşılabilir görsel oluştur</button><div id="shOut"></div></div>`;
+  const had = PLANS.find(p => p.graveId === id);
+  if (had) { openId = id; $('mBody').innerHTML = stone(g) + revivedHtml(had) + `<div class="share"><button type="button" class="seemore" id="shBtn">Paylaşılabilir görsel oluştur</button><div id="shOut"></div></div>`; $('shBtn').addEventListener('click', () => makeShare(g)); $('rvGoPlan').addEventListener('click', () => { closeModal(); showTab('planlar'); }); $('modal').hidden = false; document.body.style.overflow = 'hidden'; $('mClose').focus(); return; }
+  openId = id; $('mBody').innerHTML = stone(g) + `<form class="revive" id="rvForm" novalidate><h3>Dirilt: küçük bir adımla yeniden başla</h3><label for="rvStep">İlk adımın ne olsun?</label><input id="rvStep" maxlength="140" placeholder="Örn. Her akşam 20 dakika yürüyüş"><p class="sug">Öneri: <button type="button" id="rvSug">${esc(SUGGEST[g.cause] || SUGGEST['Diğer'])}</button> <small>(dokununca yazılır)</small></p>${OUTDOOR.includes(g.cat) ? `<label for="rvB">Hava kötü olursa ne yaparsın? <small>(isteğe bağlı)</small></label><input id="rvB" maxlength="140" placeholder="Örn. Evde 15 dakika egzersiz videosu"><label for="rvCity">Şehrin <small>(hava durumu için)</small></label><select id="rvCity"><option value="">Seçmek istemiyorum</option>${CITIES.map(c => `<option${c === lastCity() ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select>` : ''}<div class="goals" id="rvGoals" role="radiogroup" aria-labelledby="rvGq"><h4 id="rvGq">Haftada kaç gün yapabilirsin?</h4><div class="gg">${GOALS.map(x => `<button type="button" role="radio" aria-checked="false" data-goal="${x[0]}"><b>${x[1].replace('Haftada ', '')}</b><small>${x[2]}</small></button>`).join('')}</div><p>Mezar, hedefine göre üç haftada kırılır: haftada hedeflediğin kadar gün işaretlemen yeter.</p></div><p class="err" id="rvErr" role="alert"></p><button class="cta" type="submit">Diriltiyorum</button></form><div class="share"><button type="button" class="seemore" id="shBtn">Paylaşılabilir görsel oluştur</button><div id="shOut"></div></div>`;
   $('shBtn').addEventListener('click', () => makeShare(g));
-  $('rvForm').addEventListener('submit', ev => {
-    ev.preventDefault();
-    if ($('rvStep').value.trim().length < 3) { toast('İlk adımı yaz.'); $('rvStep').focus(); return; }
-    $('rvGo').hidden = true; $('rvGoals').hidden = false; $('rvGoals').querySelector('button').focus();
-  });
-  $('rvGoals').addEventListener('click', async ev => {
+  $('rvSug').addEventListener('click', () => { $('rvStep').value = $('rvSug').textContent; $('rvErr').textContent = ''; $('rvStep').focus(); });
+  $('rvStep').addEventListener('input', () => { $('rvErr').textContent = ''; });
+  $('rvGoals').addEventListener('click', ev => {
     const gb = ev.target.closest('[data-goal]'); if (!gb) return;
+    $('rvGoals').querySelectorAll('[data-goal]').forEach(x => x.setAttribute('aria-checked', x === gb ? 'true' : 'false')); $('rvErr').textContent = '';
+  });
+  $('rvForm').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const gb = $('rvGoals').querySelector('[aria-checked="true"]');
+    if ($('rvStep').value.trim().length < 3) { $('rvErr').textContent = 'İlk adımını yaz ya da öneriye dokun.'; $('rvStep').focus(); return; }
+    if (!gb) { $('rvErr').textContent = 'Haftada kaç gün yapabileceğini seç.'; $('rvGoals').querySelector('button').focus(); return; }
     const city = $('rvCity') ? $('rvCity').value : '';
     if (city) try { localStorage.setItem('mezarlik-sehir', city); } catch (e) {}
     try { await api('/api/graves/' + encodeURIComponent(id) + '/revive', { step: $('rvStep').value, planB: $('rvB') ? $('rvB').value : '', city, goal: Number(gb.dataset.goal) }); toast('Yeniden başladın. En zor kısım buydu. İlk adımın "Diriltme planlarım" bölümünde.'); closeModal(); loadPlans(); refresh(); showTab('planlar'); }
@@ -903,6 +969,28 @@ $('gom').addEventListener('submit', async e => {
   $('fBtn').disabled = false; $('fBtn').textContent = 'Toprağa ver';
 });
 
+
+const QUOTES = [
+  ['Erteleyip dururken hayat akıp gidiyor.', 'Seneca, Lucilius\'a Mektuplar'],
+  ['Yaşamanın en büyük engeli beklemektir: yarına bel bağlar, bugünü kaybeder.', 'Seneca, Hayatın Kısalığı Üzerine'],
+  ['Zor olduğu için cesaret edemiyor değiliz; cesaret edemediğimiz için zor oluyor.', 'Seneca, Lucilius\'a Mektuplar'],
+  ['Bin millik yolculuk tek bir adımla başlar.', 'Lao Tzu, Tao Te Ching'],
+  ['Yarın yapacak bir işin mi var? Onu bugün yap.', 'Benjamin Franklin, Poor Richard\'s Almanack'],
+  ['Hedeflerinin seviyesine yükselmezsin, sistemlerinin seviyesine düşersin.', 'James Clear, Atomik Alışkanlıklar'],
+  ['Attığın her adım, olmak istediğin kişi için verilmiş bir oydur.', 'James Clear, Atomik Alışkanlıklar'],
+  ['Günlerimizi nasıl geçirdiğimiz, elbette hayatımızı nasıl geçirdiğimizdir.', 'Annie Dillard, Yazma Hayatı'],
+  ['Kuş kuş, dostum. Her şeyi kuş kuş ele al.', 'Anne Lamott, Kuş Kuş'],
+  ['En iyi, iyinin düşmanıdır.', 'Voltaire'],
+  ['İyi bir insanın nasıl olması gerektiğini tartışmayı bırak; öyle ol.', 'Marcus Aurelius, Kendime Düşünceler'],
+  ['Önce ne olmak istediğini kendine söyle, sonra yapman gerekeni yap.', 'Epiktetos, Söylevler'],
+  ['Biz, tekrar tekrar yaptığımız şeyiz. Mükemmellik bir eylem değil, alışkanlıktır.', 'Will Durant, Aristoteles\'i yorumlarken'],
+  ['Damlaya damlaya göl olur.', 'Türk atasözü'],
+  ['Bugünün işini yarına bırakma.', 'Türk atasözü'],
+  ['İşleyen demir ışıldar.', 'Türk atasözü'],
+  ['Az olsun, öz olsun.', 'Türk atasözü'],
+  ['Sabır acıdır, meyvesi tatlıdır.', 'Türk atasözü']
+];
+(() => { const d = new Date(), day = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5), q = QUOTES[(day + d.getFullYear()) % QUOTES.length]; $('qText').textContent = '“' + q[0] + '”'; $('qSrc').textContent = q[1] + ', günün sözü'; $('quote').hidden = false; })();
 
 // başlat
 api('/api/meta').then(m => {
@@ -954,6 +1042,8 @@ function storyStone(x, g, i, sx, sy, w, h) {
   x.font = '700 22px Nunito, sans-serif'; x.fillStyle = '#5d5068'; x.fillText(g.kind === 'failed' ? 'Denendi, olmadı' : 'Yarım kaldı', cx, sy + h - 22);
 }
 $('igStory').addEventListener('click', async () => {
+  if ($('igOut').innerHTML.trim()) { $('igOut').innerHTML = ''; $('igStory').setAttribute('aria-expanded', 'false'); return; }
+  $('igStory').setAttribute('aria-expanded', 'true');
   let st = {}; try { st = await api('/api/stats'); } catch (e) {}
   try { await document.fonts.load('700 100px "Grenze Gotisch"', 'Erteleme Mezarlığı'); } catch (e) {}
   let my = { graves: [], revivals: [] }; try { my = await api('/api/mine'); } catch (e) {}
