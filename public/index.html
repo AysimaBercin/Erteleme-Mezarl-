@@ -39,17 +39,18 @@ button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--flame);outline-offset:2px}
 .top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:10px max(5vw,16px);background:var(--card);border-bottom:2px solid var(--line);font-weight:700}
 .top a{color:var(--ink);text-decoration:none;min-height:32px;display:inline-flex;align-items:center}.top .brand{font-family:'Baloo 2',sans-serif;font-size:14px;margin-right:auto}
-.balance{background:color-mix(in srgb,var(--flame) 20%,var(--card));padding:8px 14px;border-radius:999px}
+.balance{background:color-mix(in srgb,var(--flame) 20%,var(--card));padding:6px 12px;border-radius:8px;font-size:13px}
 /* karşılama */
 .hero{background:linear-gradient(#1a1430,#2b2150 55%,#3a2c5e);padding-bottom:0;color:#f3ecff}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:stretch}
 .hero h1{font-family:'Grenze Gotisch',serif;font-weight:700;letter-spacing:.5px;font-size:clamp(36px,7vw,58px);line-height:1.05;color:#f3ecff;text-shadow:0 2px 0 #120d22,0 0 18px rgba(201,184,255,.35)}
 .hero .quote{margin:10px 0 0;border-left:2px solid var(--flame);padding:2px 0 2px 12px;max-width:34em}.hero .quote blockquote{margin:0;font:italic 600 18px/1.35 "Cormorant Garamond",serif;color:#f3ecff}.hero .quote figcaption{margin-top:3px;font-size:12px;color:#b9aecb}
 .hero p.lead{font-size:15px;max-width:34em;color:#d3c8e6;margin:12px 0 18px}
+.howto{margin:0 0 20px;max-width:34em}.howto h2{font-size:17px;color:#f3ecff;margin:0 0 6px}.howto ol{margin:0;padding-left:20px;font-size:13px;line-height:1.55;color:#d3c8e6}.howto li{padding-left:2px}.howto b{color:#f3ecff}
 .steps{list-style:none;padding:0;margin:0 0 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:12px;color:var(--mut)}
 .steps li{background:var(--card);border-radius:16px;padding:10px 12px;box-shadow:0 3px 0 var(--line)}
 .steps b{display:block;font-family:'Baloo 2',sans-serif;color:var(--ink);font-size:13px}
-.cta{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 16px;border-radius:999px;border:0;background:var(--peach);color:var(--accent-ink);font-weight:700;cursor:pointer;text-decoration:none;margin-bottom:22px;box-shadow:0 4px 0 #e9967a}
+.cta{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 16px;border-radius:8px;border:0;background:var(--peach);color:var(--accent-ink);font-weight:700;cursor:pointer;text-decoration:none;margin-bottom:22px;box-shadow:0 4px 0 #e9967a}
 .cta:active{transform:translateY(2px);box-shadow:0 2px 0 #e9967a}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:clamp(28px,4vw,56px)}
 .stats div{color:var(--ink);background:var(--card);border-radius:16px;padding:12px 14px;box-shadow:0 3px 0 var(--line)}
@@ -72,6 +73,7 @@ textarea{resize:vertical;min-height:54px}.row2{display:grid;grid-template-column
 .kind input{position:absolute;opacity:0;width:1px;height:1px}
 .kind label:has(input:checked){border-color:var(--lav);background:color-mix(in srgb,var(--lav) 25%,var(--card))}
 .kind label:has(input:focus-visible){outline:3px solid var(--flame)}
+.fhint{font-size:12px;color:var(--mut);margin:-4px 0 8px}.opt{font-weight:400;color:var(--mut)}
 .kvkk{font-size:12px;color:var(--mut);margin:6px 0 0;line-height:1.4}
 .err{color:#d9443a;font-size:12px;min-height:1.4em;margin:8px 0 0}
 .panel .cta{width:100%;justify-content:center;margin:10px 0 4px}
@@ -102,8 +104,8 @@ textarea{resize:vertical;min-height:54px}.row2{display:grid;grid-template-column
 .tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.55);color:#3b2f4a;margin-top:6px}
 .lesson{font-size:12px;text-align:left;background:rgba(255,255,255,.5);border-radius:12px;padding:8px 12px;margin:0 0 10px}
 .lesson b{font-family:'Baloo 2',sans-serif;font-size:12px;display:block;color:#2e7d4f}
-.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.acts button{display:flex;flex-direction:column;align-items:center;gap:1px;min-height:40px;border:0;background:var(--card);border-radius:14px;cursor:pointer;font-size:12px;font-weight:600;padding:6px 2px;box-shadow:0 3px 0 var(--line)}
+.acts{display:grid;grid-template-columns:1fr;gap:6px}
+.acts button{display:flex;flex-direction:row;justify-content:center;align-items:center;gap:6px;min-height:36px;border:0;background:var(--card);border-radius:8px;cursor:pointer;font-size:12px;font-weight:600;padding:6px 2px;box-shadow:0 3px 0 var(--line)}
 .acts button b{font-size:12px}.acts button svg{width:20px;height:20px}
 .acts button[aria-pressed=true]{background:color-mix(in srgb,var(--flame) 22%,var(--card))}
 .acts .fl[aria-pressed=true]{background:color-mix(in srgb,var(--moss) 25%,var(--card))}
@@ -209,7 +211,7 @@ textarea{resize:vertical;min-height:54px}.row2{display:grid;grid-template-column
 /* sıralama ve ekip */
 .board{padding:0}.board .head{padding:clamp(20px,3vw,40px) max(5vw,16px) 0;background:var(--sky1);display:flex;flex-wrap:wrap;gap:10px 28px;align-items:end;justify-content:space-between}
 .board h2{font-size:clamp(28px,4vw,40px)}.board .head p{margin:4px 0 0;color:var(--mut)}
-.rules{display:flex;gap:8px;flex-wrap:wrap;font-size:12px}.rules span{background:var(--card);border-radius:12px;padding:6px 10px;box-shadow:0 2px 0 var(--line)}
+.board .head p.rules{font-size:12px;color:var(--mut);margin-top:4px}
 .board .empty,#grid .empty{grid-column:1/-1}.yard:has(.empty){min-height:0}.field:has(.yard .empty){min-height:340px}.ae{color:var(--mut);font-size:13px;margin:8px 0 0}
 .field{position:relative;overflow-x:clip;background:linear-gradient(var(--sky1),var(--sky2) 90px,var(--g1) 90px,var(--g2));padding:110px max(4vw,12px) 50px;min-height:70vh}
 .field::before{content:"";position:absolute;inset:90px 0 0;background:radial-gradient(circle at 20% 30%,rgba(255,255,255,.12) 0 2px,transparent 3px) 0 0/38px 30px;pointer-events:none}
@@ -242,8 +244,8 @@ textarea{resize:vertical;min-height:54px}.row2{display:grid;grid-template-column
 .glow{position:absolute;inset:auto 0 18px;height:60px;background:radial-gradient(ellipse at 50% 80%,rgba(255,170,90,.55),transparent 70%);pointer-events:none;opacity:0;transition:opacity .4s}
 .lit .glow{opacity:1}
 .detail{background:var(--card);border-top:2px solid var(--line);padding:14px max(5vw,16px);display:flex;gap:10px 24px;flex-wrap:wrap;align-items:center}
-.detail h2{font-size:16px}.detail p{margin:2px 0 0;color:var(--mut);font-style:italic}.detail .grow{flex:1 1 260px}
-.btn{min-height:34px;padding:0 16px;border:0;border-radius:999px;background:#ffb59a;color:#3b2f4a;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #e9967a}
+.detail h3{font-size:17px;margin:0 0 4px}.detail p{margin:2px 0 0;color:var(--mut);font-size:13px}.detail p b{color:var(--ink);font-weight:700}.detail .grow{flex:1 1 260px}.dside{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--mut)}
+.btn{min-height:34px;padding:0 16px;border:0;border-radius:8px;background:#ffb59a;color:#3b2f4a;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #e9967a}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .team h2{font-size:clamp(28px,4vw,40px);margin-bottom:14px}
 .team .people{display:flex;flex-wrap:wrap;gap:16px}
@@ -251,10 +253,12 @@ textarea{resize:vertical;min-height:54px}.row2{display:grid;grid-template-column
 .person b{font:800 16px 'Baloo 2',sans-serif;display:block}.person span{color:var(--mut)}
 footer{padding:26px max(5vw,16px);font-size:12px;color:var(--mut);text-align:center}
 .modal{position:fixed;inset:0;z-index:20;background:rgba(12,9,24,.8);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px;overflow-y:auto}.modal[hidden]{display:none}
-.mbox{position:relative;width:min(440px,100%);animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
-.mbox .stone{padding:30px 34px 22px 26px}.mbox .stone h3{font-size:26px}.mbox .stone blockquote{font-size:18px}.mbox .face{transform:scale(1.4);margin-bottom:12px}
-.mbox .dates,.mbox .stone .meta,.mbox .lesson{font-size:15px}.mbox .base{margin-bottom:12px}.mbox .acts button{font-size:13px;min-height:50px}
+.mbox{position:relative;width:min(380px,100%);animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
+.mbox .stone{padding:22px 26px 14px 20px;border-radius:110px 110px 0 0}.mbox .stone h3{font-size:18px;line-height:1.2}.mbox .stone blockquote{font-size:14px;margin:6px 0}.mbox .face{transform:scale(1);margin-bottom:2px}
+.mbox .dates,.mbox .stone .meta,.mbox .age,.mbox .rip{font-size:12px}.mbox .lesson{font-size:12px;padding:6px 10px;margin-bottom:6px}.mbox .tag{font-size:11px}.mbox .rv{font-size:11px}.mbox .base{height:16px;border-top-width:5px;margin-bottom:8px}.mbox .base svg{height:30px}
+.mbox .acts button{font-size:13px;min-height:36px}.mbox .revive{padding:12px 14px}.mbox .revive h3{font-size:15px}.mbox .revive label,.mbox .goals h4{font-size:13px}.mbox .gg button{padding:6px 8px}.mbox .gg b{font-size:13px}.mbox .gg small{font-size:11px}.mbox .sug{font-size:12px}
 .mclose{position:absolute;top:-12px;right:-6px;z-index:3;width:40px;height:40px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:24px;font-weight:800;cursor:pointer;box-shadow:0 3px 0 var(--line)}
+.ask{position:fixed;inset:0;z-index:25;background:rgba(12,9,24,.7);display:grid;place-items:center;padding:16px}.ask[hidden]{display:none}.askbox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;width:min(360px,100%)}.askbox h3{font-size:17px;margin:0 0 6px}.askbox p{font-size:13px;color:var(--mut);margin:0 0 14px;line-height:1.45}.askb{display:flex;justify-content:flex-end;gap:8px}.askb .seemore{margin:0;min-height:34px;border-radius:8px}
 .toast{position:fixed;left:50%;bottom:20px;z-index:30;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:9}
 .toast.on{opacity:1}
 @media(max-width:900px){main .wrap,.hero .wrap{grid-template-columns:minmax(0,1fr)}.scene{height:auto;max-height:420px}}
@@ -262,14 +266,19 @@ footer{padding:26px max(5vw,16px);font-size:12px;color:var(--mut);text-align:cen
 </style>
 </head>
 <body>
-<nav class="top"><a href="/" class="brand">Erteleme Mezarlığı</a><span class="balance" title="Her iş gömdüğünde 2 mum kazanırsın">Mum hakkın: <b id="bal">–</b></span></nav>
+<nav class="top"><a href="/" class="brand">Erteleme Mezarlığı</a><span class="balance" title="Başta 1 mum hakkın var. Bir işi dirilttiğinde 3 mum kazanırsın.">Mum hakkın: <b id="bal">–</b></span></nav>
 <header class="band hero">
   <div class="wrap">
     <div>
       <h1>Erteleme Mezarlığı</h1>
       <figure class="quote" id="quote" hidden><blockquote id="qText"></blockquote><figcaption id="qSrc"></figcaption></figure>
-      <p class="lead">Erteleme çoğu zaman yarım kalan işlerin suçluluğuyla büyür. Burada yarım bıraktığın ya da denediğin ama sonuç alamadığın işi sevgiyle uğurluyorsun: sebebini adlandırıyor, dersini yazıyor, yükünden kurtuluyorsun. Herkesin sebepleri bir araya gelince ertelemenin gerçek nedenleri görünür oluyor.</p>
-      <ol class="steps"><li><b>Göm</b>Yarım kalanı ya da olmayanı kabul et.</li><li><b>Adlandır</b>Seni durduran sebebi seç.</li><li><b>Ders çıkar</b>Bir dahakine neyi farklı yapacağını yaz.</li></ol>
+      <p class="lead">Yarım bıraktığın ya da denediğin ama sonuç alamadığın işi burada uğurla, sebebini adlandır, dersini çıkar ve hazır olunca küçük bir adımla yeniden başla.</p>
+      <div class="howto"><h2>Nasıl kullanılır?</h2><ol>
+        <li><b>Göm:</b> Yarım kalan işini, sebebini ve çıkardığın dersi yaz.</li>
+        <li><b>Dirilt:</b> Bir mezar taşına dokun, küçük bir ilk adım ve haftalık hedef seç.</li>
+        <li><b>Takip et:</b> “Diriltme planlarım” bölümünde çalıştığın günleri işaretle.</li>
+        <li><b>Mum yak:</b> Başta 1 mum hakkın var, her diriltmede 3 mum kazanırsın.</li>
+      </ol></div>
       <a class="cta" href="#gom">Bir işimi uğurlayıp ders çıkarmak istiyorum</a>
       <div class="stats" aria-live="polite">
         <div><b id="sGraves">–</b><span>uğurlanan iş</span></div>
@@ -322,17 +331,19 @@ footer{padding:26px max(5vw,16px);font-size:12px;color:var(--mut);text-align:cen
       <label for="fTitle">Neyi gömüyorsun? <span class="count" id="cTitle">0/60</span></label>
       <input id="fTitle" maxlength="60" placeholder="Örn. Her gün 10.000 adım ya da staj başvurusu" required>
       <div class="row2">
-        <div><label for="fCat">Kategori</label><select id="fCat"></select></div>
+        <div><label for="fCat">Kategori</label><select id="fCat"></select><input id="fCatOther" maxlength="24" placeholder="Kategorini yaz" aria-label="Kendi kategorin" hidden style="margin-top:6px"></div>
         <div><label for="fCause">Ölüm sebebi</label><select id="fCause"></select></div>
       </div>
       <div class="row2">
         <div><label for="fBorn">Başladığın gün</label><input id="fBorn" type="date"></div>
         <div><label for="fDied">Bıraktığın gün</label><input id="fDied" type="date"></div>
       </div>
-      <label for="fEpi">Mezar taşı yazısı <span class="count" id="cEpi">0/120</span></label>
-      <textarea id="fEpi" maxlength="120" placeholder="Örn. Pazartesi başlayacaktı. Hangi pazartesi olduğunu söylemedi." required></textarea>
-      <label for="fLes">Bu mezardan çıkardığım ders <span class="count" id="cLes">0/120</span></label>
+      <label for="fEpi">Mezar taşı yazısı <small class="opt">(isteğe bağlı)</small> <span class="count" id="cEpi">0/120</span></label>
+      <textarea id="fEpi" maxlength="120" placeholder="Örn. Pazartesi başlayacaktı. Hangi pazartesi olduğunu söylemedi."></textarea>
+      <p class="fhint">Boş bırakırsan taşa “Bir gün başlanacaktı.” yazılır.</p>
+      <label for="fLes">Bu mezardan çıkardığım ders <small class="opt">(isteğe bağlı)</small> <span class="count" id="cLes">0/120</span></label>
       <textarea id="fLes" maxlength="120" placeholder="Örn. Hedefi küçültüp her gün 10 dakikayla başlamalıydım."></textarea>
+      <p class="fhint">Boş bırakırsan taşta ders bölümü görünmez. Gri yazılar yalnızca örnektir, kaydedilmez.</p>
       <label for="fBy">İsim veya rumuz (isteğe bağlı)</label>
       <input id="fBy" maxlength="30" placeholder="Boş bırakırsan mezar taşında isim görünmez" autocomplete="off">
       <p class="kvkk">Gerçek adını yazmak zorunda değilsin, rumuz öneririz. Telefon, e-posta, okul numarası gibi kişisel bilgi yazma. Hesap yok; sadece yazdıkların ve tarayıcına atanan rastgele bir mum kimliği saklanır. <a href="/gizlilik">Aydınlatma metni</a></p>
@@ -445,16 +456,15 @@ footer{padding:26px max(5vw,16px);font-size:12px;color:var(--mut);text-align:cen
 </section>
 
 <section class="board tabp" data-panel="gom" id="buyuk" aria-labelledby="hBoard">
-  <div class="head"><div><h2 id="hBoard">Büyük mezarlık</h2><p>Yukarıda uğurlanan her iş burada canlı olarak yerini alır. Bir mezar taşına dokun, önüne mum yak.</p></div>
-    <div class="rules"><span>Başta 1 mum hakkın var</span><span>Her gömdüğün iş: +2 mum</span><span>Her mum: 1 hak</span></div></div>
+  <div class="head"><div><h2 id="hBoard">Büyük mezarlık</h2><p>Gömülen her iş burada yerini alır. Bir taşa dokun, ayrıntısını gör ve mum yak.</p><p class="rules">Mum hakkı: başta 1, her diriltmede +3.</p></div></div>
   <div class="field">
     <svg class="hill" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60Q300 0 600 40T1200 30V80H0Z" fill="var(--g1)"/></svg>
     <div class="deco0" id="deco0" aria-hidden="true"></div><div class="deco" id="deco" aria-hidden="true"></div>
     <div class="yard" id="yard"><div class="empty">Mezarlık kapısı açılıyor…</div></div>
   </div>
   <div class="detail" id="detail">
-    <div class="grow"><h2 id="dTitle">Bir mezar taşı seç</h2><p id="dText">Dokunduğun mezara mum yakılır. Mum hakkın bitince bir iş gömerek yenisini kazan.</p></div>
-    <button class="btn" id="dBtn" type="button" disabled>Mum yak</button>
+    <div class="grow"><h3 id="dTitle">Seçili mezar yok</h3><div id="dText"><p>Yukarıdan bir mezar taşına dokun; yazısı ve dersi burada görünür.</p></div></div>
+    <div class="dside"><span id="dCount"></span><button class="btn" id="dBtn" type="button" disabled>Mum yak</button></div>
   </div>
 </section>
 
@@ -465,6 +475,7 @@ footer{padding:26px max(5vw,16px);font-size:12px;color:var(--mut);text-align:cen
 </details></div></section>
 <footer>Erteleme Mezarlığı · YZ destekli kodlama dersi projesi · Node.js + PostgreSQL · Burada kimse yargılanmaz. Uğurlanan her işten bir ders kalır.<br>Gizlilik: Üyelik ve kişisel veri istenmez. İsim alanı isteğe bağlıdır; mum hakkı için tarayıcına rastgele bir kimlik atanır, kötüye kullanımı önlemek için IP adresi yalnızca anlık olarak bellekte tutulur, kaydedilmez. <a href="/gizlilik">Gizlilik ve aydınlatma metni</a><br>Hava durumu: Open-Meteo. Resmî tatiller: Nager.Date.</footer>
 <div class="modal" id="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-label="Mezar taşı ayrıntısı"><button type="button" class="mclose" id="mClose" aria-label="Kapat">×</button><div id="mBody"></div></div></div>
+<div class="ask" id="ask" hidden><div class="askbox" role="alertdialog" aria-modal="true" aria-labelledby="askH" aria-describedby="askText"><h3 id="askH">İlk mumun</h3><p id="askText"></p><div class="askb"><button type="button" class="seemore" id="askNo">Vazgeç</button><button type="button" class="btn" id="askYes">Mumu yak</button></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -477,8 +488,8 @@ const ICON = {
   flower: '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="var(--moss)"><circle cx="12" cy="6" r="3.2"/><circle cx="7.5" cy="9.5" r="3.2"/><circle cx="16.5" cy="9.5" r="3.2"/><circle cx="9.5" cy="14" r="3.2"/><circle cx="14.5" cy="14" r="3.2"/></g><circle cx="12" cy="10.5" r="2.4" fill="#f2c94c"/><path d="M12 16v6" stroke="var(--moss)" stroke-width="2"/></svg>',
   metoo: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21V11l4-8c1.5 0 2.5 1 2.2 2.6L12.5 9H19a2 2 0 0 1 2 2.3l-1.3 7.5A2.6 2.6 0 0 1 17.2 21Z M3 11h3v10H3Z" fill="currentColor"/></svg>'
 };
-const LABEL = { candle: 'Mum yak', flower: 'Çiçek bırak', metoo: 'Ben de' };
-const FIELD = { candle: 'candles', flower: 'flowers', metoo: 'metoo' };
+const LABEL = { candle: 'Mum yak' };
+const FIELD = { candle: 'candles' };
 
 let showAll = false, graves = [], sort = 'new', seen = new Set(), first = true;
 let mine = {};
@@ -513,7 +524,7 @@ function stone(g) {
   const isNew = !first && !seen.has(g.id);
   const acts = Object.keys(FIELD).map(k => {
     const on = mine[g.id + k];
-    return `<button type="button" class="${k === 'flower' ? 'fl' : ''}" data-id="${esc(g.id)}" data-k="${k}" aria-pressed="${on ? 'true' : 'false'}" aria-label="${LABEL[k]}: ${g[FIELD[k]]}">${ICON[k]}<b>${Number(g[FIELD[k]]) || 0}</b><span class="al">${LABEL[k]}</span></button>`;
+    return `<button type="button" data-id="${esc(g.id)}" data-k="${k}" aria-pressed="${on ? 'true' : 'false'}" aria-label="${LABEL[k]}: ${Number(g[FIELD[k]]) || 0} mum yanıyor">${ICON[k]}<span class="al">${LABEL[k]}</span><b>${Number(g[FIELD[k]]) || 0}</b></button>`;
   }).join('');
   return `<article class="grave" data-id="${esc(g.id)}"><div class="stone c${hue(g.id)}${isNew ? ' new' : ''}">
     <div class="face" aria-hidden="true"><i></i><i></i><b></b><b></b><s></s></div>
@@ -548,7 +559,7 @@ async function loadGraves() {
     graves = await api('/api/graves?sort=' + sort + (cat ? '&cat=' + encodeURIComponent(cat) : ''));
     render();
     if (!deepDone && location.hash.startsWith('#m=')) { deepDone = true; const g = graves.find(x => x.id === decodeURIComponent(location.hash.slice(3))); if (g) shareGrave(g); }
-    $('sync').textContent = 'Canlı: her 15 saniyede yenileniyor · son güncelleme ' + new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    $('sync').textContent = '';
   } catch (e) { $('sync').textContent = 'Mezarlığa ulaşılamadı, tekrar deneniyor… (' + e.message + ')'; }
 }
 
@@ -597,20 +608,33 @@ function renderYard() {
 }
 function showDetail() {
   const g = all.find(x => x.id === sel); if (!g) return;
-  $('dTitle').textContent = g.title + ' · ' + (Number(g.candles) || 0) + ' mum';
-  $('dText').textContent = '“' + g.epitaph + '”' + (g.lesson ? '  Ders: ' + g.lesson : '');
+  $('dTitle').textContent = g.title;
+  $('dText').innerHTML = `<p><b>Mezar taşı yazısı:</b> “${esc(g.epitaph)}”</p>` + (g.lesson ? `<p><b>Çıkarılan ders:</b> ${esc(g.lesson)}</p>` : '');
+  $('dCount').textContent = (Number(g.candles) || 0) + ' mum yanıyor';
   $('dBtn').disabled = false;
 }
 function pick(id) { sel = id; showDetail(); renderYard(); openModal(id); }
+const NOMORE = 'Mum hakkın kalmadı. Bir işi dirilttiğinde 3 mum kazanırsın.';
+let firstAsked = false; try { firstAsked = !!localStorage.getItem('mezarlik-ilk-mum'); } catch (e) {}
+function askFirst(g) {
+  return new Promise(ok => {
+    const box = $('ask'); $('askText').textContent = '“' + g.title + '” mezarına mum yakmak istiyor musun? Başta yalnız 1 mum hakkın var. Bir işi dirilttiğinde 3 mum daha kazanırsın.';
+    box.hidden = false; $('askYes').focus();
+    const done = v => { box.hidden = true; $('askYes').onclick = $('askNo').onclick = null; ok(v); };
+    $('askYes').onclick = () => done(true); $('askNo').onclick = () => done(false);
+  });
+}
 async function lightCandle(id) {
   sel = id; showDetail();
-  if ($('bal').textContent === '0') { toast('Mum hakkın kalmadı. Bir iş gömerek 2 mum kazan.'); return; }
+  if ($('bal').textContent === '0') { toast(NOMORE); return; }
+  const tg = all.find(x => x.id === id) || graves.find(x => x.id === id);
+  if (!firstAsked && tg) { if (!(await askFirst(tg))) return; firstAsked = true; try { localStorage.setItem('mezarlik-ilk-mum', '1'); } catch (e) {} }
   try {
     const g = await api('/api/graves/' + encodeURIComponent(id) + '/candle', {});
     if (g.me) setBal(g.me.candles);
     all = all.map(x => x.id === id ? g : x); graves = graves.map(x => x.id === id ? g : x);
     justLit = id; renderYard(); showDetail(); render(); if (openId === id) openModal(id);
-    toast('Bir yabancının yasına ortak oldun. Kalan mum hakkın: ' + $('bal').textContent);
+    toast($('bal').textContent === '0' ? 'Mumun yandı. Mum hakkın bitti; bir işi dirilttiğinde 3 mum kazanırsın.' : 'Mumun yandı. Kalan mum hakkın: ' + $('bal').textContent);
   } catch (e) { if (/kalmadı/.test(e.message)) setBal(0); toast(e.message); }
 }
 $('yard').addEventListener('click', e => { const l = e.target.closest('[data-light]'); if (l) { e.stopPropagation(); lightCandle(l.dataset.light); return; } const b = e.target.closest('.g'); if (b) pick(b.dataset.id); });
@@ -633,6 +657,7 @@ function refresh() { loadGraves(); loadStats(); loadAnalytics(); }
 async function onAct(e) {
   const b = e.target.closest('button[data-k]'); if (!b) return;
   const id = b.dataset.id, k = b.dataset.k;
+  if (k === 'candle') { b.disabled = true; await lightCandle(id); b.disabled = false; return; }
   if (k !== 'candle' && mine[id + k]) { toast(k === 'candle' ? 'Bu mezara zaten mum yaktın.' : k === 'flower' ? 'Çiçeğin zaten orada.' : 'Zaten "ben de" dedin.'); return; }
   b.disabled = true;
   try {
@@ -844,7 +869,7 @@ async function loadMine() {
   try {
     MINE = (await api('/api/mine')).graves || [];
     $('mineSum').textContent = MINE.length ? 'Bu tarayıcıdan gömdüğün işler. Her birini ayrı paylaşabilirsin.' : 'Henüz bir iş gömmedin. Gömdüğün işler burada listelenir.';
-    $('mine').innerHTML = MINE.map(g => `<li><div class="ph"><div><b>${esc(g.title)}</b><span>${g.kind === 'failed' ? 'Denendi, olmadı' : 'Yarım kaldı'}, ${Number(g.candles) || 0} mum, ${Number(g.flowers) || 0} çiçek</span></div><button type="button" class="shp" data-gshare="${esc(g.id)}">Paylaş</button></div></li>`).join('');
+    $('mine').innerHTML = MINE.map(g => `<li><div class="ph"><div><b>${esc(g.title)}</b><span>${g.kind === 'failed' ? 'Denendi, olmadı' : 'Yarım kaldı'}, ${Number(g.candles) || 0} mum</span></div><button type="button" class="shp" data-gshare="${esc(g.id)}">Paylaş</button></div></li>`).join('');
   } catch (e) {}
 }
 function showModal(html) {
@@ -977,7 +1002,7 @@ function openModal(id) {
     if (!gb) { $('rvErr').textContent = 'Haftada kaç gün yapabileceğini seç.'; $('rvGoals').querySelector('button').focus(); return; }
     const city = $('rvCity') ? $('rvCity').value : '';
     if (city) try { localStorage.setItem('mezarlik-sehir', city); } catch (e) {}
-    try { await api('/api/graves/' + encodeURIComponent(id) + '/revive', { step: $('rvStep').value, planB: $('rvB') ? $('rvB').value : '', city, goal: Number(gb.dataset.goal) }); toast('Yeniden başladın. En zor kısım buydu. Planından takvimine hatırlatma da ekleyebilirsin.'); closeModal(); loadPlans(); refresh(); showTab('planlar'); }
+    try { const rv = await api('/api/graves/' + encodeURIComponent(id) + '/revive', { step: $('rvStep').value, planB: $('rvB') ? $('rvB').value : '', city, goal: Number(gb.dataset.goal) }); if (rv.me) setBal(rv.me.candles); toast('Yeniden başladın ve 3 mum hakkı kazandın. Planından takvimine hatırlatma da ekleyebilirsin.'); closeModal(); loadPlans(); refresh(); showTab('planlar'); }
     catch (e) { toast(e.message); }
   }); $('modal').hidden = false; document.body.style.overflow = 'hidden'; $('mClose').focus();
 }
@@ -1005,19 +1030,19 @@ try { localStorage.removeItem('mezarlik-ad'); } catch (e) {}
 
 $('gom').addEventListener('submit', async e => {
   e.preventDefault(); $('fErr').textContent = '';
-  const body = { title: $('fTitle').value, cat: $('fCat').value, cause: $('fCause').value, born: $('fBorn').value, died: $('fDied').value, epitaph: $('fEpi').value, by: $('fBy').value, lesson: $('fLes').value, kind: document.querySelector('input[name=kind]:checked').value };
+  const body = { title: $('fTitle').value, cat: $('fCat').value, catOther: $('fCatOther').value, cause: $('fCause').value, born: $('fBorn').value, died: $('fDied').value, epitaph: $('fEpi').value, by: $('fBy').value, lesson: $('fLes').value, kind: document.querySelector('input[name=kind]:checked').value };
   if (body.title.trim().length < 2) { $('fErr').textContent = 'Neyi gömdüğünü yaz.'; $('fTitle').focus(); return; }
-  if (body.epitaph.trim().length < 2) { $('fErr').textContent = 'Mezar taşına bir şey yaz.'; $('fEpi').focus(); return; }
+  if (body.cat === 'Diğer' && body.catOther.trim().length < 2) { $('fErr').textContent = 'Kategorini yaz ya da listeden seç.'; $('fCatOther').focus(); return; }
   $('fBtn').disabled = true; $('fBtn').textContent = 'Toprak atılıyor…';
   try {
     const made = await api('/api/graves', body);
     if (made.me) setBal(made.me.candles);
     myLast = made.id;
-    $('fBy').value = ''; $('fTitle').value = ''; $('fEpi').value = ''; $('fBorn').value = ''; $('fLes').value = ''; $('cLes').textContent = '0/120'; $('cTitle').textContent = '0/60'; $('cEpi').textContent = '0/120';
+    $('fBy').value = ''; $('fCatOther').value = ''; $('fTitle').value = ''; $('fEpi').value = ''; $('fBorn').value = ''; $('fLes').value = ''; $('cLes').textContent = '0/120'; $('cTitle').textContent = '0/60'; $('cEpi').textContent = '0/120';
     sort = 'new'; document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x.dataset.sort === 'new' ? 'true' : 'false'));
     $('tCat').value = ''; await loadGraves(); loadStats();
     showTab('buyuk');
-    toast('Yarım kalanı kabul etmek cesaret ister. Uğurladın ve 2 mum kazandın.');
+    toast('Yarım kalanı kabul etmek cesaret ister. Hazır olunca mezar taşına dokunup diriltebilirsin.');
   } catch (err) { $('fErr').textContent = err.message; }
   $('fBtn').disabled = false; $('fBtn').textContent = 'Toprağa ver';
 });
@@ -1051,6 +1076,7 @@ api('/api/meta').then(m => {
   $('fCat').innerHTML = opts(m.cats); $('fCause').innerHTML = opts(m.causes); $('tCat').innerHTML += opts(m.cats);
   CITIES = m.cities || [];
 }).catch(() => {});
+$('fCat').addEventListener('change', () => { const o = $('fCat').value === 'Diğer'; $('fCatOther').hidden = !o; if (o) $('fCatOther').focus(); });
 const TAB_OF = { gom: 'gom', taslar: 'gom', planlar: 'planlar', analiz: 'analiz', disiplin: 'disiplin', ekip: 'gom' };
 function showTab(name, focusMenu) {
   if (name === 'buyuk') { showTab('gom'); $('buyuk').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
