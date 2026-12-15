@@ -17,3 +17,5 @@ node server.js   # DATABASE_URL yoksa bellek içi depolama kullanır
 - `POST /api/graves` `{title, cat, cause, epitaph, born, died, by}`
 - `POST /api/graves/:id/candle|flower|metoo`
 - `GET /api/stats`
+- `GET /api/revivals/:id/google?saat=20:00` → hazır Google Takvim etkinliğine yönlendirir (hedefe göre günler, 3 hafta)
+- `GET /api/revivals/:id/takvim.ics?saat=20:00` → iPhone / Outlook için hatırlatmalı takvim dosyası

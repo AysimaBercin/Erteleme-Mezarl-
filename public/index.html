@@ -134,7 +134,7 @@ textarea{resize:vertical;min-height:54px}.row2{display:grid;grid-template-column
 .day.pre{border-style:dashed;opacity:.45;cursor:not-allowed}.day.pre.on{background:var(--moss);color:#fff}
 .pact{display:flex;gap:14px;flex-wrap:wrap}.pact button,.miss button{background:none;border:0;padding:0;color:var(--mut);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font:inherit;font-size:12px}.miss button{color:var(--flame);font-weight:700;font-size:13px}
 .miss{font-size:13px;color:var(--mut);margin:0}.gedit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.gedit[hidden],.aconf[hidden]{display:none}.gedit small{grid-column:1/-1;font-size:12px;color:var(--mut)}.gedit button,.aconf button{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:7px 6px;cursor:pointer;font:700 13px Nunito,sans-serif}.gedit button[aria-pressed=true]{border-color:var(--flame)}
-.aconf{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--mut)}.aconf button:first-of-type{border-color:var(--flame)}.plans li.sleep{opacity:.62}.plans li.sleep:hover,.plans li.sleep:focus-within{opacity:1}.day.bd{background:var(--flame);border-color:var(--flame)}.day.bd small{color:#fff3ee}
+.rmd{display:grid;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}.rmd[hidden]{display:none}.rrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.rrow label{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mut)}.rrow select{font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}.rbtn{display:inline-block;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:7px 12px;font:700 13px Nunito,sans-serif;text-decoration:none}.rbtn:hover,.rbtn:focus-visible{border-color:var(--ink)}.rmd small{font-size:12px;color:var(--mut);line-height:1.5}.aconf{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--mut)}.aconf button:first-of-type{border-color:var(--flame)}.plans li.sleep{opacity:.62}.plans li.sleep:hover,.plans li.sleep:focus-within{opacity:1}.day.bd{background:var(--flame);border-color:var(--flame)}.day.bd small{color:#fff3ee}
 .pb{font-size:13px;color:var(--mut)}.revive label{display:block;font-size:13px;font-weight:700;margin:4px 0 4px}.revive label small{font-weight:400;color:var(--mut)}.revive select{width:100%;margin-bottom:10px}
 .cond{background:var(--bg2);border-left:3px solid var(--moss);padding:9px 12px;font-size:14px}.cond.bad{border-left-color:var(--flame)}.cond q{display:block;quotes:none;font:italic 600 17px "Cormorant Garamond",serif;margin-top:2px}.cond small{display:block;margin-top:6px;color:var(--moss);font-weight:700}
 .cbtn{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.cbtn button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font:800 14px "Baloo 2",sans-serif;cursor:pointer;min-height:40px}.cbtn .bb{background:var(--flame);border-color:var(--flame);color:#2a1f2e}
@@ -786,6 +786,14 @@ function progress(p) {
   return { cur, streak };
 }
 let PLANS = [], MINE = [];
+const remindTime = () => { try { const t = localStorage.getItem('mezarlik-saat'); return /^\d\d:00$/.test(t || '') ? t : '20:00'; } catch (e) { return '20:00'; } };
+const remindUrl = (id, kind, t) => '/api/revivals/' + encodeURIComponent(id) + (kind === 'ics' ? '/takvim.ics' : '/google') + '?saat=' + encodeURIComponent(t);
+const REMIND_WHEN = { 7: 'her gün', 5: 'hafta içi her gün', 3: 'pazartesi, çarşamba ve cuma', 1: 'çarşamba ve cumartesi' };
+function remindHtml(p) {
+  const t = remindTime(), hours = Array.from({ length: 18 }, (_, i) => pad(i + 6) + ':00');
+  return `<div class="rmd" hidden><div class="rrow"><label>Saat <select data-rtime="${esc(p.id)}">${hours.map(h => `<option${h === t ? ' selected' : ''}>${h}</option>`).join('')}</select></label><a class="rbtn" data-rlink="google" href="${remindUrl(p.id, 'google', t)}" target="_blank" rel="noopener">Google Takvim'e ekle</a><a class="rbtn" data-rlink="ics" href="${remindUrl(p.id, 'ics', t)}" download="dirilt-hatirlatma.ics">Takvim dosyası (.ics)</a></div><small>3 hafta boyunca ${REMIND_WHEN[p.goal] || REMIND_WHEN[7]} bu saatte hatırlatır. Bildirim kendi takviminden gelir, siteyi açık tutman gerekmez. iPhone ve Outlook için takvim dosyasını aç.</small></div>`;
+}
+const pad = n => String(n).padStart(2, '0');
 async function loadPlans() {
   try {
     loadMine();
@@ -809,7 +817,7 @@ async function loadPlans() {
       const w = weeks(p), prev = w[w.length - 2];
       const miss = !zz && !p.brokenAt && prev && !prev.ok && p.goal > 1 ? `<p class="miss">Geçen hafta olmadı, sorun değil; ilerlemen yerinde. İstersen <button type="button" data-op="goal-open" data-plan="${esc(p.id)}">hedefini küçült</button>.</p>` : '';
       const sleepNote = zz ? `<p class="miss zz">Bu plan uykuda: 14 gündür işaret yok. İlerlemen yerinde. <button type="button" data-op="wake" data-plan="${esc(p.id)}">Uyandır</button></p>` : '';
-      const tools = `<div class="pact"><button type="button" data-op="goal-open" data-plan="${esc(p.id)}">Hedefi değiştir</button><button type="button" data-op="abandon-ask" data-plan="${esc(p.id)}">Bu planı bırak</button></div><div class="gedit" hidden>${GOALS.map(x => `<button type="button" data-op="goal" data-plan="${esc(p.id)}" data-goal="${x[0]}" aria-pressed="${x[0] === p.goal}">${x[1].replace('Haftada ', '')}</button>`).join('')}<small>Gereken görev günü yeni hedefe göre hesaplanır, yaptığın günler kaybolmaz.</small></div><div class="aconf" hidden><span>Plan kapanır ve mezar yeniden gömülür. İstersen sonra sıfırdan diriltebilirsin.</span><button type="button" data-op="abandon" data-plan="${esc(p.id)}">Evet, bırak</button><button type="button" data-op="abandon-no">Vazgeç</button></div>`;
+      const tools = `<div class="pact"><button type="button" data-op="remind-open" data-plan="${esc(p.id)}">Takvime hatırlatma ekle</button><button type="button" data-op="goal-open" data-plan="${esc(p.id)}">Hedefi değiştir</button><button type="button" data-op="abandon-ask" data-plan="${esc(p.id)}">Bu planı bırak</button></div><div class="gedit" hidden>${GOALS.map(x => `<button type="button" data-op="goal" data-plan="${esc(p.id)}" data-goal="${x[0]}" aria-pressed="${x[0] === p.goal}">${x[1].replace('Haftada ', '')}</button>`).join('')}<small>Gereken görev günü yeni hedefe göre hesaplanır, yaptığın günler kaybolmaz.</small></div><div class="aconf" hidden><span>Plan kapanır ve mezar yeniden gömülür. İstersen sonra sıfırdan diriltebilirsin.</span><button type="button" data-op="abandon" data-plan="${esc(p.id)}">Evet, bırak</button><button type="button" data-op="abandon-no">Vazgeç</button></div>${remindHtml(p)}`;
       return `<li class="${zz ? 'sleep' : ''}${p.brokenAt ? ' brkn' : ''}"><div class="ph"><div><b>${esc(p.title || '')}</b><span>${esc(p.step)}</span><span class="pb">Hedef: ${goalText(p.goal).toLocaleLowerCase('tr')}</span>${p.planB ? `<span class="pb">B planı: ${esc(p.planB)}</span>` : ''}${br}</div><div class="pst">${graveSvg(p)}<button type="button" class="shp" data-share="${esc(p.id)}">Paylaş</button></div></div>${sleepNote}${miss}${zz ? '' : condHtml(p, cond, iso(today))}${wk}<div class="days" role="group" aria-label="Son 14 gün">${cells}</div>${tools}</li>`;
     }).join('') + (Object.values(cond).some(c => c && (c.weather || c.holiday)) ? '<li class="src">Hava: Open-Meteo. Resmî tatiller: Nager.Date.</li>' : '');
     const active = list.filter(p => (p.days || []).length).length;
@@ -905,12 +913,19 @@ function breakScene(p, total) {
 }
 function celebrate(p, total) { breakScene(p, total); }
 $('mine').addEventListener('click', e => { const b = e.target.closest('[data-gshare]'); if (!b) return; const g = MINE.find(x => x.id === b.dataset.gshare); if (g) shareGrave(g); });
+$('plans').addEventListener('change', e => {
+  const sel = e.target.closest('[data-rtime]'); if (!sel) return;
+  try { localStorage.setItem('mezarlik-saat', sel.value); } catch (err) {}
+  sel.closest('.rmd').querySelectorAll('[data-rlink]').forEach(a => { a.href = remindUrl(sel.dataset.rtime, a.dataset.rlink, sel.value); });
+});
+$('plans').addEventListener('click', e => { if (e.target.closest('[data-rlink="google"]')) toast('Google Takvim açılıyor. Orada "Kaydet" demen yeterli.'); });
 $('plans').addEventListener('click', async e => {
   const op = e.target.closest('[data-op]');
   if (op) {
     const li = op.closest('li'), id = op.dataset.plan, o = op.dataset.op;
-    if (o === 'goal-open') { li.querySelector('.gedit').hidden = !li.querySelector('.gedit').hidden; li.querySelector('.aconf').hidden = true; return; }
-    if (o === 'abandon-ask') { li.querySelector('.aconf').hidden = false; li.querySelector('.gedit').hidden = true; return; }
+    if (o === 'remind-open') { const r = li.querySelector('.rmd'); r.hidden = !r.hidden; li.querySelector('.gedit').hidden = true; li.querySelector('.aconf').hidden = true; op.setAttribute('aria-expanded', String(!r.hidden)); return; }
+    if (o === 'goal-open') { li.querySelector('.gedit').hidden = !li.querySelector('.gedit').hidden; li.querySelector('.aconf').hidden = true; li.querySelector('.rmd').hidden = true; return; }
+    if (o === 'abandon-ask') { li.querySelector('.aconf').hidden = false; li.querySelector('.gedit').hidden = true; li.querySelector('.rmd').hidden = true; return; }
     if (o === 'abandon-no') { li.querySelector('.aconf').hidden = true; return; }
     try {
       if (o === 'goal') { await api('/api/revivals/' + encodeURIComponent(id) + '/goal', { goal: Number(op.dataset.goal) }); toast('Hedefin güncellendi. Yaptığın günler yerinde.'); }
@@ -962,7 +977,7 @@ function openModal(id) {
     if (!gb) { $('rvErr').textContent = 'Haftada kaç gün yapabileceğini seç.'; $('rvGoals').querySelector('button').focus(); return; }
     const city = $('rvCity') ? $('rvCity').value : '';
     if (city) try { localStorage.setItem('mezarlik-sehir', city); } catch (e) {}
-    try { await api('/api/graves/' + encodeURIComponent(id) + '/revive', { step: $('rvStep').value, planB: $('rvB') ? $('rvB').value : '', city, goal: Number(gb.dataset.goal) }); toast('Yeniden başladın. En zor kısım buydu. İlk adımın "Diriltme planlarım" bölümünde.'); closeModal(); loadPlans(); refresh(); showTab('planlar'); }
+    try { await api('/api/graves/' + encodeURIComponent(id) + '/revive', { step: $('rvStep').value, planB: $('rvB') ? $('rvB').value : '', city, goal: Number(gb.dataset.goal) }); toast('Yeniden başladın. En zor kısım buydu. Planından takvimine hatırlatma da ekleyebilirsin.'); closeModal(); loadPlans(); refresh(); showTab('planlar'); }
     catch (e) { toast(e.message); }
   }); $('modal').hidden = false; document.body.style.overflow = 'hidden'; $('mClose').focus();
 }

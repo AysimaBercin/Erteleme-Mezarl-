@@ -96,6 +96,10 @@ if (process.env.DATABASE_URL) {
       const { rows } = await pool.query(`INSERT INTO revivals (id, grave_id, visitor, step, plan_b, city, goal) VALUES ($1,$2,$3,$4,$5,$6,$7) RETURNING *`, [crypto.randomUUID(), graveId, vid, step, planB, city, goal]);
       return revRow(rows[0]);
     },
+    async getRevival(id) {
+      const { rows } = await pool.query(`SELECT r.*, g.title, g.cat FROM revivals r JOIN graves g ON g.id = r.grave_id WHERE r.id = $1 AND r.status = 'active'`, [id]);
+      return rows[0] ? revRow(rows[0]) : null;
+    },
     async myRevivals(vid) {
       const { rows } = await pool.query(`SELECT r.*, g.title, g.cat FROM revivals r JOIN graves g ON g.id = r.grave_id WHERE r.visitor = $1 AND r.status = 'active' ORDER BY r.created_at DESC LIMIT 50`, [vid]);
       return rows.map(revRow);
@@ -152,6 +156,7 @@ if (process.env.DATABASE_URL) {
     async earn(id, n) { await this.me(id); vis.set(id, vis.get(id) + n); return { candles: vis.get(id) }; },
     async spend(id) { await this.me(id); if (vis.get(id) < 1) return null; vis.set(id, vis.get(id) - 1); return { candles: vis.get(id) }; },
     async revive(graveId, vid, step, planB, city, goal) { if (!mem.find(x => x.id === graveId)) return null; if (revs.some(y => y.graveId === graveId && y.visitor === vid && y.status === 'active')) return 'dup'; const x = { id: crypto.randomUUID(), graveId, visitor: vid, step, planB, city, goal, status: 'active', done: false, createdAt: new Date().toISOString() }; revs.push(x); return revOut(x); },
+    async getRevival(id) { const x = revs.find(y => y.id === id && y.status === 'active'); if (!x) return null; const g = mem.find(y => y.id === x.graveId) || {}; return { ...revOut(x), title: g.title, cat: g.cat }; },
     async myRevivals(vid) { return revs.filter(x => x.visitor === vid && x.status === 'active').reverse().map(x => { const g = mem.find(y => y.id === x.graveId) || {}; return { ...revOut(x), title: g.title, cat: g.cat }; }); },
     async doneRevival(id, vid) { const x = revs.find(y => y.id === id && y.visitor === vid); if (!x) return null; x.done = true; return revOut(x); },
     async toggleDay(id, vid, day, b) { const x = revs.find(y => y.id === id && y.visitor === vid && y.status === 'active'); if (!x) return null; if (day < trDate(x.createdAt)) return 'early'; Object.assign(x, flip(x.days || [], x.bdays || [], day, b)); x.done = x.days.length > 0; if (!x.brokenAt && isBroken(x.days, x.goal, x.createdAt)) x.brokenAt = new Date().toISOString(); return revOut(x); },
@@ -298,6 +303,50 @@ function readBody(req) {
 const clean = (v, max) => String(v || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, max);
 const isDate = v => !v || /^\d{4}-\d{2}-\d{2}$/.test(v);
 
+// ---------- Takvim hatırlatması (üyeliksiz: Google Takvim bağlantısı ve .ics dosyası) ----------
+// Hedefe göre günler: haftada 7 → her gün, 5 → hafta içi, 3 → Pzt/Çar/Cum, 1 → Çar/Cmt. Süre: mezarın kırıldığı 3 hafta.
+const REMIND_DAYS = { 7: [0, 1, 2, 3, 4, 5, 6], 5: [1, 2, 3, 4, 5], 3: [1, 3, 5], 1: [3, 6] };
+const RRULE_DAY = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
+const TR_OFFSET = 3 * 3600000; // Türkiye 2016'dan beri yıl boyu UTC+3
+const pad2 = n => String(n).padStart(2, '0');
+const stamp = d => d.getUTCFullYear() + pad2(d.getUTCMonth() + 1) + pad2(d.getUTCDate()) + 'T' + pad2(d.getUTCHours()) + pad2(d.getUTCMinutes()) + '00';
+function reminderPlan(p, time, now = Date.now()) {
+  const [hh, mm] = time.split(':').map(Number), days = REMIND_DAYS[p.goal] || REMIND_DAYS[7];
+  // "Yerel" tarih: UTC alanları İstanbul saatini gösteren bir Date
+  const local = new Date(now + TR_OFFSET);
+  let first = new Date(Date.UTC(local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate(), hh, mm));
+  while (first.getTime() <= local.getTime() || !days.includes(first.getUTCDay())) first = new Date(first.getTime() + 864e5);
+  const lastDay = new Date(first.getTime() + 20 * 864e5); // ilk hatırlatmadan itibaren 3 hafta
+  const until = new Date(Date.UTC(lastDay.getUTCFullYear(), lastDay.getUTCMonth(), lastDay.getUTCDate(), 23, 59) - TR_OFFSET);
+  const end = new Date(first.getTime() + 15 * 60000);
+  const rrule = p.goal === 7 ? `FREQ=DAILY;UNTIL=${stamp(until)}Z` : `FREQ=WEEKLY;BYDAY=${days.map(d => RRULE_DAY[d]).join(',')};UNTIL=${stamp(until)}Z`;
+  return { start: stamp(first), end: stamp(end), rrule };
+}
+function reminderText(p, site) {
+  return { title: 'Dirilt: ' + (p.title || 'ilk adım'), details: `Bugünkü küçük adımın: ${p.step}\nYaptıysan günü işaretle: ${site}#planlar\nErteleme Mezarlığı` };
+}
+function googleLink(p, time, site) {
+  const r = reminderPlan(p, time), t = reminderText(p, site);
+  const q = new URLSearchParams({ action: 'TEMPLATE', text: t.title, dates: r.start + '/' + r.end, ctz: 'Europe/Istanbul', details: t.details, recur: 'RRULE:' + r.rrule });
+  return 'https://calendar.google.com/calendar/render?' + q.toString();
+}
+const icsEsc = v => String(v).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+function icsFold(line) { // RFC 5545: satırlar 75 baytı geçmez, devamı boşlukla başlar
+  const out = []; let cur = '', bytes = 0;
+  for (const ch of line) { const b = Buffer.byteLength(ch); if (bytes + b > (out.length ? 74 : 75)) { out.push(cur); cur = ''; bytes = 0; } cur += ch; bytes += b; }
+  out.push(cur); return out.join('\r\n ');
+}
+function reminderIcs(p, time, site) {
+  const r = reminderPlan(p, time), t = reminderText(p, site);
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Erteleme Mezarligi//Dirilt//TR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+    'BEGIN:VTIMEZONE', 'TZID:Europe/Istanbul', 'BEGIN:STANDARD', 'DTSTART:19700101T000000', 'TZOFFSETFROM:+0300', 'TZOFFSETTO:+0300', 'TZNAME:+03', 'END:STANDARD', 'END:VTIMEZONE',
+    'BEGIN:VEVENT', `UID:${p.id}-${time.replace(':', '')}@erteleme-mezarligi`, `DTSTAMP:${stamp(new Date())}Z`,
+    `DTSTART;TZID=Europe/Istanbul:${r.start}`, `DTEND;TZID=Europe/Istanbul:${r.end}`, `RRULE:${r.rrule}`,
+    `SUMMARY:${icsEsc(t.title)}`, `DESCRIPTION:${icsEsc(t.details)}`, `URL:${site}#planlar`,
+    'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${icsEsc(t.title)}`, 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'];
+  return lines.map(icsFold).join('\r\n') + '\r\n';
+}
+
 // ---------- Sunucu ----------
 const INDEX = path.join(__dirname, 'public', 'index.html');
 const server = http.createServer(async (req, res) => {
@@ -385,6 +434,19 @@ const server = http.createServer(async (req, res) => {
       if (rop[2] === 'goal' && !goal) return send(res, 400, { error: 'Haftalık hedefini seç.' });
       const x = await store.setRevival(rop[1], vid, rop[2], goal);
       return x ? send(res, 200, x) : send(res, 404, { error: 'Plan bulunamadı.' });
+    }
+    // Takvim hatırlatması: plan kimliği (tahmin edilemeyen UUID) yalnızca sahibinde olduğundan bağlantı başlık gerektirmez.
+    const rcal = url.pathname.match(/^\/api\/revivals\/([\w-]{1,64})\/(google|takvim\.ics)$/);
+    if (req.method === 'GET' && rcal) {
+      const time = /^([01]\d|2[0-3]):[0-5]\d$/.test(url.searchParams.get('saat') || '') ? url.searchParams.get('saat') : '20:00';
+      const p = await store.getRevival(rcal[1]);
+      if (!p) return send(res, 404, { error: 'Plan bulunamadı.' });
+      const host = String(req.headers['x-forwarded-host'] || req.headers.host || 'erteleme-mezarligi.onrender.com').split(',')[0].trim();
+      const proto = String(req.headers['x-forwarded-proto'] || (/^(localhost|127\.)/.test(host) ? 'http' : 'https')).split(',')[0].trim();
+      const site = (/^[\w.-]+(:\d+)?$/.test(host) ? proto + '://' + host : 'https://erteleme-mezarligi.onrender.com') + '/';
+      if (rcal[2] === 'google') { res.writeHead(302, { Location: googleLink(p, time, site), 'Cache-Control': 'no-store' }); return res.end(); }
+      res.writeHead(200, { 'Content-Type': 'text/calendar; charset=utf-8', 'Content-Disposition': 'attachment; filename="dirilt-hatirlatma.ics"', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
+      return res.end(reminderIcs(p, time, site));
     }
     const rd = url.pathname.match(/^\/api\/revivals\/([\w-]{1,64})\/done$/);
     if (req.method === 'POST' && rd) {
