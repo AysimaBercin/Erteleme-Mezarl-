@@ -517,7 +517,10 @@ async function api(path, opts) {
   return j;
 }
 
-const hue = id => [...String(id)].reduce((a, c) => a + c.charCodeAt(0), 0) % 4;
+// Renkler gömülme sırasına göre dönüşümlü verilir; böylece yan yana iki taş aynı renk olmaz.
+const HUE = {};
+const setHues = list => [...list].sort((a, b) => String(a.createdAt).localeCompare(String(b.createdAt))).forEach((g, i) => { HUE[g.id] = i % 4; });
+const hue = id => id in HUE ? HUE[id] : [...String(id)].reduce((a, c) => a + c.charCodeAt(0), 0) % 4;
 const PASTEL = ['#d9ceff', '#c5ecd8', '#ffd3c2', '#cbe5f9'], SIDE = ['#bfaef0', '#a6dcc0', '#f5b8a0', '#a8cdee'];
 const GRASS = '<svg class="gl" viewBox="0 0 40 50" aria-hidden="true"><path d="M18 50C16 30 8 18 0 12c12 4 20 16 22 38Z" fill="#7cc35a"/><path d="M26 50c0-18 4-30 12-38c-4 14-6 26-6 38Z" fill="#6ab64a"/></svg><svg class="gr" viewBox="0 0 60 50" aria-hidden="true"><path d="M12 50C12 34 6 24 0 18c10 4 18 14 18 32Z" fill="#7cc35a"/><path d="M22 50c2-22 14-36 30-44c-12 12-20 26-22 44Z" fill="#5aa045"/><path d="M34 50c4-14 12-22 24-26c-10 8-16 16-18 26Z" fill="#7cc35a"/></svg>';
 function stone(g) {
@@ -557,6 +560,7 @@ async function loadGraves() {
   try {
     const cat = $('tCat').value;
     graves = await api('/api/graves?sort=' + sort + (cat ? '&cat=' + encodeURIComponent(cat) : ''));
+    if (!all.length && !cat) setHues(graves);
     render();
     if (!deepDone && location.hash.startsWith('#m=')) { deepDone = true; const g = graves.find(x => x.id === decodeURIComponent(location.hash.slice(3))); if (g) shareGrave(g); }
     $('sync').textContent = '';
@@ -647,7 +651,7 @@ async function loadStats() {
     $('sFailed').textContent = (s.failed || 0).toLocaleString('tr-TR');
     $('sLessons').textContent = (s.lessons || 0).toLocaleString('tr-TR');
     $('sCause').textContent = s.topCause ? s.topCause.cause : '–';
-    all = top; renderYard(); if (sel) showDetail();
+    all = top; setHues(top); render(); renderYard(); if (sel) showDetail();
   } catch (e) {}
 }
 
