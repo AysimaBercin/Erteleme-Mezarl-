@@ -44,11 +44,9 @@ if (process.env.DATABASE_URL) {
       await pool.query(`ALTER TABLE revivals ADD COLUMN IF NOT EXISTS broken_at TIMESTAMPTZ`);
       await pool.query(`CREATE TABLE IF NOT EXISTS visitors (id TEXT PRIMARY KEY, candles INT NOT NULL DEFAULT 1,
         created_at TIMESTAMPTZ NOT NULL DEFAULT now())`);
-      // Örnek mezarlar artık eklenmiyor; daha önce eklenmiş olanlar (başlık + yazı birebir aynı, sahibi yok) kaldırılır.
-      for (const g of SEED) {
-        const old = await pool.query('SELECT id FROM graves WHERE title = $1 AND epitaph = $2 AND owner IS NULL', [g.title, g.epitaph]);
-        for (const r of old.rows) { await pool.query('DELETE FROM revivals WHERE grave_id = $1', [r.id]); await pool.query('DELETE FROM graves WHERE id = $1', [r.id]); }
-      }
+      await pool.query('CREATE INDEX IF NOT EXISTS revivals_by_grave ON revivals(grave_id)');
+      await pool.query('CREATE INDEX IF NOT EXISTS revivals_by_visitor ON revivals(visitor, status, created_at DESC)');
+      await pool.query('CREATE INDEX IF NOT EXISTS graves_by_owner ON graves(owner, created_at DESC)');
     },
     async list(sort, cat) {
       const order = sort === 'mourned' ? '(candles + flowers + metoo) DESC, created_at DESC' : 'created_at DESC';
@@ -114,10 +112,11 @@ if (process.env.DATABASE_URL) {
       const { rows } = await pool.query(`UPDATE revivals SET done = true, done_at = now() WHERE id = $1 AND visitor = $2 RETURNING *`, [id, vid]);
       return rows[0] ? revRow(rows[0]) : null;
     },
-    async toggleDay(id, vid, day, b) {
+    async toggleDay(id, vid, day, b, mark) {
       const cur = await pool.query(`SELECT * FROM revivals WHERE id = $1 AND visitor = $2 AND status = 'active'`, [id, vid]);
       const c = cur.rows[0]; if (!c) return null;
       if (day < trDate(c.created_at)) return 'early';
+      if (mark && parseDays(c.days).includes(day)) return revRow(c);
       const t = flip(parseDays(c.days), parseDays(c.bdays), day, b), broke = !c.broken_at && isBroken(t.days, c.goal, c.created_at);
       const { rows } = await pool.query(`UPDATE revivals SET days = $3, bdays = $4, done = $5, done_at = CASE WHEN $5 THEN coalesce(done_at, now()) ELSE NULL END,
         broken_at = CASE WHEN $6 THEN now() ELSE broken_at END WHERE id = $1 AND visitor = $2 RETURNING *`, [id, vid, JSON.stringify(t.days), JSON.stringify(t.bdays), t.days.length > 0, broke]);
@@ -134,7 +133,7 @@ if (process.env.DATABASE_URL) {
       return { graves: g.rows.map(fromRow), revs: r.rows.map(x => ({ graveId: x.grave_id, done: x.done })) };
     },
     async stats() {
-      const { rows } = await pool.query(`SELECT count(*)::int AS graves, coalesce(sum(candles),0)::int AS candles,
+      const { rows } = await pool.query(`SELECT count(*)::int AS graves, (SELECT count(DISTINCT grave_id)::int FROM revivals) AS revived, coalesce(sum(candles),0)::int AS candles,
         coalesce(sum(flowers),0)::int AS flowers, coalesce(sum(metoo),0)::int AS metoo FROM graves`);
       const c = await pool.query(`SELECT cause, count(*)::int AS n FROM graves GROUP BY cause ORDER BY n DESC LIMIT 1`);
       const k = await pool.query(`SELECT cat, count(*)::int AS n FROM graves GROUP BY cat ORDER BY n DESC LIMIT 1`);
@@ -165,14 +164,14 @@ if (process.env.DATABASE_URL) {
     async getRevival(id) { const x = revs.find(y => y.id === id && y.status === 'active'); if (!x) return null; const g = mem.find(y => y.id === x.graveId) || {}; return { ...revOut(x), title: g.title, cat: g.cat }; },
     async myRevivals(vid) { return revs.filter(x => x.visitor === vid && x.status === 'active').reverse().map(x => { const g = mem.find(y => y.id === x.graveId) || {}; return { ...revOut(x), title: g.title, cat: g.cat }; }); },
     async doneRevival(id, vid) { const x = revs.find(y => y.id === id && y.visitor === vid); if (!x) return null; x.done = true; return revOut(x); },
-    async toggleDay(id, vid, day, b) { const x = revs.find(y => y.id === id && y.visitor === vid && y.status === 'active'); if (!x) return null; if (day < trDate(x.createdAt)) return 'early'; Object.assign(x, flip(x.days || [], x.bdays || [], day, b)); x.done = x.days.length > 0; if (!x.brokenAt && isBroken(x.days, x.goal, x.createdAt)) x.brokenAt = new Date().toISOString(); return revOut(x); },
+    async toggleDay(id, vid, day, b, mark) { const x = revs.find(y => y.id === id && y.visitor === vid && y.status === 'active'); if (!x) return null; if (day < trDate(x.createdAt)) return 'early'; if (mark && (x.days || []).includes(day)) return revOut(x); Object.assign(x, flip(x.days || [], x.bdays || [], day, b)); x.done = x.days.length > 0; if (!x.brokenAt && isBroken(x.days, x.goal, x.createdAt)) x.brokenAt = new Date().toISOString(); return revOut(x); },
     async setRevival(id, vid, op, goal) { const x = revs.find(y => y.id === id && y.visitor === vid && y.status === 'active'); if (!x) return null; if (op === 'goal') x.goal = goal; if (op === 'wake') x.wokeAt = new Date().toISOString(); if (op === 'abandon') x.status = 'abandoned'; return revOut(x); },
     async allForAnalytics() { return { graves: mem, revs: revs.map(x => ({ graveId: x.graveId, done: x.done })) }; },
     async react(id, col) { const g = mem.find(x => x.id === id); if (!g) return null; g[col]++; const { owner, ...out } = g; return out; },
     async stats() {
       const sum = k => mem.reduce((s, g) => s + g[k], 0);
-      const top = k => { const m = {}; mem.forEach(g => m[g[k]] = (m[g[k]] || 0) + 1); const e = Object.entries(m).sort((a, b) => b[1] - a[1])[0]; return e ? { [k]: e[0], n: e[1] } : null; };
-      return { graves: mem.length, failed: mem.filter(g => g.kind === 'failed').length, lessons: mem.filter(g => g.lesson).length, candles: sum('candles'), flowers: sum('flowers'), metoo: sum('metoo'), topCause: top('cause'), topCat: top('cat') };
+      const top = k => { const m = Object.create(null); mem.forEach(g => m[g[k]] = (m[g[k]] || 0) + 1); const e = Object.entries(m).sort((a, b) => b[1] - a[1])[0]; return e ? { [k]: e[0], n: e[1] } : null; };
+      return { revived: new Set(revs.map(r=>r.graveId)).size, graves: mem.length, failed: mem.filter(g => g.kind === 'failed').length, lessons: mem.filter(g => g.lesson).length, candles: sum('candles'), flowers: sum('flowers'), metoo: sum('metoo'), topCause: top('cause'), topCat: top('cat') };
     },
   };
 }
@@ -241,9 +240,21 @@ async function nextHoliday() {
 }
 
 // ---------- Analiz ----------
-function analytics({ graves, revs }) {
-  const count = k => { const m = {}; graves.forEach(g => m[g[k]] = (m[g[k]] || 0) + 1); return Object.entries(m).map(([name, n]) => ({ name, n })).sort((a, b) => b.n - a.n); };
-  const life = {}; const shortest = [];
+function analytics({ graves, revs }, period=0) {
+  const now=Date.parse(trDate()+'T12:00:00Z');
+  const dateAgo=n=>new Date(now-n*86400000).toISOString().slice(0,10);
+  const week=Array.from({length:7},(_,i)=>({date:dateAgo(6-i),n:0}));
+  const days=new Map(week.map(x=>[x.date,x]));
+  const cutoff=period?dateAgo(period-1):'';
+  graves=graves.filter(g=>{
+    const d=trDate(g.createdAt);
+    if(days.has(d)) days.get(d).n++;
+    return d>=cutoff;
+  });
+  const ids=new Set(graves.map(g=>g.id));
+  revs=revs.filter(r=>ids.has(r.graveId));
+  const count = k => { const m = Object.create(null); graves.forEach(g => m[g[k]] = (m[g[k]] || 0) + 1); return Object.entries(m).map(([name, n]) => ({ name, n })).sort((a, b) => b.n - a.n); };
+  const life = Object.create(null); const shortest = [];
   graves.forEach(g => {
     if (!g.born || !g.died) return;
     const d = Math.max(0, Math.round((new Date(g.died) - new Date(g.born)) / 864e5));
@@ -251,7 +262,7 @@ function analytics({ graves, revs }) {
   });
   const avgLife = Object.entries(life).map(([name, a]) => ({ name, days: Math.round(a.reduce((s, x) => s + x, 0) / a.length), n: a.length })).sort((a, b) => a.days - b.days);
   const done = revs.filter(x => x.done).length;
-  return { total: graves.length, causes: count('cause'), cats: count('cat'),
+  return { week, total: graves.length, causes: count('cause'), cats: count('cat'),
     kinds: { abandoned: graves.filter(g => g.kind !== 'failed').length, failed: graves.filter(g => g.kind === 'failed').length },
     withLesson: graves.filter(g => g.lesson).length, avgLife, shortest: shortest.sort((a, b) => a.days - b.days).slice(0, 3),
     revive: { total: revs.length, done, rate: revs.length ? Math.round(done / revs.length * 100) : 0 } };
@@ -269,26 +280,11 @@ function badText(t) {
 }
 
 function fromRow(r) {
-  const d = v => (v instanceof Date ? v.toISOString().slice(0, 10) : v);
+  const d = v => (v instanceof Date ? v.toLocaleDateString('en-CA') : v);
   return { id: r.id, title: r.title, cat: r.cat, cause: r.cause, epitaph: r.epitaph, born: d(r.born), died: d(r.died),
     by: r.buried_by, revived: r.revived || 0, revived_done: r.revived_done || 0, kind: r.kind || 'abandoned', lesson: r.lesson || '', candles: r.candles, flowers: r.flowers, metoo: r.metoo,
     createdAt: r.created_at instanceof Date ? r.created_at.toISOString() : r.created_at };
 }
-
-const SEED = [
-  { title: 'Her sabah 6\'da koşu', cat: 'Spor', cause: 'Yarın başlarım', epitaph: 'Alarm çaldı. Kimse kalkmadı.', born: '2026-01-01', died: '2026-01-03', by: 'Mezarlık bekçisi', kind: 'abandoned', lesson: 'Sabah 6 yerine akşam 15 dakikayla başlamalıydım.', candles: 14, flowers: 6, metoo: 21 },
-  { title: 'Duolingo İspanyolca serisi', cat: 'Dil öğrenme', cause: 'Dizi maratonu', epitaph: 'Baykuş hâlâ arıyor. Açmayın.', born: '2025-09-12', died: '2026-02-28', by: 'Mezarlık bekçisi', candles: 9, flowers: 11, metoo: 17 },
-  { title: 'Kendi oyun motorumu yazacaktım', cat: 'Yan proje', cause: 'Mükemmeliyetçilik', epitaph: 'Mimarisi kusursuzdu. Kendisi hiç yoktu.', kind: 'failed', lesson: 'Önce çalışan küçük bir sürüm, sonra mükemmellik.', born: '2024-06-01', died: '2024-06-20', by: 'Mezarlık bekçisi', candles: 7, flowers: 3, metoo: 12 },
-  { title: 'Şekeri bırakma kararı', cat: 'Diyet', cause: 'Sınav haftası', epitaph: 'Bir paket bisküviye yenik düştü.', born: '2026-11-01', died: '2026-11-04', by: 'Mezarlık bekçisi', candles: 5, flowers: 8, metoo: 9 },
-  { title: 'Hackathon için mobil uygulama', cat: 'Yan proje', cause: 'Sonuç alamadım', epitaph: '48 saat uyanık kaldı. Demo günü açılmadı.', born: '2026-10-10', died: '2026-10-12', by: 'Mezarlık bekçisi', kind: 'failed', lesson: 'Son 6 saati teste ayır.', candles: 8, flowers: 9, metoo: 6 },
-  { title: 'Yılda 52 kitap hedefi', cat: 'Kitap', cause: 'Hedef çok büyüktü', epitaph: 'Üçüncü kitabın 40. sayfasında huzura erdi.', born: '2026-01-01', died: '2026-03-15', by: 'Mezarlık bekçisi', candles: 4, flowers: 5, metoo: 15 },
-  { title: 'Final haftası çalışma planı', cat: 'Ders', cause: 'Plansız başladım', epitaph: 'Renkli kalemlerle hazırlandı. Hiç açılmadı.', born: '2026-12-01', died: '2026-12-02', by: 'Mezarlık bekçisi', kind: 'abandoned', lesson: 'Plan yerine ilk 25 dakikayı hemen başlat.', candles: 11, flowers: 7, metoo: 19 },
-  { title: 'Gitar öğrenme', cat: 'Hobi', cause: 'Motivasyon kaybı', epitaph: 'Üç akor öğrendi, parmakları pes etti.', born: '2025-05-10', died: '2025-06-02', by: 'Mezarlık bekçisi', kind: 'abandoned', lesson: 'Sevdiğim tek bir şarkıyla başlamalıydım.', candles: 6, flowers: 10, metoo: 8 },
-  { title: 'Staj başvurusu', cat: 'Yan proje', cause: 'Sonuç alamadım', epitaph: '27 başvuru, 1 otomatik ret maili.', born: '2026-03-01', died: '2026-05-30', by: 'Mezarlık bekçisi', kind: 'failed', lesson: 'Her başvuruya özel kısa bir not eklemek işe yarıyor.', candles: 13, flowers: 12, metoo: 10 },
-  { title: 'Spor salonu üyeliği', cat: 'Spor', cause: 'Yarın başlarım', epitaph: 'Bir yıllık ödendi. İki kez gidildi.', born: '2026-01-02', died: '2026-01-20', by: 'Mezarlık bekçisi', kind: 'abandoned', lesson: 'Evden çıkmadan yapılacak 10 dakikalık bir rutin daha gerçekçi.', candles: 9, flowers: 4, metoo: 23 },
-  { title: 'İngilizce sınavından 80 almak', cat: 'Dil öğrenme', cause: 'Hedef çok büyüktü', epitaph: '65 aldı. Yine de gurur duyuyoruz.', born: '2026-09-01', died: '2026-11-15', by: 'Mezarlık bekçisi', kind: 'failed', lesson: 'Deneme sınavlarını sona bırakma.', candles: 7, flowers: 14, metoo: 5 },
-  { title: 'Erken yatma kararı', cat: 'Diğer', cause: 'Dizi maratonu', epitaph: 'Sadece bir bölüm daha dedi. Sabah oldu.', born: '2026-10-05', died: '2026-10-05', by: 'Mezarlık bekçisi', kind: 'abandoned', lesson: 'Telefonu yatak odası dışında şarj et.', candles: 3, flowers: 6, metoo: 27 },
-];
 
 // ---------- Yardımcılar ----------
 const hits = new Map(); // basit istek sınırı: IP başına dakikada 30 yazma
@@ -302,16 +298,29 @@ function send(res, code, body, type = 'application/json; charset=utf-8') {
 }
 function readBody(req) {
   return new Promise((ok, fail) => {
-    let s = ''; req.on('data', c => { s += c; if (s.length > 10000) { fail(new Error('too big')); req.destroy(); } });
-    req.on('end', () => { try { const v = JSON.parse(s || '{}'); ok(v && typeof v === 'object' ? v : {}); } catch (e) { ok({}); } });
+    let s = '', bytes = 0;
+    req.setEncoding('utf8');
+    req.on('data', c => {
+      bytes += Buffer.byteLength(c);
+      if (bytes <= 10000) s += c;
+    });
+    req.on('error', fail);
+    req.on('end', () => {
+      if (bytes > 10000) return fail(Object.assign(new Error('İstek çok büyük.'), { status:413 }));
+      try {
+        const v = JSON.parse(s || '{}');
+        if (v && typeof v === 'object' && !Array.isArray(v)) return ok(v);
+      } catch {}
+      fail(Object.assign(new Error('Geçersiz JSON verisi.'), { status:400 }));
+    });
   });
 }
 const clean = (v, max) => String(v || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, max);
-const isDate = v => !v || /^\d{4}-\d{2}-\d{2}$/.test(v);
+const isDate = v => v==null || (typeof v==='string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && Number.isFinite(Date.parse(v)) && new Date(v).toISOString().slice(0,10)===v && v>='0001-01-01');
 
 // ---------- Takvim hatırlatması (üyeliksiz: Google Takvim bağlantısı ve .ics dosyası) ----------
-// Hedefe göre günler: haftada 7 → her gün, 5 → hafta içi, 3 → Pzt/Çar/Cum, 1 → Çar/Cmt. Süre: mezarın kırıldığı 3 hafta.
-const REMIND_DAYS = { 7: [0, 1, 2, 3, 4, 5, 6], 5: [1, 2, 3, 4, 5], 3: [1, 3, 5], 1: [3, 6] };
+// Üç haftalık hatırlatmaların gün sayısı haftalık hedefle aynı olmalı.
+const REMIND_DAYS = { 7: [0, 1, 2, 3, 4, 5, 6], 5: [1, 2, 3, 4, 5], 3: [1, 3, 5], 1: [3] };
 const RRULE_DAY = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
 const TR_OFFSET = 3 * 3600000; // Türkiye 2016'dan beri yıl boyu UTC+3
 const pad2 = n => String(n).padStart(2, '0');
@@ -355,10 +364,20 @@ function reminderIcs(p, time, site) {
 
 // ---------- Sunucu ----------
 const INDEX = path.join(__dirname, 'public', 'index.html');
+const assets = path.join(__dirname,'public','assets');
+const types={'.webp':'image/webp','.css':'text/css; charset=utf-8','.woff2':'font/woff2','.txt':'text/plain; charset=utf-8'};
 const server = http.createServer(async (req, res) => {
-  const url = new URL(req.url, 'http://x');
+  let url;
+  try { url = new URL(req.url, 'http://x'); }
+  catch { return send(res,400,{error:'Geçersiz adres.'}); }
   const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
   try {
+    if (req.method === 'GET' && /^\/assets\/[a-zA-Z0-9-]+\.(webp|css|woff2|txt)$/.test(url.pathname)) {
+      const file = path.join(assets,path.basename(url.pathname));
+      if (!fs.existsSync(file)) return send(res,404,'Dosya bulunamadı.','text/plain');
+      res.writeHead(200,{'Content-Type':types[path.extname(file)],'Cache-Control':'public, max-age=0, must-revalidate','X-Content-Type-Options':'nosniff'});
+      return fs.createReadStream(file).pipe(res);
+    }
     if (req.method === 'GET' && (url.pathname === '/' || url.pathname === '/index.html'))
       return send(res, 200, fs.readFileSync(INDEX), 'text/html; charset=utf-8');
     if (req.method === 'GET' && (url.pathname === '/gizlilik' || url.pathname === '/gizlilik.html'))
@@ -396,6 +415,7 @@ const server = http.createServer(async (req, res) => {
       if (!isDate(g.born) || !isDate(g.died)) return send(res, 400, { error: 'Tarih biçimi geçersiz.' });
       const bad = badText(g.title) || badText(g.cat) || badText(g.epitaph) || badText(g.lesson) || badText(g.by);
       if (bad) return send(res, 400, { error: bad });
+      if (g.born > trDate() || g.died > trDate()) return send(res,400,{error:'Gelecekteki bir tarihi seçemezsin.'});
       if (g.born && g.died && g.born > g.died) return send(res, 400, { error: 'Ölüm tarihi doğumdan önce olamaz. Bu kadar da erteleme olmaz.' });
       const grave = await store.add(g);
       const me = vid ? await store.me(vid) : null;
@@ -405,7 +425,11 @@ const server = http.createServer(async (req, res) => {
       if (!vid) return send(res, 400, { error: 'Ziyaretçi kimliği eksik.' });
       return send(res, 200, { graves: await store.mine(vid), revivals: await store.myRevivals(vid) });
     }
-    if (req.method === 'GET' && url.pathname === '/api/analytics') return send(res, 200, analytics(await store.allForAnalytics()));
+    if (req.method === 'GET' && url.pathname === '/api/analytics') {
+      const period=Number(url.searchParams.get('days')||0);
+      if (![0,7,30].includes(period)) return send(res,400,{error:'Geçersiz dönem.'});
+      return send(res, 200, analytics(await store.allForAnalytics(), period));
+    }
     if (req.method === 'GET' && url.pathname === '/api/revivals') {
       if (!vid) return send(res, 400, { error: 'Ziyaretçi kimliği eksik.' });
       return send(res, 200, await store.myRevivals(vid));
@@ -428,11 +452,11 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'POST' && rday) {
       if (!vid) return send(res, 400, { error: 'Ziyaretçi kimliği eksik.' });
       const b = await readBody(req);
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(b.day || '')) return send(res, 400, { error: 'Gün geçersiz.' });
+      if (!b.day || !isDate(b.day)) return send(res, 400, { error: 'Gün geçersiz.' });
       const today = trDate(), back = Math.round((Date.parse(today) - Date.parse(b.day)) / 864e5);
       if (back < 0) return send(res, 400, { error: 'Gelecek günleri işaretleyemezsin.' });
       if (back > 6) return send(res, 400, { error: 'Sadece son 7 günü işaretleyebilirsin.' });
-      const x = await store.toggleDay(rday[1], vid, b.day, b.b === true);
+      const x = await store.toggleDay(rday[1], vid, b.day, b.b === true, b.mark === true);
       if (x === 'early') return send(res, 400, { error: 'Diriltmeden önceki günleri işaretleyemezsin.' });
       return x ? send(res, 200, x) : send(res, 404, { error: 'Plan bulunamadı.' });
     }
@@ -479,10 +503,12 @@ const server = http.createServer(async (req, res) => {
     if (url.pathname.startsWith('/api/')) return send(res, 404, { error: 'Burada kimse yatmıyor.' });
     send(res, 404, fs.readFileSync(path.join(__dirname, 'public', '404.html')), 'text/html; charset=utf-8');
   } catch (e) {
+    if (e.status === 400 || e.status === 413) return send(res,e.status,{error:e.message});
     console.error(e);
     send(res, 500, { error: 'Mezarlıkta bir aksilik oldu.' });
   }
 });
 
-store.init().then(() => server.listen(PORT, () => console.log('Erteleme Mezarlığı açık: http://localhost:' + PORT)))
+store.init().then(() => server.listen(PORT, process.env.HOST || '0.0.0.0', () => console.log('Erteleme Mezarlığı açık: http://localhost:' + PORT)))
   .catch(e => { console.error('Veritabanı başlatılamadı', e); process.exit(1); });
+module.exports = server;

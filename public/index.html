@@ -16,14 +16,8 @@
 <meta property="og:locale" content="tr_TR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cpath d=%22M14 60V28a18 18 0 0 1 36 0v32Z%22 fill=%22%23c9b8ff%22/%3E%3Cpath d=%22M24 32q4 4 8 0M36 32q4 4 8 0%22 stroke=%22%233b2f4a%22 stroke-width=%223%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Grenze+Gotisch:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/assets/night.webp">
 <style>
-/* VOICE: sevecen ve tatlı; ertelemeyi suçlamadan, gülümseterek ele alır.
-   IDEA: bahar sabahında küçük bir bahçe mezarlığı; her mezar taşı uyuyan, yanakları pembe bir karakter.
-   PICTURE: tepede uyuyan yüzlü mezar taşları, papatyalar, sevimli bir hayalet ve bulutlar (SVG).
-   COLOUR and TYPE: krem zemin, lavanta ana renk, nane yeşili çiçekler, şeftali vurgu; Baloo 2 + Nunito.
-   LAYOUT: tam genişlik pastel karşılama bandı, altında form solda ve mezar taşı ızgarası sağda, sonra sıralama ve ekip. */
 :root{color-scheme:light dark;--sky1:light-dark(#dff1ff,#1e2148);--sky2:light-dark(#fdf1f6,#3a2d5c);--g1:light-dark(#a8dc8a,#3f6b47);--g2:light-dark(#8fcf72,#355c3d);
 --bg:light-dark(#fff8f0,#1d1a2e);--bg2:light-dark(#f3ecff,#25213a);--ink:light-dark(#3b2f4a,#f3ecff);--mut:light-dark(#7a6c88,#b9aecb);
 --line:light-dark(#e6dcef,#3a3454);--card:light-dark(#ffffff,#2a2541);
@@ -32,33 +26,16 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.05;text-wrap:balance;margin:0;font-weight:800}
-h2,h3:not(.stone h3){font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;letter-spacing:.2px;line-height:1.1}h2{font-size:1.12em}
+h1,h2,h3{font-family:'Space',Nunito,sans-serif;line-height:1.05;text-wrap:balance;margin:0;font-weight:800}
+h2,h3:not(.stone h3){font-family:'Space',Georgia,serif;font-weight:700;letter-spacing:.2px;line-height:1.1}h2{font-size:1.12em}
 .band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--flame);outline-offset:2px}
 .top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:10px max(5vw,16px);background:var(--card);border-bottom:2px solid var(--line);font-weight:700}
-.top a{color:var(--ink);text-decoration:none;min-height:32px;display:inline-flex;align-items:center}.top .brand{font-family:'Baloo 2',sans-serif;font-size:14px;margin-right:auto}
+.top a{color:var(--ink);text-decoration:none;min-height:32px;display:inline-flex;align-items:center}.top .brand{font-family:'Space',sans-serif;font-size:14px;margin-right:auto}
 .balance{background:color-mix(in srgb,var(--flame) 20%,var(--card));padding:6px 12px;border-radius:8px;font-size:13px}
-/* karşılama */
-.hero{background:linear-gradient(#1a1430,#2b2150 55%,#3a2c5e);padding-bottom:0;color:#f3ecff}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:stretch}
-.hero h1{font-family:'Grenze Gotisch',serif;font-weight:700;letter-spacing:.5px;font-size:clamp(36px,7vw,58px);line-height:1.05;color:#f3ecff;text-shadow:0 2px 0 #120d22,0 0 18px rgba(201,184,255,.35)}
-.hero .quote{margin:10px 0 0;border-left:2px solid var(--flame);padding:2px 0 2px 12px;max-width:34em}.hero .quote blockquote{margin:0;font:italic 600 18px/1.35 "Cormorant Garamond",serif;color:#f3ecff}.hero .quote figcaption{margin-top:3px;font-size:12px;color:#b9aecb}
-.hero p.lead{font-size:15px;max-width:34em;color:#d3c8e6;margin:12px 0 18px}
-.howto{margin:0 0 20px;max-width:34em}.howto h2{font-size:17px;color:#f3ecff;margin:0 0 6px}.howto ol{margin:0;padding-left:20px;font-size:13px;line-height:1.55;color:#d3c8e6}.howto li{padding-left:2px}.howto b{color:#f3ecff}
-.steps{list-style:none;padding:0;margin:0 0 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:12px;color:var(--mut)}
-.steps li{background:var(--card);border-radius:16px;padding:10px 12px;box-shadow:0 3px 0 var(--line)}
-.steps b{display:block;font-family:'Baloo 2',sans-serif;color:var(--ink);font-size:13px}
 .cta{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 16px;border-radius:8px;border:0;background:var(--peach);color:var(--accent-ink);font-weight:700;cursor:pointer;text-decoration:none;margin-bottom:22px;box-shadow:0 4px 0 #e9967a}
 .cta:active{transform:translateY(2px);box-shadow:0 2px 0 #e9967a}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:clamp(28px,4vw,56px)}
-.stats div{color:var(--ink);background:var(--card);border-radius:16px;padding:12px 14px;box-shadow:0 3px 0 var(--line)}
-.stats b{display:block;font:800 clamp(16px,3vw,22px)/1.1 'Baloo 2',sans-serif}.stats span{font-size:12px;color:var(--mut)}
-.scene{width:100%;height:100%;max-height:620px;display:block;align-self:stretch}
-.glowl{animation:gl 2.4s ease-in-out infinite alternate}@keyframes gl{to{opacity:.5}}
-.bob{animation:bob 3s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-10px)}}
-@media (prefers-reduced-motion:reduce){.ff,.crawl,.wig{animation:none}.crawl{display:none}.glowl{animation:none}.bob{animation:none}.stone.new{animation:none}}
 /* ana bölüm */
 main .wrap{display:grid;grid-template-columns:340px minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
 .panel{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:22px}
@@ -103,7 +80,7 @@ textarea{resize:vertical;min-height:54px}.row2{display:grid;grid-template-column
 .stone .meta{font-size:12px;color:#5d5068}
 .tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.55);color:#3b2f4a;margin-top:6px}
 .lesson{font-size:12px;text-align:left;background:rgba(255,255,255,.5);border-radius:12px;padding:8px 12px;margin:0 0 10px}
-.lesson b{font-family:'Baloo 2',sans-serif;font-size:12px;display:block;color:#2e7d4f}
+.lesson b{font-family:'Space',sans-serif;font-size:12px;display:block;color:#2e7d4f}
 .acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .acts button{display:flex;flex-direction:row;justify-content:center;align-items:center;gap:6px;min-height:36px;border:0;background:var(--card);border-radius:8px;cursor:pointer;font-size:12px;font-weight:600;padding:6px 2px;box-shadow:0 3px 0 var(--line)}
 .acts button b{font-size:12px}.acts button svg{width:20px;height:20px}
@@ -131,36 +108,36 @@ textarea{resize:vertical;min-height:54px}.row2{display:grid;grid-template-column
 .share{margin-top:10px;text-align:center}.mbox .share{background:var(--card);border-radius:14px;padding:10px}.share img{width:100%;border-radius:14px;margin-top:8px;display:block}.shbtns{display:flex;gap:6px;justify-content:center;margin-top:6px}
 .plans{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
 .plans li{display:flex;flex-direction:column;gap:10px;background:var(--card);border-radius:14px;padding:10px 14px;box-shadow:0 2px 0 var(--line)}
-.ph{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}.ph>div:first-child{display:flex;flex-direction:column}.pst{text-align:right;font-size:12px;color:var(--mut);white-space:nowrap}.pst strong{font:800 22px "Baloo 2",sans-serif;color:var(--flame)}
+.ph{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}.ph>div:first-child{display:flex;flex-direction:column}.pst{text-align:right;font-size:12px;color:var(--mut);white-space:nowrap}.pst strong{font:800 22px "Space",sans-serif;color:var(--flame)}
 .days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px}.day{min-height:40px;border:1.5px solid var(--line);background:var(--bg);border-radius:9px;cursor:pointer;font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px 0}.day small{font-size:9px;font-weight:600;color:var(--mut)}.day.on{background:var(--moss);border-color:var(--moss);color:#fff}.day.on small{color:#e9fff1}.day.today{border-color:var(--flame);border-width:2px}
 .day.pre{border-style:dashed;opacity:.45;cursor:not-allowed}.day.pre.on{background:var(--moss);color:#fff}
 .pact{display:flex;gap:14px;flex-wrap:wrap}.pact button,.miss button{background:none;border:0;padding:0;color:var(--mut);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font:inherit;font-size:12px}.miss button{color:var(--flame);font-weight:700;font-size:13px}
 .miss{font-size:13px;color:var(--mut);margin:0}.gedit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.gedit[hidden],.aconf[hidden]{display:none}.gedit small{grid-column:1/-1;font-size:12px;color:var(--mut)}.gedit button,.aconf button{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:7px 6px;cursor:pointer;font:700 13px Nunito,sans-serif}.gedit button[aria-pressed=true]{border-color:var(--flame)}
 .rmd{display:grid;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}.rmd[hidden]{display:none}.rrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.rrow label{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mut)}.rrow select{font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}.rbtn{display:inline-block;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:7px 12px;font:700 13px Nunito,sans-serif;text-decoration:none}.rbtn:hover,.rbtn:focus-visible{border-color:var(--ink)}.rmd small{font-size:12px;color:var(--mut);line-height:1.5}.aconf{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--mut)}.aconf button:first-of-type{border-color:var(--flame)}.plans li.sleep{opacity:.62}.plans li.sleep:hover,.plans li.sleep:focus-within{opacity:1}.day.bd{background:var(--flame);border-color:var(--flame)}.day.bd small{color:#fff3ee}
 .pb{font-size:13px;color:var(--mut)}.revive label{display:block;font-size:13px;font-weight:700;margin:4px 0 4px}.revive label small{font-weight:400;color:var(--mut)}.revive select{width:100%;margin-bottom:10px}
-.cond{background:var(--bg2);border-left:3px solid var(--moss);padding:9px 12px;font-size:14px}.cond.bad{border-left-color:var(--flame)}.cond q{display:block;quotes:none;font:italic 600 17px "Cormorant Garamond",serif;margin-top:2px}.cond small{display:block;margin-top:6px;color:var(--moss);font-weight:700}
-.cbtn{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.cbtn button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:7px 14px;font:800 14px "Baloo 2",sans-serif;cursor:pointer;min-height:40px}.cbtn .bb{background:var(--flame);border-color:var(--flame);color:#2a1f2e}
+.cond{background:var(--bg2);border-left:3px solid var(--moss);padding:9px 12px;font-size:14px}.cond.bad{border-left-color:var(--flame)}.cond q{display:block;quotes:none;font:italic 600 17px "Space",serif;margin-top:2px}.cond small{display:block;margin-top:6px;color:var(--moss);font-weight:700}
+.cbtn{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.cbtn button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:7px 14px;font:800 14px "Space",sans-serif;cursor:pointer;min-height:40px}.cbtn .bb{background:var(--flame);border-color:var(--flame);color:#2a1f2e}
 .hol{font-size:13px;color:var(--mut);margin:0}
-.mineh{margin-top:30px}.shp{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 13px;font:800 13px "Baloo 2",sans-serif;cursor:pointer;min-height:36px;white-space:nowrap}
+.mineh{margin-top:30px}.shp{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 13px;font:800 13px "Space",sans-serif;cursor:pointer;min-height:36px;white-space:nowrap}
 .wk>div{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}.wk i{display:block;height:9px;background:var(--bg2);border-radius:99px;overflow:hidden}.wk u{display:block;height:100%;background:var(--moss);border-radius:99px}.wk small{display:block;margin-top:5px;font-size:12px;color:var(--mut)}
 .wk.brk u{background:var(--flame)}.ph .wk{margin-top:10px}.pst{flex:0 0 auto}.pst svg{display:block;margin:0 auto 6px;width:min(96px,24vw);height:auto}
 .goals{display:grid;gap:6px;margin-top:10px}.gg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.goals button[aria-checked=true]{border:2px solid var(--flame);background:var(--bg2)}.revive .sug{margin:6px 0 10px}.revive .sug button{background:none;border:0;padding:0;color:var(--flame);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left;display:inline;width:auto;min-height:0}.revive .err{color:#ff8a8a;font-size:13px;font-weight:700;margin:6px 0 0;min-height:0}.goals[hidden]{display:none}.goals h4{margin:4px 0 2px;font:700 13px Nunito,sans-serif}.goals button{text-align:left;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:9px 12px;cursor:pointer;font:inherit;font-size:14px}.goals button:hover,.goals button:focus-visible{border-color:var(--flame)}.goals button small{display:block;font-size:12px;color:var(--mut)}.goals p{margin:4px 0 0;font-size:12px;color:var(--mut)}
-.cele{text-align:center;padding:20px 18px;background:var(--card);border-radius:18px}.cele svg{width:110px;height:156px}.cele .conf{display:block;width:100%;height:40px;margin-bottom:4px}.cele .conf g{animation:fall 1.6s cubic-bezier(.3,.6,.4,1) both}.cele .conf g:nth-child(2){animation-delay:.15s}.cele .conf g:nth-child(3){animation-delay:.3s}.cele .big{font:800 44px/1 "Baloo 2",sans-serif;color:var(--flame);margin:4px 0 6px}
+.cele{text-align:center;padding:20px 18px;background:var(--card);border-radius:18px}.cele svg{width:110px;height:156px}.cele .conf{display:block;width:100%;height:40px;margin-bottom:4px}.cele .conf g{animation:fall 1.6s cubic-bezier(.3,.6,.4,1) both}.cele .conf g:nth-child(2){animation-delay:.15s}.cele .conf g:nth-child(3){animation-delay:.3s}.cele .big{font:800 44px/1 "Space",sans-serif;color:var(--flame);margin:4px 0 6px}
 @keyframes bsShake{0%,100%{transform:none}20%{transform:translateX(-2px) rotate(-1.5deg)}40%{transform:translateX(2px) rotate(1.5deg)}60%{transform:translateX(-1.5px)}80%{transform:translateX(1.5px)}}@keyframes bsDrop{to{transform:translate(10px,var(--dy)) rotate(38deg) scale(.45)}}@keyframes bsCrack{from{stroke-dashoffset:80}to{stroke-dashoffset:0}}@keyframes bsDust{0%{opacity:0;transform:scale(.3)}30%{opacity:.8}100%{opacity:0;transform:scale(1.6) translateY(-8px)}}@keyframes bsGlow{50%{opacity:.5}to{opacity:.22}}@keyframes bsRise{0%{transform:translateY(70px);opacity:0}30%{opacity:1}100%{transform:none;opacity:1}}@keyframes bsDrift{0%,100%{transform:translateX(-2.5px)}50%{transform:translateX(2.5px)}}@keyframes bsSway{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}@keyframes bsFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@keyframes bsPop{0%{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}@keyframes bsTw{50%{transform:scale(1.25) rotate(20deg)}}@keyframes bsIn{from{opacity:0}to{opacity:1}}
 .bs{position:fixed;inset:0;z-index:40;overflow-y:auto;background:linear-gradient(#1a1430,#2b2150 60%,#3a2c5e);color:#f3ecff;text-align:center;display:grid;place-items:center;padding:16px;animation:bsIn .5s both}
 .bs-moon{position:absolute;right:5vw;top:3vh;width:52px;height:52px;border-radius:50%;background:#fff3c4;opacity:.9}
-.bs-in{max-width:520px;width:100%}.bs-top{margin:0 0 2px;font:800 clamp(24px,5.5vw,34px)/1.15 "Baloo 2",sans-serif;color:#fff;text-shadow:0 2px 0 #120d22;opacity:0;animation:bsFade .9s 4.4s forwards}
+.bs-in{max-width:520px;width:100%}.bs-top{margin:0 0 2px;font:800 clamp(24px,5.5vw,34px)/1.15 "Space",sans-serif;color:#fff;text-shadow:0 2px 0 #120d22;opacity:0;animation:bsFade .9s 4.4s forwards}
 .bs-art{width:min(300px,78vw);height:auto;display:block;margin:0 auto}
 .bs-last{transform-box:fill-box;transform-origin:center bottom;animation:bsShake .5s .6s 3,bsDrop 1s 2.1s cubic-bezier(.5,0,.8,.6) forwards}.bs-crk{stroke-dasharray:80;stroke-dashoffset:80;animation:bsCrack .6s 1.2s forwards}
 .bs-dust{transform-box:fill-box;transform-origin:center;opacity:0;animation:bsDust 1.2s 2.9s forwards}.bs-halo{opacity:0;animation:bsGlow 2.5s 3.2s forwards}
 .bs-ghost{opacity:0;animation:bsRise 6s 3.1s cubic-bezier(.16,.84,.3,1) forwards}.bs-drift{animation:bsDrift 4.5s 3.1s cubic-bezier(.45,0,.55,1) infinite}.bs .bs-sway{animation:bsSway 4s 9.1s ease-in-out infinite}.bs .ghw{animation-delay:6s}
-.bs-mc{display:inline-flex;align-items:center;gap:10px;margin:4px 0 8px;font:800 clamp(22px,5vw,32px)/1 "Baloo 2",sans-serif;letter-spacing:.06em;color:#ffd84d;text-shadow:0 3px 0 #9a6b00,0 0 22px rgba(255,216,77,.55);opacity:0;animation:bsPop .7s 5.3s cubic-bezier(.3,1.6,.5,1) forwards}.bs-mc svg{width:26px;height:26px;animation:bsTw 1.4s 6s ease-in-out infinite}
-.bs-t,.bs-q,.bs-btn{opacity:0;animation:bsFade .9s 6s forwards}.bs-t{margin:0 0 4px;color:#d3c8e6;font-size:15px}.bs-q{margin:0 0 16px;font:italic 700 19px "Cormorant Garamond",serif;color:#ffa585}.bs-btn{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;animation-delay:6.8s}.bs-btn .cta{margin:0}.bs .seemore{color:#f3ecff;border-color:#4a4266}
+.bs-mc{display:inline-flex;align-items:center;gap:10px;margin:4px 0 8px;font:800 clamp(22px,5vw,32px)/1 "Space",sans-serif;letter-spacing:.06em;color:#ffd84d;text-shadow:0 3px 0 #9a6b00,0 0 22px rgba(255,216,77,.55);opacity:0;animation:bsPop .7s 5.3s cubic-bezier(.3,1.6,.5,1) forwards}.bs-mc svg{width:26px;height:26px;animation:bsTw 1.4s 6s ease-in-out infinite}
+.bs-t,.bs-q,.bs-btn{opacity:0;animation:bsFade .9s 6s forwards}.bs-t{margin:0 0 4px;color:#d3c8e6;font-size:15px}.bs-q{margin:0 0 16px;font:italic 700 19px "Space",serif;color:#ffa585}.bs-btn{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;animation-delay:6.8s}.bs-btn .cta{margin:0}.bs .seemore{color:#f3ecff;border-color:#4a4266}
 @media (prefers-reduced-motion:reduce){.bs,.bs *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
 @keyframes ghRise{0%{transform:translateY(60px) scale(.6);opacity:0}35%{opacity:1}70%{transform:translateY(-5px)}100%{transform:none;opacity:1}}@keyframes ghBob{50%{transform:translateY(-5px)}}@keyframes ghWave{50%{transform:rotate(-22deg)}}@keyframes ghBlink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
 .ghr{animation:ghRise 1.8s cubic-bezier(.3,.7,.3,1) both;transform-box:fill-box;transform-origin:center bottom}.ghb{animation:ghBob 2.6s ease-in-out infinite}.cele .ghb{animation-delay:1.8s}.ghw{animation:ghWave 1.2s 1.9s ease-in-out 3;transform-box:fill-box;transform-origin:left bottom}.ghe{animation:ghBlink 4s 2s infinite;transform-box:fill-box;transform-origin:center}.cele .ghq{color:var(--flame);font-weight:700;margin:-6px 0 14px}
 @media (prefers-reduced-motion:reduce){.ghr,.ghb,.ghw,.ghe{animation:none}}
-@keyframes fall{from{transform:translateY(-14px);opacity:0}to{transform:none;opacity:1}}@media (prefers-reduced-motion:reduce){.cele .conf g{animation:none}}.cele h3{font:700 26px "Cormorant Garamond",serif;margin:6px 0 2px}.cele p{color:var(--mut);margin:0 0 14px}.cele .shbtns{flex-wrap:wrap}.plans li.src{background:none;box-shadow:none;padding:0 4px;font-size:12px;color:var(--mut)}
+@keyframes fall{from{transform:translateY(-14px);opacity:0}to{transform:none;opacity:1}}@media (prefers-reduced-motion:reduce){.cele .conf g{animation:none}}.cele h3{font:700 26px "Space",serif;margin:6px 0 2px}.cele p{color:var(--mut);margin:0 0 14px}.cele .shbtns{flex-wrap:wrap}.plans li.src{background:none;box-shadow:none;padding:0 4px;font-size:12px;color:var(--mut)}
 @media(max-width:600px){.days{grid-template-columns:repeat(7,minmax(0,1fr))}}.plans li span{color:var(--mut);font-size:13px}.plans li.done span{text-decoration:line-through}.plans em{font-style:normal;font-weight:800;color:#2e7d4f;white-space:nowrap}
 .analiz{background:var(--bg2)}.agrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:12px 0}
 .apan{background:var(--card);border-radius:16px;padding:14px 16px;box-shadow:0 2px 0 var(--line)}.apan h3{font-size:15px;margin-bottom:8px}
@@ -240,7 +217,7 @@ textarea{resize:vertical;min-height:54px}.row2{display:grid;grid-template-column
 .cands svg{width:14px;height:26px}.flame{animation:fl 1.4s ease-in-out infinite alternate;transform-origin:50% 100%;transform-box:fill-box}
 @keyframes fl{50%{transform:scaleY(1.2) skewX(5deg)}100%{transform:scaleY(.9) skewX(-4deg)}}
 .cands .drop{animation:drop .5s cubic-bezier(.3,1.6,.5,1)}@keyframes drop{from{transform:translateY(-40px);opacity:0}}
-.more{position:absolute;top:-6px;right:4px;background:var(--flame);color:#3b2f4a;font:800 12px 'Baloo 2',sans-serif;border-radius:999px;padding:1px 8px}
+.more{position:absolute;top:-6px;right:4px;background:var(--flame);color:#3b2f4a;font:800 12px 'Space',sans-serif;border-radius:999px;padding:1px 8px}
 .glow{position:absolute;inset:auto 0 18px;height:60px;background:radial-gradient(ellipse at 50% 80%,rgba(255,170,90,.55),transparent 70%);pointer-events:none;opacity:0;transition:opacity .4s}
 .lit .glow{opacity:1}
 .detail{background:var(--card);border-top:2px solid var(--line);padding:14px max(5vw,16px);display:flex;gap:10px 24px;flex-wrap:wrap;align-items:center}
@@ -250,7 +227,7 @@ textarea{resize:vertical;min-height:54px}.row2{display:grid;grid-template-column
 .team h2{font-size:clamp(28px,4vw,40px);margin-bottom:14px}
 .team .people{display:flex;flex-wrap:wrap;gap:16px}
 .person{background:var(--card);border-radius:12px;padding:18px 22px;min-width:240px;box-shadow:0 3px 0 var(--line)}
-.person b{font:800 16px 'Baloo 2',sans-serif;display:block}.person span{color:var(--mut);display:block}.person small{display:block;margin-top:4px;font-size:12px;color:var(--mut)}
+.person b{font:800 16px 'Space',sans-serif;display:block}.person span{color:var(--mut);display:block}.person small{display:block;margin-top:4px;font-size:12px;color:var(--mut)}
 .team h2{font-size:clamp(22px,3vw,30px)}.team .note{max-width:44em;margin:0 0 14px}
 footer{padding:26px max(5vw,16px);font-size:12px;color:var(--mut);text-align:center}
 .modal{position:fixed;inset:0;z-index:20;background:rgba(12,9,24,.8);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px;overflow-y:auto}.modal[hidden]{display:none}
@@ -265,68 +242,42 @@ footer{padding:26px max(5vw,16px);font-size:12px;color:var(--mut);text-align:cen
 @media(max-width:900px){main .wrap,.hero .wrap{grid-template-columns:minmax(0,1fr)}.scene{height:auto;max-height:420px}}
 @media(max-width:600px){.steps{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.row2{grid-template-columns:1fr}}
 </style>
+<link rel="stylesheet" href="/assets/night.css">
 </head>
 <body>
-<nav class="top"><a href="/" class="brand">Erteleme Mezarlığı</a><span class="balance" title="Başta 1 mum hakkın var. Bir işi dirilttiğinde 3 mum kazanırsın.">Mum hakkın: <b id="bal">–</b></span></nav>
-<header class="band hero">
-  <div class="wrap">
-    <div>
-      <h1>Erteleme Mezarlığı</h1>
-      <figure class="quote" id="quote" hidden><blockquote id="qText"></blockquote><figcaption id="qSrc"></figcaption></figure>
-      <p class="lead">Yarım bıraktığın ya da denediğin ama sonuç alamadığın işi burada uğurla, sebebini adlandır, dersini çıkar ve hazır olunca küçük bir adımla yeniden başla.</p>
-      <div class="howto"><h2>Nasıl kullanılır?</h2><ol>
-        <li><b>Göm:</b> Yarım kalan işini, sebebini ve çıkardığın dersi yaz.</li>
-        <li><b>Dirilt:</b> Bir mezar taşına dokun, küçük bir ilk adım ve haftalık hedef seç.</li>
-        <li><b>Takip et:</b> “Diriltme planlarım” bölümünde çalıştığın günleri işaretle.</li>
-        <li><b>Mum yak, çiçek bırak:</b> Başta 1 mum hakkın var, her diriltmede 3 mum kazanırsın. Çiçek ücretsiz.</li>
-      </ol></div>
-      <a class="cta" href="#gom">Yarım kalan bir işi göm</a>
-      <div class="stats" aria-live="polite">
-        <div><b id="sGraves">–</b><span>uğurlanan iş</span></div>
-        <div><b id="sFailed">–</b><span>denendi, sonuç alınamadı</span></div>
-        <div><b id="sLessons">–</b><span>çıkarılan ders</span></div>
-        <div><b id="sCause" style="font-size:clamp(12px,1.4vw,14px)">–</b><span>en sık sebep</span></div>
-      </div>
-    </div>
-    <svg class="scene" viewBox="0 0 640 600" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Ay ışığında çiçekli bir tepe, uyuyan mezar taşları, siyah bir ağaç silüeti, yarasalar ve sevimli bir hayalet">
-      <defs>
-        <g id="tomb"><rect x="-44" y="-12" width="88" height="12" fill="#e3e3e3"/><rect x="-44" y="-15" width="88" height="4" fill="#a9a9a9"/><path d="M-34 -14V-64a34 34 0 0 1 68 0V-14Z"/><path d="M-34 -14V-64a34 34 0 0 1 68 0V-14Z" fill="#3b2f4a" opacity=".12"/><path d="M-34 -14V-64a30 32 0 0 1 60 0V-14Z"/><path d="M-20 -62q5 6 10 0M6 -62q5 6 10 0" stroke="#3b2f4a" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="-23" cy="-50" rx="6" ry="3.5" fill="#ff9fb2" opacity=".85"/><ellipse cx="19" cy="-50" rx="6" ry="3.5" fill="#ff9fb2" opacity=".85"/><path d="M-7 -50q5 5 10 0" stroke="#3b2f4a" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M-50 0c0-8-3-13-7-16c6 2 10 8 10 16ZM-44 0c1-9 5-15 10-18c-3 6-5 11-5 18Z" fill="#7cc35a"/><path d="M38 0c1-10 6-16 13-19c-5 7-7 12-8 19ZM46 0c2-6 6-9 11-11c-4 4-6 7-7 11Z" fill="#5aa045"/></g>
-        
-        <g id="daisy"><g fill="#d9ceff"><circle cy="-6" r="4.5"/><circle cx="6" r="4.5"/><circle cy="6" r="4.5"/><circle cx="-6" r="4.5"/></g><circle r="3.8" fill="#ffd166"/></g>
-        <radialGradient id="mg"><stop offset="0" stop-color="#dfe6f2" stop-opacity=".55"/><stop offset="1" stop-color="#dfe6f2" stop-opacity="0"/></radialGradient>
-        <g id="bat"><path d="M0 0c-6-8-16-10-24-6c5 1 8 4 8 8c-4-2-8-1-10 2c6 0 10 3 12 6c4-4 9-7 14-10c5 3 10 6 14 10c2-3 6-6 12-6c-2-3-6-4-10-2c0-4 3-7 8-8c-8-4-18-2-24 6Z" fill="#2a2140"/><ellipse cy="2" rx="7" ry="8" fill="#2a2140"/><path d="M-5-5l-2-6l5 3ZM5-5l2-6l-5 3Z" fill="#2a2140"/><circle cx="-2.6" cy="0" r="1.8" fill="#fff"/><circle cx="2.6" cy="0" r="1.8" fill="#fff"/><ellipse cx="-4.5" cy="4" rx="1.8" ry="1" fill="#ff9fb2"/><ellipse cx="4.5" cy="4" rx="1.8" ry="1" fill="#ff9fb2"/></g>
-      </defs>
-      <g fill="#fff" opacity=".85"><circle cx="70" cy="60" r="1.6"/><circle cx="160" cy="130" r="1.2"/><circle cx="250" cy="40" r="1.8"/><circle cx="340" cy="110" r="1.2"/><circle cx="300" cy="210" r="1"/><circle cx="600" cy="250" r="1.4"/><circle cx="40" cy="200" r="1.1"/><circle cx="420" cy="30" r="1.3"/><circle cx="210" cy="280" r="1"/></g>
-      <circle cx="500" cy="130" r="120" fill="url(#mg)"/>
-      <defs><radialGradient id="msil" cx=".38" cy=".35" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#e6ebf3"/><stop offset="1" stop-color="#bcc5d6"/></radialGradient></defs><circle cx="500" cy="130" r="58" fill="url(#msil)"/><circle cx="526" cy="112" r="52" fill="#3a2d5c" opacity=".0"/>
-      <circle cx="482" cy="112" r="9" fill="#c9d1df"/><circle cx="520" cy="150" r="6" fill="#c9d1df"/><circle cx="505" cy="100" r="4" fill="#c9d1df"/>
-      <path d="M488 140q8 7 16 0" stroke="#7d869c" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M478 126q5 5 10 0M508 126q5 5 10 0" stroke="#7d869c" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="472" cy="138" rx="6" ry="3.5" fill="#ffb0be" opacity=".8"/><ellipse cx="526" cy="138" rx="6" ry="3.5" fill="#ffb0be" opacity=".8"/>
-      <g class="bob"><use href="#bat" transform="translate(330 120) scale(1.3)"/><use href="#bat" transform="translate(400 230) scale(.9) rotate(-8)"/><use href="#bat" transform="translate(220 180) scale(1) rotate(10)"/></g>
-      <g fill="none" stroke="#141019" stroke-linecap="round"><path d="M80.0 540.0Q58.6 504.7 76.3 457.6" stroke-width="16.0"/><path d="M76.3 457.6Q98.2 422.6 81.3 375.2" stroke-width="12.8"/><path d="M76.3 457.6Q99.2 428.3 123.5 400.2" stroke-width="6.4"/><path d="M123.5 400.2Q143.9 388.8 164.5 377.6" stroke-width="4.0"/><path d="M164.5 377.6Q177.3 387.6 195.0 389.2" stroke-width="2.5"/><path d="M195.0 389.2Q201.9 398.2 204.3 409.9" stroke-width="1.5"/><path d="M204.3 409.9Q211.2 414.6 217.5 420.1" stroke-width="0.9"/><path d="M204.3 409.9Q210.2 414.8 218.1 416.5" stroke-width="0.9"/><path d="M195.0 389.2Q205.0 393.0 216.3 390.9" stroke-width="1.5"/><path d="M216.3 390.9Q224.0 392.2 231.7 393.4" stroke-width="0.9"/><path d="M216.3 390.9Q222.6 388.4 228.1 384.2" stroke-width="0.9"/><path d="M164.5 377.6Q171.9 364.4 179.1 351.0" stroke-width="2.5"/><path d="M179.1 351.0Q189.5 346.8 201.1 346.6" stroke-width="1.5"/><path d="M201.1 346.6Q208.2 349.5 215.3 352.4" stroke-width="0.9"/><path d="M201.1 346.6Q209.2 346.2 217.3 347.9" stroke-width="0.9"/><path d="M201.1 346.6Q208.1 345.4 215.2 346.9" stroke-width="0.9"/><path d="M179.1 351.0Q187.9 345.2 194.6 336.9" stroke-width="1.5"/><path d="M194.6 336.9Q199.7 330.5 202.7 322.8" stroke-width="0.9"/><path d="M194.6 336.9Q195.8 330.5 199.9 324.9" stroke-width="0.9"/><path d="M123.5 400.2Q131.7 372.0 147.2 346.4" stroke-width="4.0"/><path d="M147.2 346.4Q156.4 327.0 170.2 310.2" stroke-width="2.5"/><path d="M170.2 310.2Q185.9 304.3 203.4 304.8" stroke-width="1.5"/><path d="M203.4 304.8Q214.2 308.8 225.2 312.5" stroke-width="0.9"/><path d="M203.4 304.8Q210.4 313.1 221.5 316.8" stroke-width="0.9"/><path d="M203.4 304.8Q214.3 300.2 222.0 290.2" stroke-width="0.9"/><path d="M170.2 310.2Q183.9 301.0 192.6 285.8" stroke-width="1.5"/><path d="M192.6 285.8Q205.6 284.3 218.2 280.4" stroke-width="0.9"/><path d="M192.6 285.8Q189.8 274.4 193.8 262.3" stroke-width="0.9"/><path d="M147.2 346.4Q132.5 329.1 125.8 306.3" stroke-width="2.5"/><path d="M125.8 306.3Q116.2 292.2 101.5 282.2" stroke-width="1.5"/><path d="M101.5 282.2Q102.6 271.6 96.7 261.3" stroke-width="0.9"/><path d="M101.5 282.2Q97.8 269.1 86.9 259.2" stroke-width="0.9"/><path d="M101.5 282.2Q88.4 284.3 75.5 286.7" stroke-width="0.9"/><path d="M125.8 306.3Q114.9 296.3 108.4 282.3" stroke-width="1.5"/><path d="M108.4 282.3Q110.5 270.8 116.2 260.3" stroke-width="0.9"/><path d="M108.4 282.3Q98.9 276.1 86.9 274.9" stroke-width="0.9"/><path d="M108.4 282.3Q97.8 281.7 88.6 274.8" stroke-width="0.9"/><path d="M81.3 375.2Q51.4 346.7 56.2 296.6" stroke-width="10.2"/><path d="M81.3 375.2Q50.9 353.8 18.3 335.9" stroke-width="5.1"/><path d="M18.3 335.9Q13.1 307.2 2.0 280.0" stroke-width="3.2"/><path d="M2.0 280.0Q-4.8 260.0 0.1 237.8" stroke-width="2.0"/><path d="M0.1 237.8Q4.1 221.8 8.2 205.7" stroke-width="1.2"/><path d="M8.2 205.7Q12.5 196.3 16.0 186.6" stroke-width="0.8"/><path d="M8.2 205.7Q10.3 195.3 6.0 184.6" stroke-width="0.8"/><path d="M0.1 237.8Q-6.0 223.9 -6.9 208.2" stroke-width="1.2"/><path d="M-6.9 208.2Q-6.7 197.1 -6.3 186.0" stroke-width="0.8"/><path d="M-6.9 208.2Q-18.0 205.6 -26.8 197.3" stroke-width="0.8"/><path d="M2.0 280.0Q-0.8 258.6 -5.8 237.6" stroke-width="2.0"/><path d="M-5.8 237.6Q3.4 226.4 6.1 211.1" stroke-width="1.2"/><path d="M6.1 211.1Q6.5 200.4 4.8 189.7" stroke-width="0.8"/><path d="M6.1 211.1Q3.4 200.2 -4.3 191.3" stroke-width="0.8"/><path d="M-5.8 237.6Q-9.7 222.9 -9.3 207.5" stroke-width="1.2"/><path d="M-9.3 207.5Q-4.2 197.7 1.1 187.9" stroke-width="0.8"/><path d="M-9.3 207.5Q-7.0 197.6 0.6 189.8" stroke-width="0.8"/><path d="M-9.3 207.5Q-15.8 199.8 -25.6 195.6" stroke-width="0.8"/><path d="M18.3 335.9Q-5.8 348.6 -34.2 350.6" stroke-width="3.2"/><path d="M-34.2 350.6Q-48.4 335.0 -70.7 329.4" stroke-width="2.0"/><path d="M-70.7 329.4Q-85.0 325.5 -99.9 324.8" stroke-width="1.2"/><path d="M-99.9 324.8Q-109.8 323.6 -119.6 327.4" stroke-width="0.8"/><path d="M-99.9 324.8Q-109.4 330.1 -119.1 335.1" stroke-width="0.8"/><path d="M-99.9 324.8Q-106.3 317.3 -116.9 314.9" stroke-width="0.8"/><path d="M-70.7 329.4Q-86.2 328.0 -101.6 325.5" stroke-width="1.2"/><path d="M-101.6 325.5Q-112.1 325.8 -122.1 330.3" stroke-width="0.8"/><path d="M-101.6 325.5Q-110.5 319.7 -122.1 319.9" stroke-width="0.8"/><path d="M-101.6 325.5Q-111.6 319.7 -122.4 315.6" stroke-width="0.8"/><path d="M-34.2 350.6Q-49.6 360.8 -70.1 359.6" stroke-width="2.0"/><path d="M-70.1 359.6Q-81.7 360.4 -92.9 355.1" stroke-width="1.2"/><path d="M-92.9 355.1Q-98.5 350.6 -104.8 347.1" stroke-width="0.8"/><path d="M-92.9 355.1Q-99.7 350.1 -107.2 346.2" stroke-width="0.8"/><path d="M-70.1 359.6Q-81.4 368.5 -91.3 379.1" stroke-width="1.2"/><path d="M-91.3 379.1Q-99.9 384.6 -106.6 392.6" stroke-width="0.8"/><path d="M-91.3 379.1Q-98.7 387.3 -101.4 398.7" stroke-width="0.8"/><path d="M-91.3 379.1Q-96.0 387.4 -94.9 397.8" stroke-width="0.8"/><path d="M56.2 296.6Q76.6 270.6 78.9 234.6" stroke-width="5.7"/><path d="M78.9 234.6Q102.2 231.2 123.6 219.6" stroke-width="3.6"/><path d="M123.6 219.6Q138.1 227.6 156.1 226.3" stroke-width="2.2"/><path d="M156.1 226.3Q169.1 226.6 181.1 219.5" stroke-width="1.4"/><path d="M181.1 219.5Q190.8 218.3 200.5 216.9" stroke-width="0.8"/><path d="M181.1 219.5Q186.7 212.3 195.4 208.2" stroke-width="0.8"/><path d="M156.1 226.3Q166.6 227.0 176.8 222.5" stroke-width="1.4"/><path d="M176.8 222.5Q183.7 226.3 191.6 228.1" stroke-width="0.8"/><path d="M176.8 222.5Q183.6 218.7 189.2 213.1" stroke-width="0.8"/><path d="M123.6 219.6Q130.0 206.3 135.6 192.7" stroke-width="2.2"/><path d="M135.6 192.7Q137.3 181.1 138.2 169.4" stroke-width="1.4"/><path d="M138.2 169.4Q140.6 162.1 147.3 157.1" stroke-width="0.8"/><path d="M138.2 169.4Q138.7 160.9 140.7 152.6" stroke-width="0.8"/><path d="M135.6 192.7Q144.5 187.2 153.0 181.2" stroke-width="1.4"/><path d="M153.0 181.2Q159.7 181.2 166.3 179.7" stroke-width="0.8"/><path d="M153.0 181.2Q158.7 178.2 165.3 177.3" stroke-width="0.8"/><path d="M78.9 234.6Q93.6 220.0 99.2 198.4" stroke-width="3.6"/><path d="M99.2 198.4Q97.5 184.6 104.3 171.1" stroke-width="2.2"/><path d="M104.3 171.1Q110.5 164.1 116.8 157.3" stroke-width="1.4"/><path d="M116.8 157.3Q122.4 154.1 129.4 154.8" stroke-width="0.8"/><path d="M116.8 157.3Q121.8 152.4 123.4 145.0" stroke-width="0.8"/><path d="M104.3 171.1Q110.5 163.4 114.9 154.5" stroke-width="1.4"/><path d="M114.9 154.5Q119.8 148.9 127.7 147.1" stroke-width="0.8"/><path d="M114.9 154.5Q120.0 149.7 126.9 147.4" stroke-width="0.8"/><path d="M99.2 198.4Q105.7 186.3 106.4 171.9" stroke-width="2.2"/><path d="M106.4 171.9Q110.5 163.5 112.9 154.4" stroke-width="1.4"/><path d="M112.9 154.4Q115.3 148.7 113.8 142.2" stroke-width="0.8"/><path d="M112.9 154.4Q112.6 148.0 113.8 141.6" stroke-width="0.8"/><path d="M106.4 171.9Q106.2 162.6 110.0 153.6" stroke-width="1.4"/><path d="M110.0 153.6Q108.3 147.8 106.1 142.3" stroke-width="0.8"/><path d="M110.0 153.6Q109.1 147.1 110.9 140.6" stroke-width="0.8"/><path d="M56.2 296.6Q44.7 265.7 43.1 231.9" stroke-width="5.7"/><path d="M43.1 231.9Q37.8 207.5 30.9 183.4" stroke-width="3.6"/><path d="M30.9 183.4Q25.6 168.7 26.3 152.4" stroke-width="2.2"/><path d="M26.3 152.4Q30.2 140.7 36.5 130.0" stroke-width="1.4"/><path d="M36.5 130.0Q43.5 126.2 48.9 120.1" stroke-width="0.8"/><path d="M36.5 130.0Q44.1 125.2 47.6 115.9" stroke-width="0.8"/><path d="M26.3 152.4Q23.1 143.1 18.8 134.3" stroke-width="1.4"/><path d="M18.8 134.3Q17.4 128.3 13.5 123.1" stroke-width="0.8"/><path d="M18.8 134.3Q13.8 129.7 8.3 125.9" stroke-width="0.8"/><path d="M30.9 183.4Q14.4 179.7 0.4 168.9" stroke-width="2.2"/><path d="M0.4 168.9Q-7.0 160.6 -11.2 149.8" stroke-width="1.4"/><path d="M-11.2 149.8Q-11.7 141.0 -12.3 132.2" stroke-width="0.8"/><path d="M-11.2 149.8Q-15.8 142.4 -24.5 138.4" stroke-width="0.8"/><path d="M0.4 168.9Q-12.6 166.8 -23.6 157.9" stroke-width="1.4"/><path d="M-23.6 157.9Q-34.2 158.3 -44.0 152.5" stroke-width="0.8"/><path d="M-23.6 157.9Q-33.9 160.1 -44.0 163.1" stroke-width="0.8"/><path d="M43.1 231.9Q53.2 207.8 53.0 180.5" stroke-width="3.6"/><path d="M53.0 180.5Q59.9 161.6 75.0 146.8" stroke-width="2.2"/><path d="M75.0 146.8Q84.7 138.7 94.1 130.3" stroke-width="1.4"/><path d="M94.1 130.3Q103.9 128.9 112.8 123.5" stroke-width="0.8"/><path d="M94.1 130.3Q99.5 123.2 107.7 118.7" stroke-width="0.8"/><path d="M75.0 146.8Q84.8 134.3 96.6 123.4" stroke-width="1.4"/><path d="M96.6 123.4Q108.4 121.5 119.5 116.5" stroke-width="0.8"/><path d="M96.6 123.4Q95.9 113.3 98.3 103.1" stroke-width="0.8"/><path d="M53.0 180.5Q59.3 161.5 71.8 145.2" stroke-width="2.2"/><path d="M71.8 145.2Q73.4 130.1 77.3 115.3" stroke-width="1.4"/><path d="M77.3 115.3Q84.0 107.5 89.2 98.4" stroke-width="0.8"/><path d="M77.3 115.3Q74.6 104.9 72.6 94.3" stroke-width="0.8"/><path d="M71.8 145.2Q82.1 137.6 92.4 130.1" stroke-width="1.4"/><path d="M92.4 130.1Q99.9 125.2 105.2 117.6" stroke-width="0.8"/><path d="M92.4 130.1Q96.5 122.6 98.2 113.9" stroke-width="0.8"/><path d="M56.2 296.6Q29.0 277.9 13.7 246.1" stroke-width="5.7"/><path d="M13.7 246.1Q1.6 227.3 -13.1 210.3" stroke-width="3.6"/><path d="M-13.1 210.3Q-26.7 201.9 -42.9 198.9" stroke-width="2.2"/><path d="M-42.9 198.9Q-54.2 202.0 -66.3 197.1" stroke-width="1.4"/><path d="M-66.3 197.1Q-73.1 192.2 -77.3 184.7" stroke-width="0.8"/><path d="M-66.3 197.1Q-75.5 198.3 -84.4 201.2" stroke-width="0.8"/><path d="M-42.9 198.9Q-51.8 191.5 -59.4 182.6" stroke-width="1.4"/><path d="M-59.4 182.6Q-58.9 174.6 -62.4 167.0" stroke-width="0.8"/><path d="M-59.4 182.6Q-68.1 180.8 -77.0 180.2" stroke-width="0.8"/><path d="M-13.1 210.3Q-17.0 195.3 -19.9 180.0" stroke-width="2.2"/><path d="M-19.9 180.0Q-20.1 170.2 -24.8 161.0" stroke-width="1.4"/><path d="M-24.8 161.0Q-26.3 154.3 -29.8 148.2" stroke-width="0.8"/><path d="M-24.8 161.0Q-30.8 156.5 -35.9 150.8" stroke-width="0.8"/><path d="M-19.9 180.0Q-22.6 168.3 -25.9 156.7" stroke-width="1.4"/><path d="M-25.9 156.7Q-23.1 149.8 -19.7 143.0" stroke-width="0.8"/><path d="M-25.9 156.7Q-27.7 147.4 -34.4 139.7" stroke-width="0.8"/><path d="M13.7 246.1Q-8.6 246.1 -30.8 242.7" stroke-width="3.6"/><path d="M-30.8 242.7Q-44.9 244.2 -59.2 241.4" stroke-width="2.2"/><path d="M-59.2 241.4Q-70.1 243.1 -81.3 242.7" stroke-width="1.4"/><path d="M-81.3 242.7Q-88.4 246.6 -96.1 249.3" stroke-width="0.8"/><path d="M-81.3 242.7Q-88.9 242.7 -96.0 246.7" stroke-width="0.8"/><path d="M-59.2 241.4Q-66.8 248.6 -76.0 254.0" stroke-width="1.4"/><path d="M-76.0 254.0Q-83.2 255.2 -90.2 256.9" stroke-width="0.8"/><path d="M-76.0 254.0Q-81.1 258.0 -88.3 258.3" stroke-width="0.8"/><path d="M-30.8 242.7Q-43.1 235.3 -56.1 229.2" stroke-width="2.2"/><path d="M-56.1 229.2Q-59.1 219.6 -61.9 209.9" stroke-width="1.4"/><path d="M-61.9 209.9Q-56.3 205.1 -54.0 197.5" stroke-width="0.8"/><path d="M-61.9 209.9Q-64.0 202.4 -60.7 194.4" stroke-width="0.8"/><path d="M-56.1 229.2Q-64.3 233.7 -73.9 234.8" stroke-width="1.4"/><path d="M-73.9 234.8Q-78.5 238.5 -82.3 243.1" stroke-width="0.8"/><path d="M-73.9 234.8Q-77.5 239.8 -79.4 245.8" stroke-width="0.8"/><path d="M58 544Q76 530 80 500Q86 530 104 544Z" fill="#141019" stroke="none"/><path d="M622.0 520.0Q609.1 484.8 633.1 445.8" stroke-width="16.0"/><path d="M633.1 445.8Q653.8 414.5 639.4 371.1" stroke-width="12.8"/><path d="M633.1 445.8Q605.7 426.1 589.8 394.1" stroke-width="6.4"/><path d="M589.8 394.1Q588.8 368.3 586.9 342.5" stroke-width="4.0"/><path d="M586.9 342.5Q586.6 325.7 585.1 308.8" stroke-width="2.5"/><path d="M585.1 308.8Q589.7 297.6 599.9 289.7" stroke-width="1.5"/><path d="M599.9 289.7Q605.5 283.5 610.6 276.8" stroke-width="0.9"/><path d="M599.9 289.7Q597.5 281.3 598.5 272.2" stroke-width="0.9"/><path d="M585.1 308.8Q579.6 299.0 581.4 286.5" stroke-width="1.5"/><path d="M581.4 286.5Q580.6 278.9 576.9 271.9" stroke-width="0.9"/><path d="M581.4 286.5Q586.1 279.5 587.8 271.0" stroke-width="0.9"/><path d="M586.9 342.5Q581.8 323.6 570.7 306.8" stroke-width="2.5"/><path d="M570.7 306.8Q571.3 293.5 580.3 281.9" stroke-width="1.5"/><path d="M580.3 281.9Q590.2 280.5 598.0 272.7" stroke-width="0.9"/><path d="M580.3 281.9Q588.6 276.7 593.6 267.5" stroke-width="0.9"/><path d="M570.7 306.8Q567.8 294.3 573.7 281.3" stroke-width="1.5"/><path d="M573.7 281.3Q580.8 277.0 587.5 272.1" stroke-width="0.9"/><path d="M573.7 281.3Q580.0 274.4 583.6 265.6" stroke-width="0.9"/><path d="M589.8 394.1Q576.0 377.1 572.9 353.7" stroke-width="4.0"/><path d="M572.9 353.7Q566.2 340.8 554.3 331.4" stroke-width="2.5"/><path d="M554.3 331.4Q547.1 322.4 536.6 316.8" stroke-width="1.5"/><path d="M536.6 316.8Q529.3 312.7 521.6 309.3" stroke-width="0.9"/><path d="M536.6 316.8Q529.8 312.5 526.0 304.8" stroke-width="0.9"/><path d="M536.6 316.8Q528.2 317.1 520.1 320.0" stroke-width="0.9"/><path d="M554.3 331.4Q552.2 321.9 550.5 312.3" stroke-width="1.5"/><path d="M550.5 312.3Q554.2 307.2 557.6 301.9" stroke-width="0.9"/><path d="M550.5 312.3Q543.5 310.4 538.4 304.2" stroke-width="0.9"/><path d="M572.9 353.7Q573.0 339.9 572.2 326.0" stroke-width="2.5"/><path d="M572.2 326.0Q572.6 317.4 578.1 309.7" stroke-width="1.5"/><path d="M578.1 309.7Q579.4 303.0 579.3 296.1" stroke-width="0.9"/><path d="M578.1 309.7Q577.7 303.7 578.0 297.7" stroke-width="0.9"/><path d="M572.2 326.0Q566.0 318.8 562.4 309.7" stroke-width="1.5"/><path d="M562.4 309.7Q563.7 302.5 560.8 295.1" stroke-width="0.9"/><path d="M562.4 309.7Q561.8 302.5 562.9 295.2" stroke-width="0.9"/><path d="M562.4 309.7Q555.3 308.9 548.3 308.7" stroke-width="0.9"/><path d="M639.4 371.1Q619.4 339.4 634.6 296.2" stroke-width="10.2"/><path d="M639.4 371.1Q667.2 352.0 691.8 328.5" stroke-width="5.1"/><path d="M691.8 328.5Q713.0 320.1 728.7 301.5" stroke-width="3.2"/><path d="M728.7 301.5Q742.2 290.2 760.3 286.2" stroke-width="2.0"/><path d="M760.3 286.2Q773.0 280.3 783.4 270.6" stroke-width="1.2"/><path d="M783.4 270.6Q793.2 269.3 802.8 273.8" stroke-width="0.8"/><path d="M783.4 270.6Q793.5 267.0 802.3 260.3" stroke-width="0.8"/><path d="M760.3 286.2Q770.6 278.3 779.8 269.0" stroke-width="1.2"/><path d="M779.8 269.0Q789.1 272.4 799.4 272.3" stroke-width="0.8"/><path d="M779.8 269.0Q786.0 261.8 790.8 253.5" stroke-width="0.8"/><path d="M728.7 301.5Q744.4 298.0 760.8 299.2" stroke-width="2.0"/><path d="M760.8 299.2Q769.1 306.1 778.8 311.1" stroke-width="1.2"/><path d="M778.8 311.1Q785.4 315.9 788.8 324.1" stroke-width="0.8"/><path d="M778.8 311.1Q781.8 318.9 789.7 323.8" stroke-width="0.8"/><path d="M760.8 299.2Q767.8 291.2 778.6 287.7" stroke-width="1.2"/><path d="M778.6 287.7Q780.5 280.3 785.3 274.0" stroke-width="0.8"/><path d="M778.6 287.7Q782.9 282.0 790.1 279.3" stroke-width="0.8"/><path d="M691.8 328.5Q715.9 319.5 733.9 299.1" stroke-width="3.2"/><path d="M733.9 299.1Q752.2 297.9 770.5 302.5" stroke-width="2.0"/><path d="M770.5 302.5Q782.1 295.3 796.9 295.9" stroke-width="1.2"/><path d="M796.9 295.9Q806.9 294.0 817.2 295.7" stroke-width="0.8"/><path d="M796.9 295.9Q805.9 293.6 814.4 289.9" stroke-width="0.8"/><path d="M796.9 295.9Q805.9 292.9 812.7 285.4" stroke-width="0.8"/><path d="M770.5 302.5Q784.5 302.8 798.4 304.3" stroke-width="1.2"/><path d="M798.4 304.3Q805.2 310.3 807.8 319.9" stroke-width="0.8"/><path d="M798.4 304.3Q809.1 303.1 819.6 307.9" stroke-width="0.8"/><path d="M798.4 304.3Q804.8 298.3 807.9 289.5" stroke-width="0.8"/><path d="M733.9 299.1Q753.2 300.5 771.9 291.7" stroke-width="2.0"/><path d="M771.9 291.7Q784.5 294.0 797.6 290.9" stroke-width="1.2"/><path d="M797.6 290.9Q804.1 297.7 807.3 307.1" stroke-width="0.8"/><path d="M797.6 290.9Q806.3 293.9 814.6 297.9" stroke-width="0.8"/><path d="M797.6 290.9Q805.6 287.4 814.9 289.0" stroke-width="0.8"/><path d="M771.9 291.7Q783.8 294.9 796.0 296.2" stroke-width="1.2"/><path d="M796.0 296.2Q804.5 294.8 813.1 296.8" stroke-width="0.8"/><path d="M796.0 296.2Q804.4 295.0 812.8 297.5" stroke-width="0.8"/><path d="M796.0 296.2Q801.5 301.8 810.0 303.4" stroke-width="0.8"/><path d="M634.6 296.2Q658.2 277.7 669.5 247.4" stroke-width="5.7"/><path d="M669.5 247.4Q693.1 245.2 716.6 241.8" stroke-width="3.6"/><path d="M716.6 241.8Q732.0 236.8 747.0 231.0" stroke-width="2.2"/><path d="M747.0 231.0Q757.9 228.1 769.1 226.8" stroke-width="1.4"/><path d="M769.1 226.8Q776.6 230.6 781.7 237.8" stroke-width="0.8"/><path d="M769.1 226.8Q774.5 222.0 781.5 219.7" stroke-width="0.8"/><path d="M747.0 231.0Q753.2 221.4 765.0 216.9" stroke-width="1.4"/><path d="M765.0 216.9Q767.6 209.7 774.0 204.5" stroke-width="0.8"/><path d="M765.0 216.9Q767.2 208.5 772.4 201.2" stroke-width="0.8"/><path d="M716.6 241.8Q730.7 229.6 735.8 209.9" stroke-width="2.2"/><path d="M735.8 209.9Q749.5 204.6 761.4 195.5" stroke-width="1.4"/><path d="M761.4 195.5Q771.2 198.6 781.8 197.2" stroke-width="0.8"/><path d="M761.4 195.5Q770.0 187.5 772.5 174.7" stroke-width="0.8"/><path d="M735.8 209.9Q747.2 204.2 754.5 192.6" stroke-width="1.4"/><path d="M754.5 192.6Q764.2 190.3 774.1 188.6" stroke-width="0.8"/><path d="M754.5 192.6Q761.6 186.0 763.8 175.6" stroke-width="0.8"/><path d="M669.5 247.4Q675.8 227.4 681.9 207.4" stroke-width="3.6"/><path d="M681.9 207.4Q693.5 198.8 702.6 187.2" stroke-width="2.2"/><path d="M702.6 187.2Q711.7 182.5 719.0 175.0" stroke-width="1.4"/><path d="M719.0 175.0Q721.1 167.7 725.7 161.4" stroke-width="0.8"/><path d="M719.0 175.0Q719.6 167.9 724.1 161.8" stroke-width="0.8"/><path d="M702.6 187.2Q711.1 179.5 716.7 169.0" stroke-width="1.4"/><path d="M716.7 169.0Q722.1 161.8 729.6 156.3" stroke-width="0.8"/><path d="M716.7 169.0Q724.8 165.4 732.2 160.2" stroke-width="0.8"/><path d="M681.9 207.4Q689.6 194.4 695.9 180.6" stroke-width="2.2"/><path d="M695.9 180.6Q694.8 169.8 701.1 159.5" stroke-width="1.4"/><path d="M701.1 159.5Q700.4 151.4 696.8 143.7" stroke-width="0.8"/><path d="M701.1 159.5Q703.0 151.8 707.3 144.9" stroke-width="0.8"/><path d="M695.9 180.6Q688.5 171.3 686.4 158.8" stroke-width="1.4"/><path d="M686.4 158.8Q690.7 152.6 693.0 145.3" stroke-width="0.8"/><path d="M686.4 158.8Q683.2 151.6 685.1 143.1" stroke-width="0.8"/><path d="M634.6 296.2Q644.5 267.9 638.8 236.4" stroke-width="5.7"/><path d="M638.8 236.4Q630.1 216.2 629.3 193.5" stroke-width="3.6"/><path d="M629.3 193.5Q637.4 180.5 640.8 165.2" stroke-width="2.2"/><path d="M640.8 165.2Q640.7 154.7 642.9 144.3" stroke-width="1.4"/><path d="M642.9 144.3Q639.5 138.0 636.5 131.5" stroke-width="0.8"/><path d="M642.9 144.3Q646.1 138.4 649.9 132.9" stroke-width="0.8"/><path d="M640.8 165.2Q641.5 153.8 642.1 142.4" stroke-width="1.4"/><path d="M642.1 142.4Q638.9 135.4 639.6 127.1" stroke-width="0.8"/><path d="M642.1 142.4Q636.6 136.2 635.2 127.4" stroke-width="0.8"/><path d="M629.3 193.5Q618.0 184.3 605.0 177.4" stroke-width="2.2"/><path d="M605.0 177.4Q599.8 168.8 593.5 161.0" stroke-width="1.4"/><path d="M593.5 161.0Q591.5 154.7 590.1 148.3" stroke-width="0.8"/><path d="M593.5 161.0Q590.7 155.4 588.0 149.7" stroke-width="0.8"/><path d="M605.0 177.4Q598.1 169.4 594.8 159.0" stroke-width="1.4"/><path d="M594.8 159.0Q595.6 152.4 598.6 146.3" stroke-width="0.8"/><path d="M594.8 159.0Q592.6 151.4 590.6 143.7" stroke-width="0.8"/><path d="M638.8 236.4Q623.9 219.6 619.9 195.7" stroke-width="3.6"/><path d="M619.9 195.7Q615.7 179.0 615.5 161.5" stroke-width="2.2"/><path d="M615.5 161.5Q606.8 151.6 603.3 138.2" stroke-width="1.4"/><path d="M603.3 138.2Q594.5 132.4 587.0 125.0" stroke-width="0.8"/><path d="M603.3 138.2Q594.9 134.6 585.4 135.0" stroke-width="0.8"/><path d="M615.5 161.5Q613.9 148.7 608.9 136.5" stroke-width="1.4"/><path d="M608.9 136.5Q610.3 126.4 617.4 118.0" stroke-width="0.8"/><path d="M608.9 136.5Q603.9 128.5 598.7 120.6" stroke-width="0.8"/><path d="M619.9 195.7Q603.4 195.8 588.5 185.9" stroke-width="2.2"/><path d="M588.5 185.9Q576.9 180.8 565.1 176.0" stroke-width="1.4"/><path d="M565.1 176.0Q556.9 170.2 550.0 162.6" stroke-width="0.8"/><path d="M565.1 176.0Q556.6 178.1 548.0 179.9" stroke-width="0.8"/><path d="M588.5 185.9Q578.0 183.1 567.1 181.5" stroke-width="1.4"/><path d="M567.1 181.5Q560.1 184.3 552.2 184.3" stroke-width="0.8"/><path d="M567.1 181.5Q561.7 186.4 556.1 191.0" stroke-width="0.8"/><path d="M634.6 296.2Q629.1 266.8 609.6 241.7" stroke-width="5.7"/><path d="M609.6 241.7Q614.1 221.7 621.8 202.6" stroke-width="3.6"/><path d="M621.8 202.6Q626.6 187.3 635.3 173.6" stroke-width="2.2"/><path d="M635.3 173.6Q646.6 169.3 658.1 165.6" stroke-width="1.4"/><path d="M658.1 165.6Q665.6 166.0 673.0 163.1" stroke-width="0.8"/><path d="M658.1 165.6Q666.3 162.8 672.6 156.3" stroke-width="0.8"/><path d="M635.3 173.6Q642.6 166.2 651.5 160.7" stroke-width="1.4"/><path d="M651.5 160.7Q655.9 154.3 662.8 150.0" stroke-width="0.8"/><path d="M651.5 160.7Q658.3 157.7 664.9 154.2" stroke-width="0.8"/><path d="M621.8 202.6Q626.9 188.4 640.0 178.6" stroke-width="2.2"/><path d="M640.0 178.6Q643.2 167.2 650.3 157.2" stroke-width="1.4"/><path d="M650.3 157.2Q655.5 151.7 658.1 144.2" stroke-width="0.8"/><path d="M650.3 157.2Q650.6 149.6 647.1 142.4" stroke-width="0.8"/><path d="M640.0 178.6Q649.0 173.2 659.5 170.4" stroke-width="1.4"/><path d="M659.5 170.4Q666.1 170.6 671.8 175.2" stroke-width="0.8"/><path d="M659.5 170.4Q664.5 164.0 668.5 156.9" stroke-width="0.8"/><path d="M609.6 241.7Q603.9 218.5 599.1 195.0" stroke-width="3.6"/><path d="M599.1 195.0Q605.8 180.9 608.7 165.3" stroke-width="2.2"/><path d="M608.7 165.3Q616.6 157.3 620.9 146.3" stroke-width="1.4"/><path d="M620.9 146.3Q628.2 144.2 633.7 138.1" stroke-width="0.8"/><path d="M620.9 146.3Q622.3 138.4 624.6 130.7" stroke-width="0.8"/><path d="M608.7 165.3Q614.6 154.4 622.4 144.7" stroke-width="1.4"/><path d="M622.4 144.7Q630.1 143.4 637.1 139.3" stroke-width="0.8"/><path d="M622.4 144.7Q618.1 138.1 617.8 129.5" stroke-width="0.8"/><path d="M599.1 195.0Q589.1 180.8 572.3 172.7" stroke-width="2.2"/><path d="M572.3 172.7Q560.7 171.4 550.6 163.9" stroke-width="1.4"/><path d="M550.6 163.9Q544.3 158.3 540.8 150.1" stroke-width="0.8"/><path d="M550.6 163.9Q542.9 168.8 532.6 167.8" stroke-width="0.8"/><path d="M572.3 172.7Q562.4 163.9 547.6 162.7" stroke-width="1.4"/><path d="M547.6 162.7Q544.8 153.8 537.7 146.8" stroke-width="0.8"/><path d="M547.6 162.7Q540.0 156.0 534.7 147.1" stroke-width="0.8"/><path d="M600 524Q618 510 622 480Q628 510 646 524Z" fill="#141019" stroke="none"/></g>
-      <g fill="#241c3a"><path d="M300 452v-44h-8v-10h8v-8h8v8h8v10h-8v44Z"/><path d="M380 446l8-62l8 62Z"/><rect x="374" y="440" width="28" height="10"/><path d="M180 466v-30h-6v-7h6v-6h6v6h6v7h-6v30Z"/></g>
-      <path d="M0 470Q170 400 340 452T640 430V600H0Z" fill="#4a3f6b"/>
-      <ellipse cx="200" cy="470" rx="260" ry="18" fill="#e8e0ff" opacity=".12"/><ellipse cx="520" cy="452" rx="200" ry="14" fill="#e8e0ff" opacity=".1"/>
-      <path d="M0 520Q200 470 390 512T640 498V600H0Z" fill="#33294f"/>
-      <g fill="#120d22"><rect x="12.5" y="494" width="3" height="46"/><path d="M10 496l4-9l4 9Z"/><rect x="34.5" y="494" width="3" height="46"/><path d="M32 496l4-9l4 9Z"/><rect x="56.5" y="494" width="3" height="46"/><path d="M54 496l4-9l4 9Z"/><rect x="78.5" y="494" width="3" height="46"/><path d="M76 496l4-9l4 9Z"/><rect x="100.5" y="494" width="3" height="46"/><path d="M98 496l4-9l4 9Z"/><rect x="122.5" y="494" width="3" height="46"/><path d="M120 496l4-9l4 9Z"/><rect x="144.5" y="494" width="3" height="46"/><path d="M142 496l4-9l4 9Z"/><rect x="166.5" y="494" width="3" height="46"/><path d="M164 496l4-9l4 9Z"/><rect x="188.5" y="494" width="3" height="46"/><path d="M186 496l4-9l4 9Z"/><rect x="210.5" y="494" width="3" height="46"/><path d="M208 496l4-9l4 9Z"/><rect x="232.5" y="494" width="3" height="46"/><path d="M230 496l4-9l4 9Z"/><rect x="254.5" y="494" width="3" height="46"/><path d="M252 496l4-9l4 9Z"/><rect x="276.5" y="494" width="3" height="46"/><path d="M274 496l4-9l4 9Z"/><rect x="298.5" y="494" width="3" height="46"/><path d="M296 496l4-9l4 9Z"/><rect x="320.5" y="494" width="3" height="46"/><path d="M318 496l4-9l4 9Z"/><rect x="342.5" y="494" width="3" height="46"/><path d="M340 496l4-9l4 9Z"/><rect x="364.5" y="494" width="3" height="46"/><path d="M362 496l4-9l4 9Z"/><rect x="386.5" y="494" width="3" height="46"/><path d="M384 496l4-9l4 9Z"/><rect x="408.5" y="494" width="3" height="46"/><path d="M406 496l4-9l4 9Z"/><rect x="430.5" y="494" width="3" height="46"/><path d="M428 496l4-9l4 9Z"/><rect x="452.5" y="494" width="3" height="46"/><path d="M450 496l4-9l4 9Z"/><rect x="474.5" y="494" width="3" height="46"/><path d="M472 496l4-9l4 9Z"/><rect x="496.5" y="494" width="3" height="46"/><path d="M494 496l4-9l4 9Z"/><rect x="518.5" y="494" width="3" height="46"/><path d="M516 496l4-9l4 9Z"/><rect x="540.5" y="494" width="3" height="46"/><path d="M538 496l4-9l4 9Z"/><rect x="562.5" y="494" width="3" height="46"/><path d="M560 496l4-9l4 9Z"/><rect x="584.5" y="494" width="3" height="46"/><path d="M582 496l4-9l4 9Z"/><rect x="606.5" y="494" width="3" height="46"/><path d="M604 496l4-9l4 9Z"/><rect x="628.5" y="494" width="3" height="46"/><path d="M626 496l4-9l4 9Z"/><rect x="0" y="500" width="640" height="3"/><rect x="0" y="528" width="640" height="3"/></g>
-      <use href="#tomb" fill="#d9ceff" transform="translate(220 466) scale(.72)"/><use href="#tomb" fill="#ffd3c2" transform="translate(470 452) scale(.66)"/>
-      <use href="#tomb" fill="#b9a5f0" transform="translate(260 546)"/><use href="#tomb" fill="#a8d4f5" transform="translate(410 552) scale(1.1)"/><use href="#tomb" fill="#ffb59a" transform="translate(130 560) scale(.88)"/>
-      <g><rect x="350" y="520" width="4" height="44" fill="#120d22"/><rect x="342" y="506" width="20" height="18" rx="3" fill="#120d22"/><rect x="346" y="510" width="12" height="11" rx="2" fill="#ffc46b"/><circle cx="352" cy="515" r="16" fill="#ffb347" opacity=".25" class="glowl"/></g>
-      <g><rect x="44" y="528" width="4" height="40" fill="#120d22"/><rect x="36" y="514" width="20" height="18" rx="3" fill="#120d22"/><rect x="40" y="518" width="12" height="11" rx="2" fill="#ffc46b"/><circle cx="46" cy="523" r="16" fill="#ffb347" opacity=".25" class="glowl"/></g>
-      <ellipse cx="320" cy="588" rx="360" ry="22" fill="#e8e0ff" opacity=".13"/>
-      <use href="#daisy" transform="translate(310 548)"/><use href="#daisy" transform="translate(325 556) scale(.8)"/><use href="#daisy" transform="translate(180 562)"/><use href="#daisy" transform="translate(470 560) scale(.9)"/><use href="#daisy" transform="translate(590 540)"/><use href="#daisy" transform="translate(40 548) scale(.8)"/><use href="#daisy" transform="translate(270 478) scale(.7)"/>
-      <g class="bob"><path d="M530 430a32 32 0 0 1 64 0v44l-8-8-8 8-8-8-8 8-8-8-8 8-8-8-8 8Z" fill="#fff" stroke="#e6dcef" stroke-width="2"/><circle cx="551" cy="428" r="4.5" fill="#3b2f4a"/><circle cx="573" cy="428" r="4.5" fill="#3b2f4a"/><ellipse cx="545" cy="438" rx="5" ry="3" fill="#ff9fb2"/><ellipse cx="579" cy="438" rx="5" ry="3" fill="#ff9fb2"/><path d="M556 440q6 6 12 0" stroke="#3b2f4a" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
-    </svg>
-  </div>
-</header>
-
-<nav class="sections" role="tablist" aria-label="Bölümler">
-  <a href="#gom" role="tab" data-tab="gom">Göm ve mezar taşları</a><a href="#buyuk" class="jump">Büyük mezarlık ↓</a><a href="#planlar" role="tab" data-tab="planlar">Diriltme planlarım</a><a href="#analiz" role="tab" data-tab="analiz">Neden erteliyoruz?</a><a href="#disiplin" role="tab" data-tab="disiplin" >Disiplin rehberi</a>
+<header class="mast">
+<div class="mastInner wrap"><a class="wordmark" href="#anasayfa"><svg viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><path fill="#b5dee2" d="M8 2h8v2h3v3h2v9h2v5h-5v-2h-3v3h-4v-3H8v2H2V9h2V6h1V4h3z"/><path fill="#fff8e6" d="M8 2h7v2h3v3h1v9h1v2h-3v-2h-3v3h-3v-2H7v2H3V9h2V6h1V4h2z"/><path fill="#101832" d="M7 8h2v4H7zm7 0h2v4h-2z"/><path fill="#ff9378" d="M5 12h3v1H5zm10 0h3v1h-3z"/><path fill="#e87839" d="M5 14h14v2H5zm13 1h5v2h-5z"/></svg><span>Erteleme Mezarlığı</span></a>
+<nav class="sections" aria-label="Ana menü">
+<a href="#taslar" data-tab="gom">Mezarlık</a>
+<a href="#planlar" data-tab="planlar" aria-label="Diriltme planlarım">Diriltme<span class="longLabel">&nbsp;planlarım</span></a>
+<a href="#analiz" data-tab="analiz">Analiz</a>
+<a href="#disiplin" data-tab="disiplin" aria-label="Disiplin rehberi"><span class="longLabel">Disiplin&nbsp;</span>rehber<span class="longLabel">i</span></a>
+<a href="#ekip" data-tab="ekip" aria-label="Proje ve ekip"><span class="longLabel">Proje ve&nbsp;</span>ekip</a>
 </nav>
+<div class="rightNav"><button class="balance" aria-label="Mum haklarım" data-help title="Mum haklarım"><svg class="pix" viewBox="0 0 24 24" aria-hidden="true" shape-rendering="crispEdges"><path fill="#ff9742" d="M11 1h2v3h2v5H9V5h2z"/><path fill="#fff48c" d="M11 5h2v4h-2z"/><path fill="#de9051" d="M7 11h10v9h3v2H4v-2h3z"/><path fill="#ffe0a2" d="M7 11h8v9H7z"/><path fill="#fff5dc" d="M7 11h9v2h-3v3h-2v-3H7z"/></svg><b id="bal">–</b><span>mum</span></button>
+<button id="sound" aria-label="Gece seslerini aç" aria-pressed="false" title="Gece sesleri"><svg class="lineIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/></svg><span aria-hidden="true">×</span></button>
+</div>
+</div></header>
+<header class="hero tabp" data-panel="gom" id="anasayfa">
+<div class="sky" aria-hidden="true"></div><div class="sparkles" aria-hidden="true"></div>
+<div class="wrap intro"><h1>Erteleme<br><span>Mezarlığı</span></h1>
+<div class="ornament" aria-hidden="true"><i></i><svg viewBox="0 0 96 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 12h18q8 0 12-5c5-6 13-2 9 2-2 2-5 0-3-1m60 4H78q-8 0-12-5c-5-6-13-2-9 2 2 2 5 0 3-1M15 12c14 0 17 12 27 2M81 12c-14 0-17 12-27 2"/><path d="M48 1q1 10 8 11-7 1-8 11-1-10-8-11 7-1 8-11Z" fill="currentColor"/></svg><i></i></div>
+<p class="lead">Yarım kalan işini göm, nedenini keşfet.<br>Hazır olduğunda küçük bir adımla dirilt.</p>
+<div class="heroActions"><button type="button" data-bury class="cta"><svg class="lineIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m16 8-7 7m5-10 3-3 5 5-3 3h-3l-2-2zM6 12l6 6-2 2q-2 2-8 2 0-6 2-8z"/></svg> Bir işi göm</button><button class="outline" data-help><svg class="lineIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 1 0 0 20M9 9a3 3 0 1 1 5 2c-1 1-2 1-2 3M12 17h.01"/></svg> Nasıl çalışır?</button></div></div>
+</header>
+<div class="numbers tabp" data-panel="gom"><div class="wrap score">
+<div><svg class="pix" viewBox="0 0 24 24" aria-hidden="true" shape-rendering="crispEdges"><path fill="#7a7aaf" d="M4 18V7h2V4h3V2h6v2h3v3h2v11h2v4H2v-4z"/><path fill="#c1b5f7" d="M5 17V7h2V5h2V3h6v2h2v2h1v10zM2 18h18v2H2z"/><path fill="#5f5a91" d="M10 7h3v2h2v2h-2v4h-3v-4H8V9h2z"/></svg><b id="sGraves">–</b><span>Gömülen iş</span></div><div><svg class="pix" viewBox="0 0 24 24" aria-hidden="true" shape-rendering="crispEdges"><path fill="#33ac88" d="M11 12h2v10h-2zM2 8h7v2h2v5H6v-2H4v-2H2zM13 6h3V4h6v6h-2v2h-7z"/><path fill="#7aefac" d="M1 7h7v2h2v3H6v-2H3V9H1zM12 7h2V5h3V3h6v3h-4v2h-3v2h-4z"/></svg><b id="sRevived">–</b><span>Diriltilen iş</span></div><div><svg class="pix" viewBox="0 0 24 24" aria-hidden="true" shape-rendering="crispEdges"><path fill="#ff9742" d="M11 1h2v3h2v5H9V5h2z"/><path fill="#fff48c" d="M11 5h2v4h-2z"/><path fill="#de9051" d="M7 11h10v9h3v2H4v-2h3z"/><path fill="#ffe0a2" d="M7 11h8v9H7z"/><path fill="#fff5dc" d="M7 11h9v2h-3v3h-2v-3H7z"/></svg><b id="sCandles">–</b><span>Yakılan mum</span></div><div><svg class="pix" viewBox="0 0 24 24" aria-hidden="true" shape-rendering="crispEdges"><path fill="#69c784" d="M11 12h2v10h-2zM5 15h4v2h2v3H7v-2H5zm8 1h2v-2h4v3h-2v2h-4z"/><path fill="#f396b3" d="M9 2h6v3h5v6h-4v3H8v-3H4V5h5z"/><path fill="#ffe375" d="M10 6h4v4h-4z"/></svg><b id="sFlowers">–</b><span>Bırakılan çiçek</span></div>
+</div></div>
+<dialog id="rules" aria-labelledby="rulesTitle"><button class="closeDialog" type="button" aria-label="Kapat" data-close>×</button><h2 id="rulesTitle">Nasıl çalışır?</h2>
+<div class="explain"><svg class="pix" viewBox="0 0 24 24" aria-hidden="true" shape-rendering="crispEdges"><path fill="#7a7aaf" d="M4 18V7h2V4h3V2h6v2h3v3h2v11h2v4H2v-4z"/><path fill="#c1b5f7" d="M5 17V7h2V5h2V3h6v2h2v2h1v10zM2 18h18v2H2z"/><path fill="#5f5a91" d="M10 7h3v2h2v2h-2v4h-3v-4H8V9h2z"/></svg><div><b>Bir işi göm</b><p>Yarım kalan işi ve seni durduran nedeni yaz. İstersen başkasına yol gösterecek bir ders bırak. Mezar taşın herkese açık.</p></div>
+<svg class="pix" viewBox="0 0 24 24" aria-hidden="true" shape-rendering="crispEdges"><path fill="#33ac88" d="M11 12h2v10h-2zM2 8h7v2h2v5H6v-2H4v-2H2zM13 6h3V4h6v6h-2v2h-7z"/><path fill="#7aefac" d="M1 7h7v2h2v3H6v-2H3V9H1zM12 7h2V5h3V3h6v3h-4v2h-3v2h-4z"/></svg><div><b>Yeniden başla</b><p>Herhangi bir taşı aç. Küçük bir adım ve haftalık hedef seç. Planlarım’da beş dakika odaklan, çalıştığın günleri işaretle.</p></div>
+<svg class="pix" viewBox="0 0 24 24" aria-hidden="true" shape-rendering="crispEdges"><path fill="#85cbfc" d="M2 4h9v2h2V4h9v15h-8v2h-4v-2H2z"/><path fill="#d0ecff" d="M3 3h6v2h2v12H9v-1H3zm10 2h2V3h6v13h-6v1h-2z"/></svg><div><b>Mezar taşını kır</b><p>Her hafta en fazla hedefin kadar gün sayılır. Haftalık hedefinin üç katına ulaşınca taş kırılır. Bir hafta kaçırırsan önceki emeğin kaybolmaz.</p></div>
+<svg class="pix" viewBox="0 0 24 24" aria-hidden="true" shape-rendering="crispEdges"><path fill="#ff9742" d="M11 1h2v3h2v5H9V5h2z"/><path fill="#fff48c" d="M11 5h2v4h-2z"/><path fill="#de9051" d="M7 11h10v9h3v2H4v-2h3z"/><path fill="#ffe0a2" d="M7 11h8v9H7z"/><path fill="#fff5dc" d="M7 11h9v2h-3v3h-2v-3H7z"/></svg><div><b>Biraz ışık bırak</b><p>İlk mumun hediye. Her diriltmede üç mum kazanırsın. Bir mezara mum yakmak bir hak harcar, çiçek bırakmak ücretsiz.</p></div></div>
+<button class="cta" data-bury>Bir işi göm</button></dialog>
 <main class="band tabp" data-panel="gom">
   <div class="wrap">
-    <form class="panel" id="gom" novalidate>
-      <h2>Bir işi göm</h2>
-      <p class="hint">Utanma, herkes bir şeyleri yarım bıraktı ya da denedi ve olmadı. Mezar taşın herkese açık görünür.</p>
+    <dialog id="burial" aria-labelledby="formTitle"><button class="closeDialog" type="button" aria-label="Kapat" data-close>×</button><form class="panel" id="gom" novalidate>
+      <h2 id="formTitle">Bir işi göm</h2><p class="hint">Yarım kalmış da olabilir, denemiş ve sonuç alamamış da olabilirsin.</p>
       <label>Ne oldu?</label>
       <div class="kind" role="radiogroup" aria-label="Ne oldu?"><label><input type="radio" name="kind" value="abandoned" checked><span>Yarım bıraktım</span></label><label><input type="radio" name="kind" value="failed"><span>Denedim, sonuç alamadım</span></label></div>
       <label for="fTitle">Neyi gömüyorsun? <span class="count" id="cTitle">0/60</span></label>
@@ -347,23 +298,23 @@ footer{padding:26px max(5vw,16px);font-size:12px;color:var(--mut);text-align:cen
       <p class="fhint">Boş bırakırsan taşta ders bölümü görünmez. Gri yazılar yalnızca örnektir, kaydedilmez.</p>
       <label for="fBy">İsim veya rumuz (isteğe bağlı)</label>
       <input id="fBy" maxlength="30" placeholder="Boş bırakırsan mezar taşında isim görünmez" autocomplete="off">
-      <p class="kvkk">Gerçek adını yazmak zorunda değilsin, rumuz öneririz. Telefon, e-posta, okul numarası gibi kişisel bilgi yazma. Hesap yok; sadece yazdıkların ve tarayıcına atanan rastgele bir mum kimliği saklanır. <a href="/gizlilik">Aydınlatma metni</a></p>
+      <p class="kvkk"><b>Taşın herkese açık olacak.</b> İsim yerine rumuz kullan. Telefon, e-posta veya okul numarası yazma. <a href="/gizlilik">Aydınlatma metni</a></p>
       <p class="err" id="fErr" role="alert"></p>
       <button class="cta" type="submit" id="fBtn">Toprağa ver</button>
-    </form>
+    </form></dialog>
 
     <section id="taslar" aria-labelledby="hGraves">
-      <h2 id="hGraves" style="font-size:clamp(28px,4vw,40px);margin-bottom:16px">Mezar taşları</h2>
+      <div class="sectionTitle"><h2 id="hGraves">Mezar taşları</h2><a class="yardLink" href="#buyuk"><svg class="lineIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M6 20V9a6 6 0 0 1 12 0v11M10 10h4m-2-2v6"/></svg> Büyük mezarlık <svg class="lineIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
       <div class="tools">
         <div class="seg" role="group" aria-label="Sıralama">
           <button type="button" data-sort="new" aria-pressed="true">En yeni</button>
-          <button type="button" data-sort="mourned" aria-pressed="false">En çok yas tutulan</button>
+          <button type="button" data-sort="mourned" aria-pressed="false">En çok ilgi gören</button>
         </div>
         <select id="tCat" aria-label="Kategoriye göre süz"><option value="">Tüm kategoriler</option></select>
-        <input id="tQ" type="search" placeholder="Mezar ara…" aria-label="Mezar ara">
+        <div class="searchBox"><svg class="lineIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0zm-2 5 6 6"/></svg><input id="tQ" type="search" placeholder="Mezar ara…" aria-label="Mezar ara"></div>
       </div>
       <div class="grid" id="grid"><div class="empty">Bahçe kapısı açılıyor…</div></div>
-      <p style="text-align:center;margin:18px 0 0"><button type="button" class="seemore" id="more" hidden>Tümünü göster</button> <a class="seemore" href="#buyuk">Büyük mezarlığa in</a></p>
+      <p style="text-align:center;margin:18px 0 0"><button type="button" class="seemore" id="more" hidden>Tümünü göster</button> <button type="button" class="seemore" data-bury>+ Bir işi göm</button></p>
       <p class="note" id="sync"></p>
     </section>
   </div>
@@ -378,15 +329,17 @@ footer{padding:26px max(5vw,16px);font-size:12px;color:var(--mut);text-align:cen
 <section class="band analiz tabp" data-panel="analiz" id="analiz" aria-labelledby="hAn">
   <div class="wrap">
     <h2 id="hAn" class="sec">Neden erteliyoruz?</h2>
-    <p class="note">Mezarlığa gömülen her işin ölüm sebebi burada birleşiyor. İşte ertelemenin gerçek nedenleri, canlı veriyle.</p>
+    <p class="note">Hangi işleri neden erteliyoruz? Seçtiğin dönemde gömülen işleri ve o işlere ait diriltme planlarını incele.</p>
+<div class="period"><label for="period">Kayıt dönemi</label><select id="period"><option value="0">Tüm zamanlar</option><option value="7">Son 7 gün</option><option value="30">Son 30 gün</option></select><b id="sample"></b></div>
+<div id="trend" class="apan"></div>
     <p class="note" id="aInsight"></p>
     <div class="agrid">
       <div class="apan"><h3>En sık ölüm sebepleri</h3><div id="aCause"></div></div>
       <div class="apan"><h3>En çok gömülen kategoriler</h3><div id="aCat"></div></div>
       <div class="apan"><h3>Kategoriye göre ortalama ömür</h3><div id="aLife"></div></div>
-      <div class="apan"><h3>Yarım bırakılan ve denenen</h3><div id="aKind"></div></div>
+      <div class="apan"><h3>İşlerin akıbeti</h3><div id="aKind"></div></div>
     </div>
-    <p class="note">Veriler tüm ziyaretçilerin gömdüğü işlerden canlı hesaplanır.</p>
+    <p class="note">Kaynak, ziyaretçilerin gönüllü olarak girdiği kayıtlar. Bir kişi birden fazla iş gömebilir. Sonuçlar toplumu temsil etmez. Ortalama ömür için iki tarihi de bilinen işler kullanılır.</p>
   </div>
 </section>
 
@@ -413,7 +366,7 @@ footer{padding:26px max(5vw,16px);font-size:12px;color:var(--mut);text-align:cen
   <div class="wrap">
     <h2>Disiplini kurmanın 6 küçük yolu</h2>
     <p class="lead">Hepsi tek başına 5 dakikada denenebilir. Bu sitedeki "Dirilt" ve gün gün takip bölümü bu tekniklerin ilk ikisine göre tasarlandı.</p>
-    <div class="tech">
+    <figure class="quote" id="quote" hidden><blockquote id="qText"></blockquote><figcaption id="qSrc"></figcaption></figure><div class="tech">
       <article><h3>1. İki dakika kuralı</h3><p>Yeni bir alışkanlığı ilk günlerde iki dakikaya indir: "kitap oku" değil, "bir sayfa oku". Amaç işi bitirmek değil, başlamayı otomatikleştirmek.</p><span class="try">Dene: Mezarlıkta bir işi diriltip ilk adımı 2 dakikaya indir.</span></article>
       <article><h3>2. Zinciri kırma</h3><p>Her çalıştığın günü işaretle ve seriyi korumaya odaklan. Bir günü kaçırırsan sorun değil, iki gün üst üste kaçırmamaya çalış.</p><span class="try">Dene: "Diriltme planlarım" takviminde bugünü işaretle.</span></article>
       <article><h3>3. Eğer-ise planı</h3><p>Niyeti bir duruma bağla: "Eğer akşam yemeğinden kalkarsam, ise 15 dakika İngilizce çalışırım." Ne zaman ve nerede belli olunca karar vermek gerekmez.</p><span class="try">Dene: Bir cümlelik eğer-ise planı yaz.</span></article>
@@ -471,8 +424,9 @@ footer{padding:26px max(5vw,16px);font-size:12px;color:var(--mut);text-align:cen
 
 <section class="band team" id="ekip" aria-labelledby="hTeam"><div class="wrap">
   <h2 id="hTeam">Proje ve ekip</h2>
-  <p class="note">Erteleme Mezarlığı, Yapay Zekâ Destekli Kodlama dersi için geliştirilmiş dinamik bir web uygulamasıdır. Node.js sunucusu ve PostgreSQL veritabanıyla çalışır; hava durumu ve resmî tatiller gerçek API'lerden canlı alınır.</p>
+  <p class="note">Erteleme Mezarlığı, Yapay Zekâ Destekli Kodlama dersi için geliştirilmiş dinamik bir web uygulamasıdır. Yarım kalan bir işin nedenini kaydetmeyi, bu deneyimden ders çıkarmayı ve küçük bir adımla yeniden başlamayı kolaylaştırır. Topluluk analizi, kişisel hedef takibi ve takvim hatırlatmalarını bir araya getirir.</p>
   <div class="people"><div class="person"><b>Aysima Berçin</b><span>Büyük Veri Analistliği</span><small>Fikir, tasarım, geliştirme ve test</small></div></div>
+<p class="techinfo">Node.js · PostgreSQL · Open-Meteo · Nager.Date</p>
 </div></section>
 <section class="band device" aria-labelledby="hDev"><div class="wrap"><details><summary id="hDev">Başka cihazda devam et (üyelik gerekmez)</summary>
   <p>Mum hakkın ve diriltme planların bu tarayıcıya atanmış rastgele bir kodla saklanır. Kodunu not al; başka bir cihazda girersen kaldığın yerden devam edersin. Kodunu kimseyle paylaşma.</p>
@@ -484,11 +438,14 @@ footer{padding:26px max(5vw,16px);font-size:12px;color:var(--mut);text-align:cen
 <div class="ask" id="ask" hidden><div class="askbox" role="alertdialog" aria-modal="true" aria-labelledby="askH" aria-describedby="askText"><h3 id="askH">İlk mumun</h3><p id="askText"></p><div class="askb"><button type="button" class="seemore" id="askNo">Vazgeç</button><button type="button" class="btn" id="askYes">Mumu yak</button></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 
+<dialog id="clockBox" aria-labelledby="clockHeading"><button class="closeDialog" type="button" aria-label="Kapat" data-close>×</button><div class="focusPic"><svg viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><path fill="#b5dee2" d="M8 2h8v2h3v3h2v9h2v5h-5v-2h-3v3h-4v-3H8v2H2V9h2V6h1V4h3z"/><path fill="#fff8e6" d="M8 2h7v2h3v3h1v9h1v2h-3v-2h-3v3h-3v-2H7v2H3V9h2V6h1V4h2z"/><path fill="#101832" d="M7 8h2v4H7zm7 0h2v4h-2z"/><path fill="#ff9378" d="M5 12h3v1H5zm10 0h3v1h-3z"/><path fill="#e87839" d="M5 14h14v2H5zm13 1h5v2h-5z"/></svg></div><h2 id="clockHeading">Beş dakika odaklan</h2><p id="focusStep"></p><div id="digits" role="timer">05:00</div><progress id="elapsed" max="300" value="0"></progress><div class="clockActions"><button class="cta" id="runTimer">Başlat</button><button class="outline" id="resetTimer">Sıfırla</button></div><p id="focusNote" role="status"></p></dialog>
+<button type="button" id="resumeTimer" hidden></button>
 <script>
 {
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const sprites = {"grave":"<svg class=\"pix\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" shape-rendering=\"crispEdges\"><path fill=\"#7a7aaf\" d=\"M4 18V7h2V4h3V2h6v2h3v3h2v11h2v4H2v-4z\"/><path fill=\"#c1b5f7\" d=\"M5 17V7h2V5h2V3h6v2h2v2h1v10zM2 18h18v2H2z\"/><path fill=\"#5f5a91\" d=\"M10 7h3v2h2v2h-2v4h-3v-4H8V9h2z\"/></svg>","sprout":"<svg class=\"pix\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" shape-rendering=\"crispEdges\"><path fill=\"#33ac88\" d=\"M11 12h2v10h-2zM2 8h7v2h2v5H6v-2H4v-2H2zM13 6h3V4h6v6h-2v2h-7z\"/><path fill=\"#7aefac\" d=\"M1 7h7v2h2v3H6v-2H3V9H1zM12 7h2V5h3V3h6v3h-4v2h-3v2h-4z\"/></svg>","candle":"<svg class=\"pix\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" shape-rendering=\"crispEdges\"><path fill=\"#ff9742\" d=\"M11 1h2v3h2v5H9V5h2z\"/><path fill=\"#fff48c\" d=\"M11 5h2v4h-2z\"/><path fill=\"#de9051\" d=\"M7 11h10v9h3v2H4v-2h3z\"/><path fill=\"#ffe0a2\" d=\"M7 11h8v9H7z\"/><path fill=\"#fff5dc\" d=\"M7 11h9v2h-3v3h-2v-3H7z\"/></svg>","flower":"<svg class=\"pix\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" shape-rendering=\"crispEdges\"><path fill=\"#69c784\" d=\"M11 12h2v10h-2zM5 15h4v2h2v3H7v-2H5zm8 1h2v-2h4v3h-2v2h-4z\"/><path fill=\"#f396b3\" d=\"M9 2h6v3h5v6h-4v3H8v-3H4V5h5z\"/><path fill=\"#ffe375\" d=\"M10 6h4v4h-4z\"/></svg>","shovel":"<svg class=\"pix\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" shape-rendering=\"crispEdges\"><path fill=\"currentColor\" d=\"M16 1h4v2h2v2h2v4h-2v2h-5v-1h-2v2h-2v2h-2v2h2v4h-2v2H7v1H1v-6h1v-4h2v-2h4v2h1v-2h2V9h2V7h1V3h2zm1 3v3h2v1h2V6h-2V4z\" fill-rule=\"evenodd\"/></svg>","book":"<svg class=\"pix\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" shape-rendering=\"crispEdges\"><path fill=\"#85cbfc\" d=\"M2 4h9v2h2V4h9v15h-8v2h-4v-2H2z\"/><path fill=\"#d0ecff\" d=\"M3 3h6v2h2v12H9v-1H3zm10 2h2V3h6v13h-6v1h-2z\"/></svg>"};
 const ICON = {
   candle: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c2.5 3 2.5 5.5 0 7c-2.5-1.5-2.5-4 0-7Z" fill="#ff9a3d"/><rect x="9" y="10" width="6" height="12" rx="1.5" fill="currentColor"/></svg>',
   flower: '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="var(--moss)"><circle cx="12" cy="6" r="3.2"/><circle cx="7.5" cy="9.5" r="3.2"/><circle cx="16.5" cy="9.5" r="3.2"/><circle cx="9.5" cy="14" r="3.2"/><circle cx="14.5" cy="14" r="3.2"/></g><circle cx="12" cy="10.5" r="2.4" fill="#f2c94c"/><path d="M12 16v6" stroke="var(--moss)" stroke-width="2"/></svg>',
@@ -551,21 +508,39 @@ function stone(g) {
   </article>`;
 }
 
+function gardenStone(g) {
+  const name = esc(g.title), id = esc(g.id);
+  const reactions = ['candle','flower'].map(k => `<button data-id="${id}" data-k="${k}" aria-label="${LABEL[k]} · ${name}" title="${LABEL[k]}" aria-pressed="${!!mine[g.id+k]}">${sprites[k]} ${Number(g[FIELD[k]])||0}</button>`).join('');
+  return `<article class="grave gardenStone" data-id="${id}">
+  <button type="button" class="stone c${hue(g.id)}" aria-label="${name} mezarını aç">
+    <span class="face" aria-hidden="true"><i></i><i></i><b></b><b></b><s></s></span>
+    <span class="engraving">${esc(g.cat)}</span>
+    <strong>${name}</strong>
+    <span class="stoneDate">${g.born ? fmt(g.born)+' – ' : ''}${g.died ? fmt(g.died) : ''}</span>
+    <span class="stoneCause">${esc(g.cause)}</span>
+    <q>${esc(g.epitaph)}</q>
+  </button>
+  <div class="base" aria-hidden="true">${GRASS}</div>
+  <div class="tileFoot">${reactions}<button class="revLink">${sprites.sprout}${PLANS.some(p=>p.graveId===g.id)?'Planım':'Dirilt'}</button></div></article>`;
+}
 function render() {
   const q = $('tQ').value.trim().toLocaleLowerCase('tr');
   const list = graves.filter(g => !q || (g.title + ' ' + g.epitaph + ' ' + g.by + ' ' + (g.lesson || '')).toLocaleLowerCase('tr').includes(q));
   const shown = showAll || q ? list : list.slice(0, 6);
-  $('grid').innerHTML = list.length ? shown.map(stone).join('') : '<div class="empty">Bu köşede henüz kimse yatmıyor. İlk mezarı sen kaz.</div>';
+  $('grid').innerHTML = list.length ? shown.map(gardenStone).join('') : '<div class="empty">'+ (q || $('tCat').value ? 'Eşleşen mezar bulunamadı. <button id="clearSearch" class="outline">Filtreleri temizle</button>' : 'Henüz bir taş yok. İlk işi sen göm.') +'</div>';
   $('more').hidden = list.length <= 6 || !!q;
   $('more').textContent = showAll ? 'Daha az göster' : 'Tümünü göster (' + list.length + ')';
   graves.forEach(g => seen.add(g.id)); first = false;
 }
 
-let deepDone = false;
+let deepDone = false, listRequest = 0;
 async function loadGraves() {
+  const request = ++listRequest;
   try {
     const cat = $('tCat').value;
-    graves = await api('/api/graves?sort=' + sort + (cat ? '&cat=' + encodeURIComponent(cat) : ''));
+    const result = await api('/api/graves?sort=' + sort + (cat ? '&cat=' + encodeURIComponent(cat) : ''));
+    if (request !== listRequest) return;
+    graves = result;
     if (!all.length && !cat) setHues(graves);
     render();
     if (!deepDone && location.hash.startsWith('#m=')) { deepDone = true; const g = graves.find(x => x.id === decodeURIComponent(location.hash.slice(3))); if (g) shareGrave(g); }
@@ -643,7 +618,7 @@ async function lightCandle(id) {
     const g = await api('/api/graves/' + encodeURIComponent(id) + '/candle', {});
     if (g.me) setBal(g.me.candles);
     all = all.map(x => x.id === id ? g : x); graves = graves.map(x => x.id === id ? g : x);
-    justLit = id; renderYard(); showDetail(); render(); if (openId === id) openModal(id);
+    justLit = id; renderYard(); showDetail(); render(); updateOpenReaction(g,'candle'); loadStats();
     toast($('bal').textContent === '0' ? 'Mumun yandı. Mum hakkın bitti; bir işi dirilttiğinde 3 mum kazanırsın.' : 'Mumun yandı. Kalan mum hakkın: ' + $('bal').textContent);
   } catch (e) { if (/kalmadı/.test(e.message)) setBal(0); toast(e.message); }
 }
@@ -654,16 +629,29 @@ async function loadStats() {
   try {
     const [s, top] = await Promise.all([api('/api/stats'), api('/api/graves?sort=new')]);
     $('sGraves').textContent = s.graves.toLocaleString('tr-TR');
-    $('sFailed').textContent = (s.failed || 0).toLocaleString('tr-TR');
-    $('sLessons').textContent = (s.lessons || 0).toLocaleString('tr-TR');
-    $('sCause').textContent = s.topCause ? s.topCause.cause : '–';
+    $('sRevived').textContent = s.revived.toLocaleString('tr-TR');
+    $('sCandles').textContent = s.candles.toLocaleString('tr-TR');
+    $('sFlowers').textContent = s.flowers.toLocaleString('tr-TR');
     all = top; setHues(top); render(); renderYard(); if (sel) showDetail();
   } catch (e) {}
 }
 
-function refresh() { loadGraves(); loadStats(); loadAnalytics(); }
+function refresh() {
+  const calls=[loadGraves(),loadStats()];
+  if (!$('analiz').hidden) calls.push(loadAnalytics());
+  return Promise.all(calls);
+}
 
 // tepkiler
+function updateOpenReaction(g,k) {
+  if (openId !== g.id) return;
+  const button = $('mBody').querySelector('[data-k="'+k+'"]');
+  if (!button) return;
+  const count = Number(g[FIELD[k]]) || 0;
+  button.querySelector('b').textContent = count;
+  button.setAttribute('aria-label',LABEL[k]+': '+count);
+  if (k==='flower') button.setAttribute('aria-pressed','true');
+}
 async function onAct(e) {
   const b = e.target.closest('button[data-k]'); if (!b) return;
   const id = b.dataset.id, k = b.dataset.k;
@@ -674,12 +662,12 @@ async function onAct(e) {
     const g = await api('/api/graves/' + encodeURIComponent(id) + '/' + k, {});
     if (k !== 'candle') { mine[id + k] = 1; saveMine(); }
     if (g.me) setBal(g.me.candles);
-    graves = graves.map(x => x.id === id ? g : x); all = all.map(x => x.id === id ? g : x); render(); renderYard(); if (openId === id) openModal(id); loadStats();
+    graves = graves.map(x => x.id === id ? g : x); all = all.map(x => x.id === id ? g : x); render(); renderYard(); updateOpenReaction(g,k); loadStats();
     toast(k === 'candle' ? 'Bir yabancının yasına ortak oldun. Kalan mum hakkın: ' + $('bal').textContent : k === 'flower' ? 'Çiçeğin bırakıldı. Birinin günü güzelleşti.' : 'Yalnız olmadığını gösterdin.');
   } catch (err) { toast(err.message); }
   b.disabled = false;
 }
-$('grid').addEventListener('click', e => { if (e.target.closest('button[data-k]')) return onAct(e); const c = e.target.closest('.grave'); if (c) openModal(c.dataset.id); });
+$('grid').addEventListener('click', e => { if (e.target.closest('button[data-k]')) return onAct(e); const c = e.target.closest('.grave'); if (c) { openModal(c.dataset.id); if(e.target.closest('.revLink')) ($('rvStep') || $('rvGoPlan'))?.focus(); } });
 $('mBody').addEventListener('click', onAct);
 let openId = null, lastFocus = null;
 function wrapText(ctx, text, x, y, maxW, lh, maxLines) {
@@ -703,12 +691,12 @@ function makeShare(g) {
   x.fillStyle = '#ff9fb2'; [[405, 420], [595, 420]].forEach(([cx, cy]) => { x.beginPath(); x.ellipse(cx, cy, 24, 13, 0, 0, 7); x.fill(); });
   x.beginPath(); x.arc(500, 410, 18, .15 * Math.PI, .85 * Math.PI); x.stroke();
   x.textAlign = 'center'; x.fillStyle = '#5d5068'; x.font = '700 34px Nunito, sans-serif'; x.fillText('Burada huzurla uyuyor', 520, 500);
-  x.fillStyle = '#3b2f4a'; x.font = '800 58px "Baloo 2", sans-serif'; let y = wrapText(x, g.title, 520, 580, 560, 62, 2);
+  x.fillStyle = '#3b2f4a'; x.font = '800 58px "Space", sans-serif'; let y = wrapText(x, g.title, 520, 580, 560, 62, 2);
   x.font = '600 32px Nunito, sans-serif'; x.fillStyle = '#5d5068'; x.fillText((g.born ? fmt(g.born) + ' – ' : 'Bırakıldı: ') + fmt(g.died), 520, y + 10);
   x.fillText((g.kind === 'failed' ? 'Denendi, olmadı' : 'Yarım kaldı') + ' · Sebep: ' + g.cause, 520, y + 56);
   x.font = 'italic 40px Nunito, sans-serif'; x.fillStyle = '#3b2f4a'; y = wrapText(x, '“' + g.epitaph + '”', 520, y + 140, 540, 50, 3);
-  if (g.lesson) { x.font = '800 30px "Baloo 2", sans-serif'; x.fillStyle = '#2e7d4f'; x.fillText('Çıkarılan ders', 520, y + 40); x.font = '600 32px Nunito, sans-serif'; x.fillStyle = '#3b2f4a'; wrapText(x, g.lesson, 520, y + 84, 540, 40, 3); }
-  x.fillStyle = '#f3ecff'; x.font = '800 48px "Baloo 2", sans-serif'; x.fillText('Erteleme Mezarlığı', 540, 1270);
+  if (g.lesson) { x.font = '800 30px "Space", sans-serif'; x.fillStyle = '#2e7d4f'; x.fillText('Çıkarılan ders', 520, y + 40); x.font = '600 32px Nunito, sans-serif'; x.fillStyle = '#3b2f4a'; wrapText(x, g.lesson, 520, y + 84, 540, 40, 3); }
+  x.fillStyle = '#f3ecff'; x.font = '800 48px "Space", sans-serif'; x.fillText('Erteleme Mezarlığı', 540, 1270);
   x.font = '600 28px Nunito, sans-serif'; x.fillStyle = '#d3c8e6'; x.fillText('Göm · Adlandır · Ders çıkar', 540, 1315);
   c.toBlob(blob => {
     if (!blob) { toast('Görsel oluşturulamadı.'); return; }
@@ -717,7 +705,7 @@ function makeShare(g) {
     const sb = $('shShare'); if (sb) sb.addEventListener('click', () => navigator.share({ files: [file], title: 'Erteleme Mezarlığı' }).catch(() => {}));
   }, 'image/png');
 }
-const SUGGEST = { 'Yarın başlarım': 'Şimdi 5 dakikalık bir zamanlayıcı kur ve sadece başla.', 'Hedef çok büyüktü': 'Hedefi 10 parçaya böl, bugün sadece ilk parçayı yap.', 'Plansız başladım': '3 maddelik mini plan yaz: ne, ne zaman, nerede.', 'Sonuç alamadım': 'İşe yaramayan tek şeyi yaz, sadece onu değiştirip yeniden dene.', 'Motivasyon kaybı': 'Bunu neden istediğini tek cümleyle yaz ve görünür bir yere as.', 'Dizi maratonu': 'Telefonu başka odaya koy, 15 dakika sadece bu işe ayır.', 'Sınav haftası': 'Sınavdan sonraki ilk güne 10 dakikalık bir hatırlatıcı kur.', 'Mükemmeliyetçilik': '5 dakikada bilerek "yeterince iyi" bir ilk taslak yap.', 'Yeni bir fikir': 'Yeni fikri bir nota yazıp park et, bu işe 5 dakika ver.', 'Diğer': 'Bu işin en küçük ilk adımını yaz ve 5 dakika içinde yap.' };
+const SUGGEST = { 'Yarın başlarım': 'Şimdi 5 dakikalık bir zamanlayıcı kur ve sadece başla.', 'Hedef çok büyüktü': 'Hedefi 10 parçaya böl, bugün sadece ilk parçayı yap.', 'Plansız başladım': '3 maddelik mini plan yaz: ne, ne zaman, nerede.', 'Sonuç alamadım': 'İşe yaramayan tek şeyi yaz, sadece onu değiştirip yeniden dene.', 'Motivasyon kaybı': 'Bunu neden istediğini tek cümleyle yaz ve görünür bir yere as.', 'Telefon ve diziler': 'Telefonu başka odaya koy, 15 dakika sadece bu işe ayır.', 'Sınav haftası': 'Sınavdan sonraki ilk güne 10 dakikalık bir hatırlatıcı kur.', 'Mükemmeliyetçilik': '5 dakikada bilerek "yeterince iyi" bir ilk taslak yap.', 'Başka işe geçtim': 'Yeni fikri bir nota yazıp park et, bu işe 5 dakika ver.', 'Diğer': 'Bu işin en küçük ilk adımını yaz ve 5 dakika içinde yap.' };
 let CITIES = [];
 const OUTDOOR = ['Spor', 'Hobi', 'Diğer'];
 const loc = c => { const v = (c.match(/[aeıioöuü]/gi) || ['a']).pop().toLocaleLowerCase('tr'), hard = /[çfhkpsşt]$/i.test(c); return c + "'" + (hard ? 't' : 'd') + ('eiöü'.includes(v) ? 'e' : 'a'); };
@@ -739,7 +727,7 @@ function condHtml(p, cond, today) {
   if (h && h.days <= 30) out += `<p class="hol">${h.days === 0 ? 'Bugün ' + esc(h.name) + '. Seriyi korumak için iki dakikalık hâli yeter.' : 'Sıradaki resmî tatil: ' + esc(h.name) + ', ' + h.days + ' gün sonra' + (h.tentative ? ' (tarihi kesinleşmedi)' : '') + '. Tatilde seriyi kırmamak için iki dakikalık hâlini şimdiden düşün.'}</p>`;
   return out;
 }
-const GOALS = [[1, 'Haftada 1-2 gün', 'Yavaş ama sağlam başlangıç'], [3, 'Haftada 3-4 gün', 'Gün aşırı, alışkanlık için ideal'], [5, 'Haftada 5-6 gün', 'Neredeyse her gün'], [7, 'Her gün', 'Zinciri hiç kırmadan']];
+const GOALS = [[1, 'Haftada 1 gün', 'Yavaş ama sağlam başlangıç'], [3, 'Haftada 3 gün', 'Gün aşırı, alışkanlık için ideal'], [5, 'Haftada 5 gün', 'Neredeyse her gün'], [7, 'Her gün', 'Zinciri hiç kırmadan']];
 const goalText = g => (GOALS.find(x => x[0] === g) || GOALS[3])[1];
 const PIECES = 21, ARCH = 'M4 150V62A56 56 0 0 1 116 62V150Z';
 const seeded = id => { let h = [...String(id)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) || 1; return () => (h = (h * 1103515245 + 12345) >>> 0) / 4294967296; };
@@ -760,7 +748,7 @@ const need = p => (p.goal || 7) * 3;
 const counted = p => weeks(p).reduce((a, w) => a + Math.min(w.n, w.target), 0);
 const brokenN = p => { if (p.brokenAt) return PIECES; const c = counted(p); return c >= need(p) ? PIECES : Math.min(PIECES - 1, Math.floor(c / need(p) * PIECES)); };
 const startDay = p => dayIso(noon(p.createdAt || Date.now()));
-const daysAgo = k => Math.round((noon(Date.now()) - noon(k + 'T12:00:00')) / 864e5);
+const daysAgo = k => Math.round((noon(Date.now()) - new Date(k + 'T12:00:00')) / 864e5);
 const sleeping = p => { if (p.brokenAt) return false; const last = [startDay(p), p.wokeAt ? dayIso(noon(p.wokeAt)) : '', ...(p.days || [])].sort().pop(); return daysAgo(last) >= 14; };
 const MS_KEY = 'mezarlik-anlar';
 const seenMs = k => { try { const o = JSON.parse(localStorage.getItem(MS_KEY) || '{}'); if (o[k]) return true; o[k] = 1; localStorage.setItem(MS_KEY, JSON.stringify(o)); } catch (e) {} return false; };
@@ -802,10 +790,11 @@ function drawGrave(x, p, gx, gy, sc) {
 }
 const WD = ['Pz', 'Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct'];
 const dayIso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-const noon = d => { const x = new Date(d); x.setHours(12, 0, 0, 0); return x; };
+const turkeyDay = d => new Date(d).toLocaleDateString('en-CA',{timeZone:'Europe/Istanbul'});
+const noon = d => new Date(turkeyDay(d)+'T12:00:00');
 function weeks(p) {
   const start = noon(p.createdAt || Date.now()), today = noon(Date.now()), ds = new Set(p.days || []), out = [];
-  const m = noon(start); m.setDate(m.getDate() - (m.getDay() + 6) % 7);
+  const m = new Date(start); m.setDate(m.getDate() - (m.getDay() + 6) % 7);
   for (; m <= today; m.setDate(m.getDate() + 7)) {
     let avail = 0, n = 0;
     for (let i = 0; i < 7; i++) { const d = new Date(m); d.setDate(d.getDate() + i); const k = dayIso(d); if (k >= dayIso(start)) { avail++; if (ds.has(k)) n++; } }
@@ -823,7 +812,7 @@ function progress(p) {
 let PLANS = [], MINE = [];
 const remindTime = () => { try { const t = localStorage.getItem('mezarlik-saat'); return /^\d\d:00$/.test(t || '') ? t : '20:00'; } catch (e) { return '20:00'; } };
 const remindUrl = (id, kind, t) => '/api/revivals/' + encodeURIComponent(id) + (kind === 'ics' ? '/takvim.ics' : '/google') + '?saat=' + encodeURIComponent(t);
-const REMIND_WHEN = { 7: 'her gün', 5: 'hafta içi her gün', 3: 'pazartesi, çarşamba ve cuma', 1: 'çarşamba ve cumartesi' };
+const REMIND_WHEN = { 7: 'her gün', 5: 'hafta içi her gün', 3: 'pazartesi, çarşamba ve cuma', 1: 'çarşamba' };
 function remindHtml(p) {
   const t = remindTime(), hours = Array.from({ length: 18 }, (_, i) => pad(i + 6) + ':00');
   return `<div class="rmd" hidden><div class="rrow"><label>Saat <select data-rtime="${esc(p.id)}">${hours.map(h => `<option${h === t ? ' selected' : ''}>${h}</option>`).join('')}</select></label><a class="rbtn" data-rlink="google" href="${remindUrl(p.id, 'google', t)}" target="_blank" rel="noopener">Google Takvim'e ekle</a><a class="rbtn" data-rlink="ics" href="${remindUrl(p.id, 'ics', t)}" download="dirilt-hatirlatma.ics">Takvim dosyası (.ics)</a></div><small>3 hafta boyunca ${REMIND_WHEN[p.goal] || REMIND_WHEN[7]} bu saatte hatırlatır. Bildirim kendi takviminden gelir, siteyi açık tutman gerekmez. iPhone ve Outlook için takvim dosyasını aç.</small></div>`;
@@ -833,13 +822,13 @@ async function loadPlans() {
   try {
     loadMine();
     const list = await api('/api/revivals');
-    if (!list.length) { $('plans').innerHTML = ''; $('planSum').textContent = 'Henüz bir iş diriltmedin. Bir mezar taşını aç ve "Diriltiyorum" de; ilk adımın burada gün gün takip edilir.'; return; }
+    PLANS = list; render(); if (!list.length) { $('plans').innerHTML = '<li class="noPlans"><a href="#taslar" class="outline">Mezar taşlarına git →</a></li>'; $('planSum').textContent = 'Henüz bir iş diriltmedin. Bir mezar taşını aç ve "Diriltiyorum" de; ilk adımın burada gün gün takip edilir.'; return; }
     const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-    const today = new Date(); today.setHours(12);
+    const today = noon(Date.now());
     const days14 = Array.from({ length: 14 }, (_, i) => { const d = new Date(today); d.setDate(d.getDate() - 13 + i); return d; });
     PLANS = list;
     list.sort((a, b) => sleeping(a) - sleeping(b));
-    const cond = await conditions(list.filter(p => p.city && OUTDOOR.includes(p.cat)).map(p => p.city));
+    const forecast = conditions(list.filter(p => p.city && OUTDOOR.includes(p.cat)).map(p => p.city));
     $('plans').innerHTML = list.map(p => {
       const ds = p.days || [], bs = p.bdays || [], pr = progress(p), cur = pr.cur;
       const sd = startDay(p), zz = sleeping(p), wk7 = (() => { const d = new Date(today); d.setDate(d.getDate() - 6); return iso(d); })();
@@ -852,9 +841,17 @@ async function loadPlans() {
       const w = weeks(p), prev = w[w.length - 2];
       const miss = !zz && !p.brokenAt && prev && !prev.ok && p.goal > 1 ? `<p class="miss">Geçen hafta olmadı, sorun değil; ilerlemen yerinde. İstersen <button type="button" data-op="goal-open" data-plan="${esc(p.id)}">hedefini küçült</button>.</p>` : '';
       const sleepNote = zz ? `<p class="miss zz">Bu plan uykuda: 14 gündür işaret yok. İlerlemen yerinde. <button type="button" data-op="wake" data-plan="${esc(p.id)}">Uyandır</button></p>` : '';
-      const tools = `<div class="pact"><button type="button" data-op="remind-open" data-plan="${esc(p.id)}">Takvime hatırlatma ekle</button><button type="button" data-op="goal-open" data-plan="${esc(p.id)}">Hedefi değiştir</button><button type="button" data-op="abandon-ask" data-plan="${esc(p.id)}">Bu planı bırak</button></div><div class="gedit" hidden>${GOALS.map(x => `<button type="button" data-op="goal" data-plan="${esc(p.id)}" data-goal="${x[0]}" aria-pressed="${x[0] === p.goal}">${x[1].replace('Haftada ', '')}</button>`).join('')}<small>Gereken görev günü yeni hedefe göre hesaplanır, yaptığın günler kaybolmaz.</small></div><div class="aconf" hidden><span>Plan kapanır ve mezar yeniden gömülür. İstersen sonra sıfırdan diriltebilirsin.</span><button type="button" data-op="abandon" data-plan="${esc(p.id)}">Evet, bırak</button><button type="button" data-op="abandon-no">Vazgeç</button></div>${remindHtml(p)}`;
-      return `<li class="${zz ? 'sleep' : ''}${p.brokenAt ? ' brkn' : ''}"><div class="ph"><div><b>${esc(p.title || '')}</b><span>${esc(p.step)}</span><span class="pb">Hedef: ${goalText(p.goal).toLocaleLowerCase('tr')}</span>${p.planB ? `<span class="pb">B planı: ${esc(p.planB)}</span>` : ''}${br}</div><div class="pst">${graveSvg(p)}<button type="button" class="shp" data-share="${esc(p.id)}">Paylaş</button></div></div>${sleepNote}${miss}${zz ? '' : condHtml(p, cond, iso(today))}${wk}<div class="days" role="group" aria-label="Son 14 gün">${cells}</div>${tools}</li>`;
-    }).join('') + (Object.values(cond).some(c => c && (c.weather || c.holiday)) ? '<li class="src">Hava: Open-Meteo. Resmî tatiller: Nager.Date.</li>' : '');
+      const tools = `<button type="button" class="focusStart" data-focus="${esc(p.id)}">▷ &nbsp; 5 dakika odaklan</button><div class="pact"><button type="button" data-op="remind-open" data-plan="${esc(p.id)}">Takvime hatırlatma ekle</button><button type="button" data-op="goal-open" data-plan="${esc(p.id)}">Hedefi değiştir</button><button type="button" data-op="abandon-ask" data-plan="${esc(p.id)}">Bu planı bırak</button></div><div class="gedit" hidden>${GOALS.map(x => `<button type="button" data-op="goal" data-plan="${esc(p.id)}" data-goal="${x[0]}" aria-pressed="${x[0] === p.goal}">${x[1].replace('Haftada ', '')}</button>`).join('')}<small>Gereken görev günü yeni hedefe göre hesaplanır, yaptığın günler kaybolmaz.</small></div><div class="aconf" hidden><span>Plan kapanır ve mezar yeniden gömülür. İstersen sonra sıfırdan diriltebilirsin.</span><button type="button" data-op="abandon" data-plan="${esc(p.id)}">Evet, bırak</button><button type="button" data-op="abandon-no">Vazgeç</button></div>${remindHtml(p)}`;
+      return `<li class="${zz ? 'sleep' : ''}${p.brokenAt ? ' brkn' : ''}"><div class="ph"><div><b>${esc(p.title || '')}</b><span>${esc(p.step)}</span><span class="pb">Hedef: ${goalText(p.goal).toLocaleLowerCase('tr')}</span>${p.planB ? `<span class="pb">B planı: ${esc(p.planB)}</span>` : ''}${br}</div><div class="pst">${graveSvg(p)}<button type="button" class="shp" data-share="${esc(p.id)}">Paylaş</button></div></div>${sleepNote}${miss}${zz ? '' : '<div data-forecast="'+esc(p.id)+'"></div>'}${wk}<div class="days" role="group" aria-label="Son 14 gün">${cells}</div>${tools}</li>`;
+    }).join('');
+    forecast.then(cond => {
+      if (PLANS !== list) return;
+      document.querySelectorAll('[data-forecast]').forEach(el => {
+        const p = list.find(x=>x.id===el.dataset.forecast);
+        el.innerHTML = condHtml(p, cond, iso(today));
+      });
+      if (Object.values(cond).some(c=>c && (c.weather || c.holiday))) $('plans').insertAdjacentHTML('beforeend','<li class="src">Hava verisi Open-Meteo, resmî tatiller Nager.Date.</li>');
+    });
     const active = list.filter(p => (p.days || []).length).length;
     const broken = list.filter(p => brokenN(p) >= PIECES).length;
     $('planSum').textContent = list.length + ' iş dirilttin, ' + active + ' tanesinde en az bir gün çalıştın. Kırdığın mezar taşı: ' + broken + '. Çalıştığın günlere dokunarak işaretle.';
@@ -862,7 +859,12 @@ async function loadPlans() {
 }
 async function loadAnalytics() {
   try {
-    const a = await api('/api/analytics');
+    const period = $('period').value;
+    const a = await api('/api/analytics?days=' + period);
+    if (period !== $('period').value) return;
+    $('sample').textContent = a.total + ' iş · ' + a.revive.total + ' diriltme planı';
+    const high = Math.max(1, ...a.week.map(x=>x.n));
+    $('trend').innerHTML = '<h3>Son 7 günde gömülen işler</h3><div class="trendBars">' + a.week.map(d => '<div><b>'+d.n+'</b><i style="height:'+Math.max(2,90*d.n/high)+'px"></i><span>'+new Date(d.date+'T12:00:00').toLocaleDateString('tr-TR',{day:'numeric',month:'short'})+'</span></div>').join('')+'</div>';
     const bars = (rows, total, unit) => rows.map(x => `<div class="br"><span>${esc(x.name)}</span><i><u style="width:${Math.max(4, Math.round(x.n / Math.max(1, total) * 100))}%"></u></i><b>${unit ? esc(x.label) : Number(x.n)}</b></div>`).join('');
     const maxC = Math.max(1, ...a.causes.map(x => x.n)), maxK = Math.max(1, ...a.cats.map(x => x.n)), maxL = Math.max(1, ...a.avgLife.map(x => x.days));
     const none = '<p class="ae">İlk mezar gömülünce burada görünecek.</p>';
@@ -873,7 +875,7 @@ async function loadAnalytics() {
     const t = Math.max(1, a.total), pf = Math.round(a.kinds.failed / t * 100);
     $('aKind').innerHTML = `<div class="split"><u style="width:${100 - pf}%"></u><s style="width:${pf}%"></s></div><p><b>%${100 - pf}</b> yarım bırakıldı · <b>%${pf}</b> denendi ama sonuç alınamadı</p><p><b>${a.withLesson}</b> mezarda ders çıkarıldı (%${Math.round(a.withLesson / t * 100)})</p><p>Diriltme: <b>${a.revive.total}</b> plan, <b>${a.revive.done}</b> planda en az bir gün çalışıldı (%${a.revive.rate})</p>`;
     $('aInsight').textContent = a.causes[0] ? 'En sık ölüm sebebi "' + a.causes[0].name + '". ' + (a.avgLife[0] ? 'En kısa ömür ortalaması "' + a.avgLife[0].name + '" kategorisinde: ' + (a.avgLife[0].days ? a.avgLife[0].days + ' gün.' : 'aynı gün bırakılmış.') : '') : '';
-  } catch (e) {}
+  } catch (e) { $('aInsight').textContent='Analiz yüklenemedi. Biraz sonra tekrar dene.'; }
 }
 async function loadMine() {
   try {
@@ -893,17 +895,17 @@ function shareOut(blob, name, link) {
   $('shLink').addEventListener('click', () => navigator.clipboard.writeText(link).then(() => toast('Link kopyalandı.'), () => toast('Kopyalanamadı: ' + link)));
 }
 async function revivalImage(p) {
-  try { await document.fonts.load('700 60px "Grenze Gotisch"', 'Erteleme Mezarlığı'); await document.fonts.load('800 60px "Baloo 2"', 'ğüşıöç'); } catch (e) {}
+  try { await document.fonts.load('700 60px "Grenze Gotisch"', 'Erteleme Mezarlığı'); await document.fonts.load('800 60px "Space"', 'ğüşıöç'); } catch (e) {}
   const pr = progress(p), c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const x = c.getContext('2d');
   const bg = x.createLinearGradient(0, 0, 0, 1350); bg.addColorStop(0, '#1a1430'); bg.addColorStop(1, '#3a2c5e'); x.fillStyle = bg; x.fillRect(0, 0, 1080, 1350);
   x.fillStyle = '#fff'; for (let i = 0; i < 50; i++) { x.globalAlpha = .25 + (i % 5) / 10; x.beginPath(); x.arc((i * 197) % 1080, (i * 89) % 420, 2 + (i % 3), 0, 7); x.fill(); } x.globalAlpha = 1;
   x.fillStyle = '#fff3c4'; x.beginPath(); x.arc(900, 160, 70, 0, 7); x.fill();
   const n = brokenN(p), done = n >= PIECES, total = PLANS.filter(q => brokenN(q) >= PIECES).length;
   x.textAlign = 'left'; x.fillStyle = '#d3c8e6'; x.font = '700 36px Nunito, sans-serif'; x.fillText(done ? 'Mezarı kırdım' : 'Mezardan çıktı', 90, 170);
-  x.fillStyle = '#f3ecff'; x.font = '800 84px "Baloo 2", sans-serif'; let y = wrapText(x, p.title || '', 90, 270, 760, 88, 2);
+  x.fillStyle = '#f3ecff'; x.font = '800 84px "Space", sans-serif'; let y = wrapText(x, p.title || '', 90, 270, 760, 88, 2);
   x.fillStyle = '#d3c8e6'; x.font = '600 34px Nunito, sans-serif'; y = wrapText(x, 'İlk adım: ' + p.step, 90, y + 20, 880, 44, 2);
   drawGrave(x, p, 700, y + 10, 2.4);
-  x.fillStyle = '#ffa585'; x.font = '800 130px "Baloo 2", sans-serif'; x.fillText(done ? String(total) : n + ' / 21', 90, y + 150);
+  x.fillStyle = '#ffa585'; x.font = '800 130px "Space", sans-serif'; x.fillText(done ? String(total) : n + ' / 21', 90, y + 150);
   x.fillStyle = '#f3ecff'; x.font = '700 36px Nunito, sans-serif'; x.fillText(done ? 'kırılmış mezar taşı' : 'parça kırıldı', 90, y + 205);
   x.fillStyle = '#b9aecb'; x.font = '600 30px Nunito, sans-serif'; x.fillText('Hedef: ' + goalText(p.goal).toLocaleLowerCase('tr'), 90, y + 255);
   if (pr.streak) x.fillText(pr.streak + ' hafta üst üste hedefinde', 90, y + 300);
@@ -965,7 +967,7 @@ $('plans').addEventListener('click', async e => {
     try {
       if (o === 'goal') { await api('/api/revivals/' + encodeURIComponent(id) + '/goal', { goal: Number(op.dataset.goal) }); toast('Hedefin güncellendi. Yaptığın günler yerinde.'); }
       if (o === 'wake') { await api('/api/revivals/' + encodeURIComponent(id) + '/wake', {}); toast('Uyandın. Kaldığın yerden devam.'); }
-      if (o === 'abandon') { await api('/api/revivals/' + encodeURIComponent(id) + '/abandon', {}); toast('Plan bırakıldı. Mezar yerinde; istediğin zaman yeniden diriltebilirsin.'); refresh(); }
+      if (o === 'abandon') { await api('/api/revivals/' + encodeURIComponent(id) + '/abandon', {}); if(focusId===id){focusId=null;resetClock();} toast('Plan bırakıldı. Mezar yerinde; istediğin zaman yeniden diriltebilirsin.'); refresh(); }
       await loadPlans(); loadAnalytics();
     } catch (err) { toast(err.message); }
     return;
@@ -1012,14 +1014,17 @@ function openModal(id) {
     if (!gb) { $('rvErr').textContent = 'Haftada kaç gün yapabileceğini seç.'; $('rvGoals').querySelector('button').focus(); return; }
     const city = $('rvCity') ? $('rvCity').value : '';
     if (city) try { localStorage.setItem('mezarlik-sehir', city); } catch (e) {}
-    try { const rv = await api('/api/graves/' + encodeURIComponent(id) + '/revive', { step: $('rvStep').value, planB: $('rvB') ? $('rvB').value : '', city, goal: Number(gb.dataset.goal) }); if (rv.me) setBal(rv.me.candles); toast('Yeniden başladın ve 3 mum hakkı kazandın. Planından takvimine hatırlatma da ekleyebilirsin.'); closeModal(); loadPlans(); refresh(); showTab('planlar'); }
+    try { const rv = await api('/api/graves/' + encodeURIComponent(id) + '/revive', { step: $('rvStep').value, planB: $('rvB') ? $('rvB').value : '', city, goal: Number(gb.dataset.goal) }); if (rv.me) setBal(rv.me.candles); toast('Yeniden başladın ve 3 mum hakkı kazandın. Planından takvimine hatırlatma da ekleyebilirsin.'); closeModal(); refresh(); showTab('planlar'); }
     catch (e) { toast(e.message); }
   }); $('modal').hidden = false; document.body.style.overflow = 'hidden'; $('mClose').focus();
 }
 function closeModal() { openId = null; $('modal').hidden = true; document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
 $('mClose').addEventListener('click', closeModal);
 $('modal').addEventListener('click', e => { if (e.target === $('modal')) closeModal(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && openId) closeModal(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !$('ask').hidden) { $('askNo').click(); return; }
+  if (e.key === 'Escape' && !$('modal').hidden) closeModal();
+});
 
 // sıralama ve süzme
 document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
@@ -1034,7 +1039,7 @@ $('more').addEventListener('click', () => { showAll = !showAll; render(); });
 // form
 const counter = (inp, out, max) => inp.addEventListener('input', () => { $(out).textContent = inp.value.length + '/' + max; });
 counter($('fTitle'), 'cTitle', 60); counter($('fLes'), 'cLes', 120); counter($('fEpi'), 'cEpi', 120);
-const today = new Date(); const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const today = noon(Date.now()); const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 $('fDied').value = iso(today); $('fDied').max = iso(today); $('fBorn').max = iso(today);
 try { localStorage.removeItem('mezarlik-ad'); } catch (e) {}
 
@@ -1050,8 +1055,9 @@ $('gom').addEventListener('submit', async e => {
     myLast = made.id;
     $('fBy').value = ''; $('fCatOther').value = ''; $('fTitle').value = ''; $('fEpi').value = ''; $('fBorn').value = ''; $('fLes').value = ''; $('cLes').textContent = '0/120'; $('cTitle').textContent = '0/60'; $('cEpi').textContent = '0/120';
     sort = 'new'; document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x.dataset.sort === 'new' ? 'true' : 'false'));
-    $('tCat').value = ''; await loadGraves(); loadStats();
-    showTab('buyuk');
+    $('tCat').value = ''; $('tQ').value = ''; $('burial').close(); $('gom').reset(); $('fCatOther').hidden = true; $('fDied').value=turkeyDay(Date.now());
+    graves.unshift(made); render(); loadGraves(); loadStats(); loadMine(); loadAnalytics();
+    showTab('taslar');
     toast('Yarım kalanı kabul etmek cesaret ister. Hazır olunca mezar taşına dokunup diriltebilirsin.');
   } catch (err) { $('fErr').textContent = err.message; }
   $('fBtn').disabled = false; $('fBtn').textContent = 'Toprağa ver';
@@ -1087,27 +1093,61 @@ api('/api/meta').then(m => {
   CITIES = m.cities || [];
 }).catch(() => {});
 $('fCat').addEventListener('change', () => { const o = $('fCat').value === 'Diğer'; $('fCatOther').hidden = !o; if (o) $('fCatOther').focus(); });
-const TAB_OF = { gom: 'gom', taslar: 'gom', planlar: 'planlar', analiz: 'analiz', disiplin: 'disiplin', ekip: 'gom' };
-function showTab(name, focusMenu) {
-  if (name === 'buyuk') { showTab('gom'); $('buyuk').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
-  const t = TAB_OF[name] || 'gom';
-  document.querySelectorAll('.tabp').forEach(p => { p.hidden = p.dataset.panel !== t; });
-  document.querySelectorAll('.sections [data-tab]').forEach(a => a.setAttribute('aria-selected', a.dataset.tab === t ? 'true' : 'false'));
-  const menu = document.querySelector('.sections'), top = menu.getBoundingClientRect().top;
-  if (top < 0) menu.scrollIntoView({ block: 'start' });
-  if (name === 'taslar') $('taslar').scrollIntoView({ block: 'start' });
+const TAB_OF = { anasayfa:'gom', gom:'gom', taslar:'gom', buyuk:'gom', planlar:'planlar', analiz:'analiz', disiplin:'disiplin', ekip:'gom' };
+const links = [...document.querySelectorAll('.sections [data-tab]')];
+const mast = document.querySelector('.mast');
+let currentPanel = 'gom', currentLink = '', scrollFrame = 0;
+function highlight(key) {
+  if (key === currentLink) return;
+  currentLink = key;
+  links.forEach(a=>{
+    if (a.dataset.tab===key) a.setAttribute('aria-current','location');
+    else a.removeAttribute('aria-current');
+  });
 }
-document.addEventListener('click', e => {
-  const a = e.target.closest('a[href^="#"]'); if (!a) return;
-  const id = a.getAttribute('href').slice(1); if (!(id in TAB_OF) && id !== 'buyuk') return;
-  e.preventDefault(); showTab(id);
-  if (a.classList.contains('cta') && id === 'gom') { $('gom').scrollIntoView({ behavior: 'smooth', block: 'start' }); $('fTitle').focus({ preventScroll: true }); }
-  if (id !== 'buyuk') try { history.replaceState(null, '', '#' + id); } catch (err) {}
+function syncSection() {
+  scrollFrame = 0;
+  const end = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+  const marker = mast.offsetHeight + (innerHeight - mast.offsetHeight) * .32;
+  const inTeam = scrollY > 1 && ($('ekip').getBoundingClientRect().top <= marker || end);
+  highlight(inTeam ? 'ekip' : currentPanel);
+  if (!inTeam && location.hash === '#ekip' && scrollY < document.documentElement.scrollHeight - innerHeight - 2) {
+    history.replaceState(null,'','#'+(currentPanel==='gom'?'anasayfa':currentPanel));
+  }
+}
+function queueSection() {
+  if (!scrollFrame) scrollFrame = requestAnimationFrame(syncSection);
+}
+window.addEventListener('scroll',queueSection,{passive:true});
+window.addEventListener('resize',queueSection);
+function showTab(name, push=true) {
+  const t = name==='ekip' ? (!push && ['gom','planlar','disiplin','analiz'].includes(history.state?.panel) ? history.state.panel : currentPanel) : (Object.hasOwn(TAB_OF,name) ? TAB_OF[name] : 'gom');
+  currentPanel = t;
+  document.querySelectorAll('.tabp').forEach(p=>p.hidden=p.dataset.panel!==t);
+  highlight(name==='ekip'?'ekip':t);
+  if (push && location.hash!=='#'+name) history.pushState({panel:t},'','#'+name);
+  if (t==='planlar' && (name!=='ekip'||!push)) loadPlans();
+  if (t==='analiz' && (name!=='ekip'||!push)) loadAnalytics();
+  if (name==='gom') { if(!$('burial').open) $('burial').showModal(); $('fTitle').focus(); return; }
+  if (['buyuk','taslar','ekip'].includes(name)) $(name).scrollIntoView({block:'start'});
+  else window.scrollTo(0,0);
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]');
+  if(a && Object.hasOwn(TAB_OF,a.hash.slice(1))){e.preventDefault();showTab(a.hash.slice(1));return;}
+  if(e.target.closest('[data-close]')) e.target.closest('dialog').close();
+  if(e.target.closest('[data-help]')) $('rules').showModal();
+  if(e.target.closest('[data-bury]')) { $('rules').close(); $('burial').showModal(); $('fTitle').focus(); }
+  if(e.target.closest('#clearSearch')) { $('tCat').value=''; $('tQ').value=''; loadGraves(); }
 });
+$('period').onchange=loadAnalytics;
+$('burial').onclose=()=>{if(location.hash==='#gom')history.replaceState(null,'','#anasayfa');};
+
+
 const demoScene = () => { if (location.hash !== '#kirilma-demo') return; try { history.replaceState(null, '', location.pathname); } catch (e) {} setTimeout(() => breakScene({ id: 'demo-mezar', graveId: 'demo-mezar', title: 'Spor yapmak', step: 'Akşam 20 dakika yürüyüş', goal: 3, brokenAt: 'demo', createdAt: new Date(Date.now() - 21 * 864e5).toISOString(), days: [], bdays: [] }, 1), 400); };
 demoScene(); window.addEventListener('hashchange', demoScene);
-showTab(location.hash.slice(1) === 'buyuk' ? 'gom' : location.hash.slice(1)); if (location.hash === '#buyuk') setTimeout(() => showTab('buyuk'), 300);
-window.addEventListener('hashchange', () => showTab(location.hash.slice(1)));
+showTab(location.hash.slice(1) || 'anasayfa', false);
+window.addEventListener('hashchange', () => showTab(location.hash.slice(1) || 'anasayfa', false));
 const SITE = location.origin + '/';
 $('liShare').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(SITE);
 $('cpLink').addEventListener('click', () => navigator.clipboard.writeText(SITE).then(() => toast('Link kopyalandı.'), () => toast('Kopyalanamadı: ' + SITE)));
@@ -1127,7 +1167,7 @@ function storyStone(x, g, i, sx, sy, w, h) {
   // başlık: taşın içinde kalacak şekilde satırlara böl
   x.fillStyle = '#3b2f4a'; x.textAlign = 'center';
   let fs = 34, lines;
-  const wrap = () => { x.font = '800 ' + fs + 'px "Baloo 2", sans-serif'; const out = []; let cur = ''; for (const word of g.title.split(/\s+/)) { const t = cur ? cur + ' ' + word : word; if (x.measureText(t).width > w - 66 && cur) { out.push(cur); cur = word; } else cur = t; } if (cur) out.push(cur); return out; };
+  const wrap = () => { x.font = '800 ' + fs + 'px "Space", sans-serif'; const out = []; let cur = ''; for (const word of g.title.split(/\s+/)) { const t = cur ? cur + ' ' + word : word; if (x.measureText(t).width > w - 66 && cur) { out.push(cur); cur = word; } else cur = t; } if (cur) out.push(cur); return out; };
   do { lines = wrap(); fs -= 2; } while ((lines.length > 3 || lines.some(l => x.measureText(l).width > w - 50)) && fs > 20);
   lines.slice(0, 3).forEach((l, j) => x.fillText(l, cx, fy + 62 + j * (fs + 6)));
   x.font = '700 22px Nunito, sans-serif'; x.fillStyle = '#5d5068'; x.fillText(g.kind === 'failed' ? 'Denendi, olmadı' : 'Yarım kaldı', cx, sy + h - 22);
@@ -1139,7 +1179,7 @@ $('igStory').addEventListener('click', async () => {
   try { await document.fonts.load('700 100px "Grenze Gotisch"', 'Erteleme Mezarlığı'); } catch (e) {}
   let my = { graves: [], revivals: [] }; try { my = await api('/api/mine'); } catch (e) {}
   const mineG = (my.graves || []).slice(0, 3), mineR = (my.revivals || []).slice(0, 2), personal = mineG.length > 0 || mineR.length > 0;
-  const today = new Date(); const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const today = noon(Date.now()); const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   const streakOf = ds => { let n = 0; const d = new Date(today); if (!ds.includes(iso(d))) d.setDate(d.getDate() - 1); while (ds.includes(iso(d))) { n++; d.setDate(d.getDate() - 1); } return n; };
   const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; const x = c.getContext('2d');
   const bg = x.createLinearGradient(0, 0, 0, 1920); bg.addColorStop(0, '#120d22'); bg.addColorStop(.5, '#2b2150'); bg.addColorStop(1, '#3a2c5e'); x.fillStyle = bg; x.fillRect(0, 0, 1080, 1920);
@@ -1160,7 +1200,7 @@ $('igStory').addEventListener('click', async () => {
   // alt bilgi bandı
   if (personal) {
     const top = 1150; x.fillStyle = '#241c3a'; x.fillRect(0, top, 1080, 1920 - top); x.fillStyle = '#ffb59a'; x.fillRect(0, top, 1080, 6);
-    x.fillStyle = '#f3ecff'; x.font = '800 54px "Baloo 2", sans-serif';
+    x.fillStyle = '#f3ecff'; x.font = '800 54px "Space", sans-serif';
     const parts = []; if (mineG.length) parts.push((my.graves.length) + ' iş gömdüm'); if (mineR.length) parts.push((my.revivals.length) + ' iş dirilttim');
     x.fillText(parts.join(' · '), 540, top + 80);
     let y = top + 120;
@@ -1169,7 +1209,7 @@ $('igStory').addEventListener('click', async () => {
       mineG.forEach((g, i) => storyStone(x, g, i, sx0 + i * (w + gap), y, w, h)); y += h + 70;
     }
     if (mineR.length) {
-      x.textAlign = 'center'; x.font = '800 38px "Baloo 2", sans-serif'; x.fillStyle = '#c5ecd8'; x.fillText('Dirilttiklerim', 540, y + 10); y += 30;
+      x.textAlign = 'center'; x.font = '800 38px "Space", sans-serif'; x.fillStyle = '#c5ecd8'; x.fillText('Dirilttiklerim', 540, y + 10); y += 30;
       mineR.forEach(r => {
         const s = streakOf(r.days || []), d = (r.days || []).length; let t = (r.title || 'Bir iş');
         x.font = '700 34px Nunito, sans-serif'; while (x.measureText(t).width > 560 && t.length > 4) t = t.slice(0, -2) + '…';
@@ -1182,11 +1222,11 @@ $('igStory').addEventListener('click', async () => {
   } else {
   x.fillStyle = '#241c3a'; x.fillRect(0, 1600, 1080, 320);
   x.fillStyle = '#ffb59a'; x.fillRect(0, 1600, 1080, 6);
-  x.fillStyle = '#f3ecff'; x.font = '800 66px "Baloo 2", sans-serif'; x.fillText((st.graves || 0) + ' iş huzurla uyuyor', 540, 1700);
+  x.fillStyle = '#f3ecff'; x.font = '800 66px "Space", sans-serif'; x.fillText((st.graves || 0) + ' iş huzurla uyuyor', 540, 1700);
   x.font = '600 40px Nunito, sans-serif'; x.fillStyle = '#d3c8e6'; x.fillText('En sık ölüm sebebi: ' + ((st.topCause && st.topCause.cause) || '?'), 540, 1765);
   }
   const host = (location.host && !/claudeusercontent|localhost/.test(location.host)) ? location.host : 'Erteleme Mezarlığı';
-  let fs = 48; x.font = '800 ' + fs + 'px "Baloo 2", sans-serif'; while (x.measureText(host).width > 960 && fs > 24) { fs -= 2; x.font = '800 ' + fs + 'px "Baloo 2", sans-serif'; }
+  let fs = 48; x.font = '800 ' + fs + 'px "Space", sans-serif'; while (x.measureText(host).width > 960 && fs > 24) { fs -= 2; x.font = '800 ' + fs + 'px "Space", sans-serif'; }
   x.fillStyle = '#ffb59a'; x.fillText(host, 540, 1845);
   x.fillStyle = '#b9aecb'; x.font = '600 32px Nunito, sans-serif'; x.fillText('Sen neyi gömerdin?', 540, 1892);
   c.toBlob(blob => {
@@ -1197,18 +1237,96 @@ $('igStory').addEventListener('click', async () => {
   }, 'image/png');
 });
 api('/api/me').then(m => setBal(m.candles)).catch(() => {});
-loadPlans();
+if (currentPanel!=='planlar') loadPlans();
 $('myCode').textContent = VID;
 $('cpCode').addEventListener('click', () => navigator.clipboard.writeText(VID).then(() => toast('Kod kopyalandı.'), () => toast('Kopyalanamadı, kodu elle seç.')));
 $('rcForm').addEventListener('submit', e => {
   e.preventDefault(); const v = $('rcIn').value.trim();
   if (!/^[a-zA-Z0-9-]{8,64}$/.test(v)) { toast('Kod geçersiz.'); return; }
-  VID = v; try { localStorage.setItem('mezarlik-ziyaretci', v); } catch (err) {}
+  focusId=null;resetClock(); VID = v; try { localStorage.setItem('mezarlik-ziyaretci', v); } catch (err) {}
   $('myCode').textContent = v; $('rcIn').value = '';
   api('/api/me').then(m => setBal(m.candles)).catch(() => {}); loadPlans(); toast('Bu cihazda kaldığın yerden devam ediyorsun.');
 });
-refresh();
-setInterval(() => { if (!document.hidden) refresh(); }, 15000);
+const initialSection = location.hash;
+refresh().then(()=>{
+  if (location.hash === initialSection && ['#ekip','#buyuk','#taslar'].includes(initialSection))
+    $(initialSection.slice(1)).scrollIntoView({block:'start'});
+});
+// Gecenin ışıkları ve isteğe bağlı, tarayıcıda üretilen sesler
+const sky=document.querySelector('.sparkles');
+for(let i=0;i<35;i++){
+  const pt=document.createElement('i');
+  pt.style.cssText='left:'+seed(i,10)*100+'%;top:'+seed(i,11)*92+'%;animation-delay:-'+seed(i,12)*8+'s;animation-duration:'+(4+seed(i,13)*5)+'s';
+  sky.appendChild(pt);
+}
+let audioCtx, chime;
+$('sound').onclick=async()=>{
+  try {
+    if(!audioCtx) audioCtx=new AudioContext();
+    const on=$('sound').getAttribute('aria-pressed')!=='true';
+    if(on) {
+      await audioCtx.resume();
+      const ring=()=>{
+        const o=audioCtx.createOscillator(), g=audioCtx.createGain(), t=audioCtx.currentTime;
+        o.frequency.value=[220,329.63,440,493.88,554.37,659.25][Math.floor(Math.random()*6)];
+        g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.035,t+.22);g.gain.exponentialRampToValueAtTime(.0001,t+4);
+        o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+4.1);
+      };
+      ring();chime=setInterval(ring,1700);
+    } else {clearInterval(chime);await audioCtx.suspend();}
+    $('sound').setAttribute('aria-pressed',String(on));
+    $('sound').setAttribute('aria-label',on?'Gece seslerini kapat':'Gece seslerini aç');
+    $('sound').querySelector('span').textContent=on?'))':'×';
+  }catch{toast('Bu tarayıcı ses çalamıyor.');}
+};
+// Zamanı kalan saniyeler yerine bitiş anından hesapla. Arka planda sekme yavaşlasa da süre korunur.
+let focusId=null,remaining=300,deadline=0,tickId;
+function drawClock(){
+  if(deadline) remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));
+  const time=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0');
+  $('digits').textContent=time;
+  $('elapsed').value=300-remaining;
+  $('resumeTimer').textContent=remaining?'Odak · '+time:'Odak tamamlandı ✓';
+  $('resumeTimer').hidden=$('clockBox').open || !focusId || remaining===300&&!deadline;
+  if(remaining===0){
+    deadline=0;clearInterval(tickId);
+    $('focusNote').textContent='Süre doldu. İlk adımını attıysan bugünü planına kaydet.';
+  }
+  $('runTimer').textContent=remaining===0?'Bugünü kaydet':deadline?'Duraklat':remaining===300?'Başlat':'Devam et';
+}
+function resetClock(){
+  clearInterval(tickId); deadline=0; remaining=300; $('focusNote').textContent='Bu süre boyunca yalnızca ilk adıma odaklan.';drawClock();
+}
+$('plans').addEventListener('click',e=>{
+  const b=e.target.closest('[data-focus]');if(!b)return;
+  const p=PLANS.find(x=>x.id===b.dataset.focus); if(!p)return;
+  if(focusId!==p.id){
+    if(focusId && (remaining!==300||deadline) && !confirm('Diğer planın sayacı sıfırlansın mı?'))return;
+    focusId=p.id;resetClock();
+  }
+  $('focusStep').textContent=p.step;
+  $('clockBox').showModal();drawClock();
+});
+$('clockBox').onclose=drawClock;
+$('resumeTimer').onclick=()=>{$('clockBox').showModal();drawClock();};
+$('resetTimer').onclick=resetClock;
+$('runTimer').onclick=async()=>{
+  if(!remaining){
+    $('runTimer').disabled=true;
+    try {
+      await api('/api/revivals/'+encodeURIComponent(focusId)+'/day',{day:new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Istanbul'}),mark:true});
+      focusId=null;resetClock();$('clockBox').close();showTab('planlar');loadAnalytics();toast('Bugün planına işlendi. Küçük bir adım daha!');
+    }catch(e){$('focusNote').textContent=e.message;}
+    finally{$('runTimer').disabled=false;}
+    return;
+  }
+  if(deadline){drawClock();deadline=0;clearInterval(tickId);}
+  else {deadline=Date.now()+remaining*1000;tickId=setInterval(drawClock,250);}
+  drawClock();
+};
+
+
+setInterval(() => { if (!document.hidden && !document.querySelector('dialog[open]') && $('modal').hidden && !$('grid').contains(document.activeElement)) refresh(); }, 30000);
 }
 </script>
 </body>
